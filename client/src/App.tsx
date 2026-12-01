@@ -7,6 +7,21 @@ const moviePicks = [
   { title: "Sintel", author: null },
 ];
 
+const steps = [
+  {
+    title: "Create a room",
+    text: "Choose your group size and share the invite link.",
+  },
+  {
+    title: "Suggest a movie",
+    text: "Pick one movie. Your choice stays secret until voting starts.",
+  },
+  {
+    title: "Vote & watch",
+    text: "Vote for a friend’s pick. The winner is tonight’s movie.",
+  },
+];
+
 export default function App() {
   const movieLines =
     "h-4 border-y-4 border-[#2a261e] bg-[#2a261e] bg-[repeating-linear-gradient(90deg,transparent_0_12px,#cbc0ad66_12px_24px,transparent_24px_32px)]";
@@ -174,16 +189,66 @@ export default function App() {
           </section>
           <div aria-hidden="true" className={movieLines} />
         </div>
-        <section className="mt-10">
-          <h2 className="text-2xl font-bold">How it works</h2>
+        <section id="how-it-works" className="mt-8 lg:mt-12">
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="h-6 w-1 rounded-sm bg-[#f4be68]"
+            />
+            <h2 className="text-3xl tracking-tight lg:text-4xl">
+              How it works
+            </h2>
+            <span aria-hidden="true" className="h-px flex-1 bg-[#4b473e]" />
+          </div>
 
-          <ol className="mt-4 list-decimal text-[#cbc0ad] flex flex-col gap-2 pl-5">
-            <li>Create a room and invite your friends.</li>
-            <li>Everyone suggests one movie.</li>
-            <li>Vote, then watch the winner together.</li>
+          <ol className="mt-5 grid gap-3 md:grid-cols-3 lg:gap-4">
+            {steps.map(({ title, text }, index) => (
+              <li
+                key={title}
+                className="flex rounded-xl border border-[#4b473e] bg-[#2a261e]"
+              >
+                <div className="flex-1 p-5">
+                  <h3 className="flex items-center gap-2 text-lg font-semibold">
+                    <span className="shrink-0 text-base text-[#cbc0ad]">
+                      {String(index + 1).padStart(2, "0")} ·
+                    </span>
+                    {title}
+                  </h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#cbc0ad]">
+                    {text}
+                  </p>
+                </div>
+
+                <div
+                  aria-hidden="true"
+                  className="relative w-4 shrink-0 border-l border-dashed border-[#4b473e] lg:w-5"
+                >
+                  <span className="absolute -top-px left-0 h-1.5 w-3 -translate-x-1/2 rounded-b-full border border-t-0 border-[#4b473e] bg-[#141311]" />
+                  <span className="absolute -bottom-px left-0 h-1.5 w-3 -translate-x-1/2 rounded-t-full border border-b-0 border-[#4b473e] bg-[#141311]" />
+                </div>
+              </li>
+            ))}
           </ol>
         </section>
       </main>
+      <footer className="mx-auto flex w-9/10 flex-wrap justify-between gap-4 border-t border-[#4b473e] py-5 text-sm text-[#cbc0ad]">
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-4">
+          <a href="#how-it-works" className="hover:underline underline-offset-4">
+            About
+          </a>
+          <Link to="/legal" className="hover:underline underline-offset-4">
+            Terms &amp; privacy
+          </Link>
+          <Link to="/credits/posters" className="hover:underline underline-offset-4">
+            Poster credits
+          </Link>
+          <Link to="/credits/licensing" className="hover:underline underline-offset-4">
+            Licensing
+          </Link>
+        </nav>
+
+        <small className="text-sm cursor-default">© {new Date().getFullYear()} CoWatch</small>
+      </footer>
     </div>
   );
 }
