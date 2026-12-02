@@ -1,0 +1,73 @@
+import { Clock, Play } from "lucide-react";
+
+interface MovieCardProps {
+  name: string;
+  year: number;
+  country: string;
+  description: string;
+  duration: number;
+  genres: string[];
+  imageUrl: string;
+}
+
+
+export default function MovieCard({
+  name,
+  year,
+  country,
+  description,
+  duration,
+  genres,
+  imageUrl,
+}: MovieCardProps) {
+  const hours = Math.floor(duration / 60);
+  const minutes = duration % 60;
+  const minutesLabel = minutes > 0 ? ` ${minutes}m` : "";
+  const durationText =
+    hours > 0 ? `${hours}h${minutesLabel}` : `${duration} min`;
+
+  return (
+    <article className="flex gap-4 rounded-xl border border-[#4b473e] bg-[#2a261e] p-3 sm:flex-col">
+      <img
+        src={imageUrl}
+        alt="movie-poster"
+        className="aspect-2/3 w-1/3 shrink-0 self-start rounded-lg object-cover sm:w-full"
+      />
+
+      <div className="grid grid-rows-[auto_auto_auto_1fr_auto_auto] flex-1 flex-col gap-2">
+        <p className="text-xs text-[#cbc0ad]">{year}</p>
+
+        <h2 className="font-editorial text-xl sm:text-2xl leading-tight">
+          {name}
+        </h2>
+        <p className="text-xs text-[#cbc0ad]">{country}</p>
+        <p className="text-sm leading-normal line-clamp-3">{description}</p>
+
+        <ul className="flex flex-wrap gap-1.5" aria-label="Genres">
+          {genres.map((genre) => (
+            <li
+              key={genre}
+              className="rounded border border-[#4b473e] px-2 py-0.5 text-xs whitespace-nowrap text-[#cbc0ad] bg-[#141311]"
+            >
+              {genre}
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#4b473e] pt-2">
+          <span className="flex items-center gap-1 text-xs text-[#cbc0ad]">
+            <Clock size={14} aria-hidden="true" />
+            {durationText}
+          </span>
+          <button
+            type="button"
+            className="flex items-center gap-2 rounded-md bg-[#f4be68] px-3 py-2 text-sm font-semibold text-[#21170a]"
+          >
+            <Play size={14} aria-hidden="true" />
+            Watch
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}

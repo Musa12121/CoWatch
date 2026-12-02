@@ -28,13 +28,13 @@ export default function Home() {
     <main className="mx-auto w-[90%] py-8 sm:py-12">
       <div className="overflow-hidden w-full h-full rounded-xl border border-[#4b473e]">
         <div aria-hidden="true" className={movieLines} />
-        <section className="grid items-center gap-8 bg-[#211d18] p-6 grid-cols-1 md:grid-cols-2 md:p-10">
+        <section className="grid items-center gap-8 bg-[#181613] p-6 grid-cols-1 md:grid-cols-2 md:p-10 lg:p-12 xl:p-14 2xl:p-16">
           <div>
-            <h1 className="text-4xl font-editorial font-semibold leading-tight md:text-5xl">
+            <h1 className="font-editorial font-normal leading-tight tracking-tight text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl">
               Choose a <br /> movie together.
             </h1>
 
-            <p className="mt-4 text-lg text-[#cbc0ad]">
+            <p className="mt-4 text-base leading-relaxed sm:text-lg text-[#cbc0ad]">
               The winning pick is tonight’s movie.{" "}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">

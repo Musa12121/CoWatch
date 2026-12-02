@@ -5,7 +5,7 @@ import Contact from "./Contact";
 export default function Navbar() {
   return (
     <header className="w-full border-b border-[#4b473e] flex justify-center">
-      <div className="flex flex-wrap w-[90%] items-center justify-between py-5 h-full">
+      <div className="flex flex-wrap md:flex-nowrap w-9/10 items-center justify-between gap-x-2 pt-1.5 md:h-18">
         <Link
           to="/"
           aria-label="CoWatch home"
@@ -24,7 +24,7 @@ export default function Navbar() {
 
         <nav
           aria-label="Main navigation"
-          className="nav-links flex h-full flex-1 justify-center gap-8 sm:gap-3 lg:gap-9 xl:gap-12 font-nav font-extrabold"
+          className="order-last md:order-0 flex h-11 md:h-full w-full  md:flex-1 justify-center gap-8 sm:gap-3 lg:gap-9 xl:gap-12 font-nav font-extrabold"
         >
           <NavLink
             to="/"
@@ -56,7 +56,7 @@ export default function Navbar() {
         <div className="nav-controls flex shrink-0 items-center gap-2">
           <button
             type="button"
-            className="join-room flex h-10 items-center gap-2.25 rounded-[7px] border border-[#706a60] bg-[#1d1b16] px-4 text-[13px] font-[650] whitespace-nowrap"
+            className="join-room flex h-10 items-center gap-2.25 rounded-sm border border-[#706a60] bg-[#1d1b16] px-4 text-[13px] font-[650] whitespace-nowrap"
           >
             <Ticket size={17} aria-hidden="true" className="hidden sm:block" />
             Join Room
