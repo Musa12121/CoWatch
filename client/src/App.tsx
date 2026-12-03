@@ -4,6 +4,9 @@ import Footer from "./components/Footer";
 import { Route, Routes } from "react-router";
 import Catalog from "./pages/Catalog";
 import NotFound from "./pages/NotFound";
+import Legal from "./pages/Legal";
+import PosterCredits from "./pages/PosterCredits";
+import Licensing from "./pages/Licensing";
 
 export default function App() {
   return (
@@ -12,6 +15,9 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/catalog" element={<Catalog />} />
+        <Route path="/legal" element={<Legal />} />
+        <Route path="/credits/posters" element={<PosterCredits />} />
+        <Route path="/credits/licensing" element={<Licensing />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

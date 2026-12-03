@@ -72,7 +72,7 @@ const movies = [
   duration: 118,
   genres: ["Crime", "Thriller"],
   imageUrl: "/posters/the-killer-2023.jpg",
-},
+}, 
 ];
 
 export default function Catalog() {

@@ -4,9 +4,12 @@ export default function Footer() {
   return (
     <footer className="mx-auto flex w-9/10 flex-wrap justify-between gap-4 border-t border-[#4b473e] py-5 text-sm text-[#cbc0ad]">
       <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-4">
-        <a href="#how-it-works" className="hover:underline underline-offset-4">
+        <Link
+          to="/#how-it-works"
+          className="hover:underline underline-offset-4"
+        >
           About
-        </a>
+        </Link>
         <Link to="/legal" className="hover:underline underline-offset-4">
           Terms &amp; privacy
         </Link>

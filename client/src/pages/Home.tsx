@@ -1,4 +1,6 @@
 import { Film, Vote } from "lucide-react";
+import { useEffect } from "react";
+import { useLocation } from "react-router";
 const moviePicks = [
   { title: "Coherence", author: "Mia" },
   { title: "Turbo Kid", author: "Alex" },
@@ -21,6 +23,14 @@ const steps = [
 ];
 
 export default function Home() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash === "#how-it-works") {
+      document.getElementById("how-it-works")!.scrollIntoView();
+    }
+  }, [location]);
+  
   const movieLines =
     "h-4 border-y-4 border-[#2a261e] bg-[#2a261e] bg-[repeating-linear-gradient(90deg,transparent_0_12px,#cbc0ad66_12px_24px,transparent_24px_32px)]";
 

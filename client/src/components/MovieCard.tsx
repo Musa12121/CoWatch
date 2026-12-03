@@ -10,7 +10,6 @@ interface MovieCardProps {
   imageUrl: string;
 }
 
-
 export default function MovieCard({
   name,
   year,
