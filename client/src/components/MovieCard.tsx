@@ -1,6 +1,9 @@
-import { Clock, Play } from "lucide-react";
+import { Clock } from "lucide-react";
+import { Link } from "react-router";
+import WatchButton from "./WatchButton";
 
 interface MovieCardProps {
+  id: number;
   name: string;
   year: number;
   country: string;
@@ -8,9 +11,12 @@ interface MovieCardProps {
   duration: number;
   genres: string[];
   imageUrl: string;
+  watchProvider: string[];
+  watchUrl: string[];
 }
 
 export default function MovieCard({
+  id,
   name,
   year,
   country,
@@ -18,6 +24,8 @@ export default function MovieCard({
   duration,
   genres,
   imageUrl,
+  watchProvider,
+  watchUrl,
 }: MovieCardProps) {
   const hours = Math.floor(duration / 60);
   const minutes = duration % 60;
@@ -37,7 +45,14 @@ export default function MovieCard({
         <p className="text-xs text-catalog-movie-details">{year}</p>
 
         <h2 className="font-editorial text-xl sm:text-2xl leading-tight">
-          {name}
+          <h2 className="font-editorial text-xl leading-tight sm:text-2xl">
+            <Link
+              to={`/catalog/${id}`}
+              className="underline-offset-4 hover:underline"
+            >
+              {name}
+            </Link>
+          </h2>
         </h2>
         <p className="text-xs text-catalog-movie-details">{country}</p>
         <p className="text-sm leading-normal line-clamp-3">{description}</p>
@@ -58,13 +73,11 @@ export default function MovieCard({
             <Clock size={14} aria-hidden="true" />
             {durationText}
           </span>
-          <button
-            type="button"
-            className="flex items-center gap-2 rounded-md bg-main-button-background px-3 py-2 text-sm font-semibold text-main-button-text transition-colors duration-200"
-          >
-            <Play size={14} aria-hidden="true" />
-            Watch
-          </button>
+            <WatchButton
+              name={name}
+              watchProvider={watchProvider}
+              watchUrl={watchUrl}
+            />
         </div>
       </div>
     </article>
