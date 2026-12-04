@@ -10,7 +10,7 @@ import Licensing from "./pages/Licensing";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#141311] text-[#fbf3e5] font-sans">
+    <div className="min-h-screen bg-page-background text-page-text font-sans transition-colors duration-200">
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

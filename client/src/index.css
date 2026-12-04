@@ -1,7 +1,89 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Instrument Sans Variable", "Segoe UI", Arial, sans-serif;
   --font-nav: "Nunito Variable", "Segoe UI", sans-serif;
   --font-editorial: "DM Serif Text", Georgia, serif;
+}
+
+@theme inline {
+  /* Shared page colors */
+  --color-page-background: var(--page-background-color);
+  --color-page-text: var(--page-text-color);
+  --color-description-text: var(--description-and-details-text-color);
+  --color-default-border: var(--divider-and-card-border-color);
+  --color-main-button-background: var(--main-button-and-link-color);
+  --color-main-button-text: var(--main-button-text-color);
+  --color-page-link: var(--main-button-and-link-color);
+
+  /* Home page */
+  --color-home-hero-background: var(--home-hero-background-color);
+  --color-home-description: var(--description-and-details-text-color);
+  --color-home-card-background: var(--card-and-popup-background-color);
+  --color-home-vote-row-background: var(--input-and-small-button-background-color);
+  --color-home-vote-highlight-background: var(--selected-button-background-color);
+  --color-home-vote-highlight-border: var(--selected-button-border-color);
+
+  /* Navbar */
+  --color-navbar-link: var(--description-and-details-text-color);
+  --color-navbar-active-line: var(--main-button-and-link-color);
+  --color-navbar-control-background: var(--input-and-small-button-background-color);
+  --color-navbar-control-border: var(--input-and-small-button-border-color);
+
+  /* Footer */
+  --color-footer-text: var(--description-and-details-text-color);
+  --color-footer-border: var(--divider-and-card-border-color);
+
+  /* Catalog */
+  --color-catalog-card-background: var(--card-and-popup-background-color);
+  --color-catalog-movie-details: var(--description-and-details-text-color);
+  --color-catalog-results-text: var(--description-and-details-text-color);
+  --color-catalog-filter-background: var(--input-and-small-button-background-color);
+  --color-catalog-filter-border: var(--input-and-small-button-border-color);
+  --color-catalog-selected-tab-background: var(--selected-button-background-color);
+  --color-catalog-selected-tab-border: var(--selected-button-border-color);
+  --color-catalog-selected-tab-text: var(--main-button-and-link-color);
+  --color-catalog-genre-background: var(--page-background-color);
+
+  /* Contact popup */
+  --color-contact-popup-background: var(--card-and-popup-background-color);
+  --color-contact-popup-text: var(--page-text-color);
+  --color-contact-close-icon: var(--description-and-details-text-color);
+  --color-contact-link: var(--main-button-and-link-color);
+}
+
+:root {
+  color-scheme: light;
+  --page-background-color: #faf6ee;
+  --page-text-color: #292219;
+  --description-and-details-text-color: #655945;
+  --card-and-popup-background-color: #f2eadb;
+  --home-hero-background-color: #f8f3e9;
+  --input-and-small-button-background-color: #fffaf2;
+  --input-and-small-button-border-color: #a89a84;
+  --divider-and-card-border-color: #d6c9b5;
+  --main-button-and-link-color: #805014;
+  --main-button-text-color: #fff9ef;
+  --selected-button-background-color: #f3e4c9;
+  --selected-button-border-color: #b49a6f;
+  --filmstrip-hole-color: #65594566;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --page-background-color: #141311;
+  --page-text-color: #fbf3e5;
+  --description-and-details-text-color: #cbc0ad;
+  --card-and-popup-background-color: #2a261e;
+  --home-hero-background-color: #181613;
+  --input-and-small-button-background-color: #1d1b16;
+  --input-and-small-button-border-color: #706a60;
+  --divider-and-card-border-color: #4b473e;
+  --main-button-and-link-color: #f4be68;
+  --main-button-text-color: #21170a;
+  --selected-button-background-color: #463b28;
+  --selected-button-border-color: #715b38;
+  --filmstrip-hole-color: #cbc0ad66;
 }

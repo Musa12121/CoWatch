@@ -27,7 +27,7 @@ export default function Contact() {
       <button
         ref={contactButton}
         type="button"
-        className="cursor-pointer text-[#cbc0ad] hover:text-[#fbf3e5]"
+        className="cursor-pointer text-navbar-link hover:text-page-text transition-colors duration-200"
         onClick={() => setIsOpen(true)}
       >
         Contact
@@ -47,7 +47,7 @@ export default function Contact() {
             <div
               role="dialog"
               aria-label="contact"
-              className="w-9/10 sm:w-96 rounded-xl border border-[#4b473e] bg-[#2a261e] p-6 font-nav font-extrabold text-[#fbf3e5]"
+              className="w-9/10 sm:w-96 rounded-xl border border-default-border bg-contact-popup-background p-6 font-nav font-extrabold text-contact-popup-text"
             >
               <div className="flex items-start justify-between gap-4">
                 <h2 className="text-[28px] font-bold">Contact</h2>
@@ -55,14 +55,14 @@ export default function Contact() {
                   autoFocus
                   type="button"
                   aria-label="Close contact popup"
-                  className="cursor-pointer text-sm text-[#cbc0ad]"
+                  className="cursor-pointer text-sm text-contact-close-icon hover:text-contact-popup-text transition-colors duration-150"
                   onClick={() => setIsOpen(false)}
                 >
                   <X size={21} aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="mt-5 flex flex-col gap-3 text-sm sm:text-base md:text-lg text-[#f4be68]">
+              <div className="mt-5 flex flex-col gap-3 text-sm sm:text-base md:text-lg text-contact-link">
                 <a
                   href="https://mail.google.com/mail/?extsrc=mailto&url=mailto%3Amusabudaqov6%40gmail.com"
                   target="_blank"

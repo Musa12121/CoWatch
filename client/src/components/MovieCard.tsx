@@ -26,7 +26,7 @@ export default function MovieCard({
     hours > 0 ? `${hours}h${minutesLabel}` : `${duration} min`;
 
   return (
-    <article className="flex gap-4 rounded-xl border border-[#4b473e] bg-[#2a261e] p-3 sm:flex-col">
+    <article className="flex gap-4 rounded-xl border border-default-border bg-catalog-card-background p-3 sm:flex-col transition-colors duration-200">
       <img
         src={imageUrl}
         alt="movie-poster"
@@ -34,33 +34,33 @@ export default function MovieCard({
       />
 
       <div className="grid grid-rows-[auto_auto_auto_1fr_auto_auto] flex-1 flex-col gap-2">
-        <p className="text-xs text-[#cbc0ad]">{year}</p>
+        <p className="text-xs text-catalog-movie-details">{year}</p>
 
         <h2 className="font-editorial text-xl sm:text-2xl leading-tight">
           {name}
         </h2>
-        <p className="text-xs text-[#cbc0ad]">{country}</p>
+        <p className="text-xs text-catalog-movie-details">{country}</p>
         <p className="text-sm leading-normal line-clamp-3">{description}</p>
 
         <ul className="flex flex-wrap gap-1.5" aria-label="Genres">
           {genres.map((genre) => (
             <li
               key={genre}
-              className="rounded border border-[#4b473e] px-2 py-0.5 text-xs whitespace-nowrap text-[#cbc0ad] bg-[#141311]"
+              className="rounded border border-default-border px-2 py-0.5 text-xs whitespace-nowrap text-catalog-movie-details bg-catalog-genre-background"
             >
               {genre}
             </li>
           ))}
         </ul>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#4b473e] pt-2">
-          <span className="flex items-center gap-1 text-xs text-[#cbc0ad]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-default-border pt-2">
+          <span className="flex items-center gap-1 text-xs text-catalog-movie-details">
             <Clock size={14} aria-hidden="true" />
             {durationText}
           </span>
           <button
             type="button"
-            className="flex items-center gap-2 rounded-md bg-[#f4be68] px-3 py-2 text-sm font-semibold text-[#21170a]"
+            className="flex items-center gap-2 rounded-md bg-main-button-background px-3 py-2 text-sm font-semibold text-main-button-text transition-colors duration-200"
           >
             <Play size={14} aria-hidden="true" />
             Watch

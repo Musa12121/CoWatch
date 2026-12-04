@@ -52,7 +52,7 @@ export default function Licensing() {
 
       <section
         aria-label="Film licenses"
-        className="flex flex-col gap-2 text-[13px] leading-5 text-[#cbc0ad]"
+        className="flex flex-col gap-2 text-[13px] leading-5 text-description-text transition-colors duration-200"
       >
         <p>
           These films link to external streaming services. Availability and

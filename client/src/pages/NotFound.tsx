@@ -6,7 +6,7 @@ export default function NotFound() {
       <h1 className="text-3xl font-bold">404 · Page not found</h1>
       <Link
         to="/"
-        className="mt-6 inline-block rounded-lg bg-[#f4be68] px-5 py-3 font-bold text-[#21170a]"
+        className="mt-6 inline-block rounded-lg px-5 py-3 font-bold bg-main-button-background text-main-button-text transition-colors duration-200"
       >
         Back to Home
       </Link>

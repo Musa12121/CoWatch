@@ -85,7 +85,7 @@ export default function PosterCredits() {
 
       <section
         aria-label="Artwork attribution"
-        className="flex flex-col gap-2 text-[13px] leading-5 text-[#cbc0ad]"
+        className="flex flex-col gap-2 text-[13px] leading-5 text-description-text transition-colors duration-200"
       >
         <p>
           CoWatch’s illustrated posters were generated for this catalog. The
