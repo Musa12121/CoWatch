@@ -38,7 +38,7 @@ export default function Home() {
     <main className="mx-auto w-[90%] py-8 sm:py-12">
       <div className="overflow-hidden w-full h-full rounded-xl border border-default-border">
         <div aria-hidden="true" className={movieLines} />
-        <section className="grid items-center gap-8 bg-home-hero-background p-6 grid-cols-1 md:grid-cols-2 md:p-10 lg:p-12 xl:p-14 2xl:p-16 transition-colors duration-200">
+        <section className="grid items-center gap-8 bg-home-hero-background p-6 grid-cols-1 md:grid-cols-[55fr_45fr] md:p-10 lg:p-12 xl:p-14 2xl:p-16 transition-colors duration-200">
           <div>
             <h1 className="font-editorial font-normal leading-tight tracking-tight text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl">
               Choose a <br /> movie together.
@@ -63,7 +63,7 @@ export default function Home() {
               <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-home-vote-highlight-background text-page-link">
                 <Vote size={20} aria-hidden="true" />
               </span>
-              <h2 className="text-2xl lg:text-3xl">Friday Movie Night</h2>
+              <h2 className="text-2xl lg:text-3xl font-bold">Friday Movie Night</h2>
             </div>
 
             <ul className="flex flex-col gap-2">

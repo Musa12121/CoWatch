@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from "react-router";
 import movies from "../data/movies";
 import { ChevronLeft } from "lucide-react";
+import WatchButton from "../components/WatchButton";
 
 export default function MovieDetails() {
   const { id } = useParams<{ id: string }>();
@@ -54,6 +55,15 @@ export default function MovieDetails() {
           <p className="border-t border-default-border pt-3 text-sm text-catalog-movie-details">
             {movie.duration} min
           </p>
+          {movie.watchUrl.length > 0 && (
+            <div className="self-start">
+              <WatchButton
+                name={movie.name}
+                watchProvider={movie.watchProvider}
+                watchUrl={movie.watchUrl}
+              />
+            </div>
+          )}
         </div>
       </article>
     </main>

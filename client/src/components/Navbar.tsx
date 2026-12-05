@@ -1,15 +1,16 @@
-import { ChevronDown, Moon, Sun, Ticket } from "lucide-react";
+import { ChevronDown, Moon, Sun } from "lucide-react";
 import { Link, NavLink } from "react-router";
 import Contact from "./Contact";
 import { useContext } from "react";
 import { ThemeContext } from "../context/ThemeContext";
+import JoinRoom from "./JoinRoom";
 
 export default function Navbar() {
   const { isDark, setIsDark } = useContext(ThemeContext)!;
 
   return (
     <header className="w-full border-b border-default-border flex justify-center transition-colors duration-200">
-      <div className="flex flex-wrap md:flex-nowrap w-9/10 items-center justify-between gap-x-2 pt-1.5 md:h-18">
+      <div className="flex flex-wrap md:flex-nowrap w-9/10 items-center justify-between gap-x-2 gap-y-5 pt-1.5 md:h-18">
         <Link
           to="/"
           aria-label="CoWatch home"
@@ -57,13 +58,7 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-controls flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            className="join-room flex h-10 items-center gap-2.25 rounded-sm border border-navbar-control-border bg-navbar-control-background px-4 text-[13px] font-[650] whitespace-nowrap transition-colors duration-200"
-          >
-            <Ticket size={17} aria-hidden="true" className="hidden sm:block" />
-            Join Room
-          </button>
+          <JoinRoom />
 
           <button
             type="button"
