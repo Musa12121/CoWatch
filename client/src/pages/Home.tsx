@@ -4,6 +4,7 @@ import { useLocation } from "react-router";
 import { LanguageContext } from "../context/LanguageContext";
 import { homeHero,homeGuide } from "../data/translations";
 import { useContext } from "react";
+import { Link } from "react-router";
 
 const moviePicks = [
   { title: "Coherence", author: "Mia" },
@@ -40,12 +41,11 @@ export default function Home() {
               {hero.description}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
+              <Link to="/create-room"
                 className="rounded-lg bg-main-button-background px-5 py-3 font-bold text-main-button-text"
               >
                 {hero.createRoom}
-              </button>
+              </Link>
               <span className="text-sm text-home-description">{hero.noSignup}</span>
             </div>
           </div>

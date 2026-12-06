@@ -87,3 +87,9 @@
   --selected-button-border-color: #715b38;
   --filmstrip-hole-color: #cbc0ad66;
 }
+
+@utility room-input {
+  @apply w-full rounded-md border border-catalog-filter-border
+    bg-catalog-filter-background px-3 py-3 text-base font-normal
+    placeholder:text-description-text;
+}
