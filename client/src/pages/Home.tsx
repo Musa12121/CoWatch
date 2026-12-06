@@ -1,29 +1,21 @@
 import { Film, Vote } from "lucide-react";
 import { useEffect } from "react";
 import { useLocation } from "react-router";
+import { LanguageContext } from "../context/LanguageContext";
+import { homeHero,homeGuide } from "../data/translations";
+import { useContext } from "react";
+
 const moviePicks = [
   { title: "Coherence", author: "Mia" },
   { title: "Turbo Kid", author: "Alex" },
   { title: "Sintel", author: null },
 ];
 
-const steps = [
-  {
-    title: "Create a room",
-    text: "Choose your group size and share the invite link.",
-  },
-  {
-    title: "Suggest a movie",
-    text: "Pick one movie. Your choice stays secret until voting starts.",
-  },
-  {
-    title: "Vote & watch",
-    text: "Vote for a friend’s pick. The winner is tonight’s movie.",
-  },
-];
-
 export default function Home() {
   const location = useLocation();
+  const { language } = useContext(LanguageContext)!;
+  const hero = homeHero[language];
+  const howWorks = homeGuide[language];
 
   useEffect(() => {
     if (location.hash === "#how-it-works") {
@@ -41,20 +33,20 @@ export default function Home() {
         <section className="grid items-center gap-8 bg-home-hero-background p-6 grid-cols-1 md:grid-cols-[55fr_45fr] md:p-10 lg:p-12 xl:p-14 2xl:p-16 transition-colors duration-200">
           <div>
             <h1 className="font-editorial font-normal leading-tight tracking-tight text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl">
-              Choose a <br /> movie together.
+              {hero.title}
             </h1>
 
             <p className="mt-4 text-base leading-relaxed sm:text-lg text-home-description">
-              The winning pick is tonight’s movie.{" "}
+              {hero.description}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 className="rounded-lg bg-main-button-background px-5 py-3 font-bold text-main-button-text"
               >
-                Create Room
+                {hero.createRoom}
               </button>
-              <span className="text-sm text-home-description">No sign-up</span>
+              <span className="text-sm text-home-description">{hero.noSignup}</span>
             </div>
           </div>
 
@@ -63,7 +55,9 @@ export default function Home() {
               <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-home-vote-highlight-background text-page-link">
                 <Vote size={20} aria-hidden="true" />
               </span>
-              <h2 className="text-2xl lg:text-3xl font-bold">Friday Movie Night</h2>
+              <h2 className="text-2xl lg:text-3xl font-bold">
+                {hero.previewTitle}
+              </h2>
             </div>
 
             <ul className="flex flex-col gap-2">
@@ -80,18 +74,18 @@ export default function Home() {
                     <h3 className="font-editorial text-lg">{pick.title}</h3>
                     {pick.author && (
                       <p className="text-xs text-home-description">
-                        Suggested by {pick.author}
+                        {hero.suggestedBy.replace("{name}", pick.author)}
                       </p>
                     )}
                   </div>
 
                   {pick.author ? (
                     <span className="rounded-md border border-home-vote-highlight-border bg-home-vote-highlight-background px-3 py-2 text-sm font-semibold text-page-link">
-                      Vote
+                      {hero.vote}
                     </span>
                   ) : (
                     <span className="text-xs whitespace-nowrap text-home-description">
-                      Your pick
+                      {hero.yourPick}
                     </span>
                   )}
                 </li>
@@ -99,7 +93,7 @@ export default function Home() {
             </ul>
 
             <p className="mt-3 text-xs text-home-description">
-              One vote per person
+              {hero.oneVote}
             </p>
           </section>
         </section>
@@ -111,12 +105,12 @@ export default function Home() {
             aria-hidden="true"
             className="h-6 w-1 rounded-sm bg-main-button-background"
           />
-          <h2 className="text-3xl tracking-tight lg:text-4xl">How it works</h2>
+          <h2 className="text-3xl tracking-tight lg:text-4xl">{howWorks.title}</h2>
           <span aria-hidden="true" className="h-px flex-1 bg-default-border" />
         </div>
 
         <ol className="mt-5 grid gap-3 md:grid-cols-3 lg:gap-4">
-          {steps.map(({ title, text }, index) => (
+          {howWorks.steps.map(({ title, text }, index) => (
             <li
               key={title}
               className="flex rounded-xl border border-default-border bg-home-card-background transition-colors duration-200"

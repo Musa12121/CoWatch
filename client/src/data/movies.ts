@@ -67,22 +67,6 @@ const movies = [
     type: "movie",
   },
   {
-    id: 5,
-    name: "KPop Demon Hunters",
-    watchProvider: ["Netflix"],
-    watchUrl: ["https://www.netflix.com/az/title/81498621"],
-    year: 2025,
-    country: "USA",
-    description:
-      "Three K-pop stars defend their fans from demons when a rival boy band turns out to be their toughest enemy.",
-    synopsis:
-      "Rumi, Mira, and Zoey fill arenas as the K-pop group HUNTR/X. Between shows, they use their music to protect the world from demons. When a rival boy band called the Saja Boys starts winning over their fans, the trio has to figure out how to fight an enemy that can sell out a concert too.",
-    duration: 95,
-    genres: ["Animation", "Fantasy", "Music"],
-    imageUrl: "/posters/kpop-demon-hunters-2025.jpg",
-    type: "movie",
-  },
-  {
     id: 6,
     name: "Wake Up Dead Man: A Knives Out Mystery",
     watchProvider: ["Netflix"],
@@ -512,38 +496,6 @@ const movies = [
     duration: 105,
     genres: ["Documentary", "Horror", "Silent"],
     imageUrl: "/posters/haxan.jpg",
-    type: "movie",
-  },
-  {
-    id: 33,
-    name: "Battleship Potemkin",
-    watchProvider: ["Wikimedia Commons"],
-    watchUrl: ["https://commons.wikimedia.org/wiki/File:Battleship_Potemkin_(1925).webm"],
-    year: 1925,
-    country: "Soviet Union",
-    description:
-      "A mutiny over rotten meat spreads from a warship to the shore. The Odessa Steps show what editing alone can do.",
-    synopsis:
-      "Sailors serving on a Russian battleship refuse to eat rotten meat, and a confrontation with their officers turns into a mutiny. When the ship reaches Odessa, people come to the waterfront in support. The authorities respond, turning a protest aboard one ship into a much larger confrontation.",
-    duration: 71,
-    genres: ["Drama", "History", "Silent"],
-    imageUrl: "/posters/battleship-potemkin.jpg",
-    type: "movie",
-  },
-  {
-    id: 34,
-    name: "Man with a Movie Camera",
-    watchProvider: ["Wikimedia Commons"],
-    watchUrl: ["https://commons.wikimedia.org/wiki/File:Man_with_a_Movie_Camera_(1929)_by_Dziga_Vertov.webm"],
-    year: 1929,
-    country: "Soviet Union",
-    description:
-      "Dziga Vertov sends a cameraman through a city waking up, then lets the editor turn daily life into visual rhythm.",
-    synopsis:
-      "A cameraman and an editor spend a day turning city life into a film. Workers arrive at factories, trams pass busy intersections, and crowds gather for sports and entertainment. The film also shows the camera and the editing table, inviting viewers to see how those everyday moments were put together.",
-    duration: 67,
-    genres: ["Documentary", "Silent"],
-    imageUrl: "/posters/man-with-a-movie-camera.jpg",
     type: "movie",
   },
   {
@@ -1762,38 +1714,6 @@ const movies = [
     duration: 86,
     genres: ["Comedy"],
     imageUrl: "/posters/tosun-pasa-1976.jpg",
-    type: "movie",
-  },
-  {
-    id: 111,
-    name: "Иван Васильевич меняет профессию",
-    watchProvider: ["YouTube"],
-    watchUrl: ["https://www.youtube.com/watch?v=TQ8onQu5QKY"],
-    year: 1973,
-    country: "Soviet Union",
-    description:
-      "A Moscow inventor opens a doorway to the past, swapping a building manager with Ivan the Terrible.",
-    synopsis:
-      "An inventor in Moscow opens a passage between his apartment and the court of Ivan the Terrible. The tsar gets stuck in the modern city, while a building manager who looks like him lands in the past with a thief. Both sides try to make sense of a man behaving nothing like the person they expected.",
-    duration: 92,
-    genres: ["Adventure", "Comedy", "Sci-fi"],
-    imageUrl: "/posters/ivan-vasilyevich-1973.jpg",
-    type: "movie",
-  },
-  {
-    id: 112,
-    name: "Бриллиантовая рука",
-    watchProvider: ["YouTube"],
-    watchUrl: ["https://www.youtube.com/watch?v=M9cGHdVbNXI"],
-    year: 1968,
-    country: "Soviet Union",
-    description:
-      "Jewel smugglers mistake a tourist for their courier and hide diamonds inside his plaster cast.",
-    synopsis:
-      "A Soviet tourist slips while on a trip abroad and is mistaken for a courier by jewel smugglers. They put diamonds in his plaster cast, and he returns home unaware of what his broken arm is carrying. Once the mix-up comes to light, the police need his help getting the smugglers to reveal themselves.",
-    duration: 99,
-    genres: ["Comedy", "Crime"],
-    imageUrl: "/posters/the-diamond-arm-1968.jpg",
     type: "movie",
   },
   {

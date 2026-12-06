@@ -2,9 +2,18 @@ import { Link, Navigate, useParams } from "react-router";
 import movies from "../data/movies";
 import { ChevronLeft } from "lucide-react";
 import WatchButton from "../components/WatchButton";
+import { countryTranslations, genreTranslations } from "../data/translations";
+import { LanguageContext } from "../context/LanguageContext";
+import { useContext } from "react";
+import {movieTranslations} from "../data/translations";
+import { movieTexts } from "../data/movieTexts";
 
 export default function MovieDetails() {
   const { id } = useParams<{ id: string }>();
+  const { language } = useContext(LanguageContext)!;
+  const countryLabels = countryTranslations[language];
+  const genreLabels = genreTranslations[language];
+  const movieLabels = movieTranslations[language];
   const parsedId = Number(id);
 
   const movie = movies.find((movie) => movie.id === parsedId);
@@ -20,7 +29,7 @@ export default function MovieDetails() {
         className="mb-6 inline-flex h-11.5 items-center gap-2 rounded-sm border border-catalog-filter-border bg-catalog-filter-background px-5.5 text-sm font-semibold text-page-text transition-colors duration-200 hover:bg-[#e9dfcd] dark:hover:bg-[#3d3830]"
       >
         <ChevronLeft size={17} aria-hidden="true" />
-        Back to catalog
+        {movieLabels.backToCatalog}
       </Link>
 
       <article className="grid grid-cols-[2fr_3fr] gap-3 rounded-xl border border-default-border bg-catalog-card-background p-3 sm:gap-6 sm:p-6 md:grid-cols-[220px_1fr] lg:w-230">
@@ -36,24 +45,24 @@ export default function MovieDetails() {
           </h1>
 
           <p className="text-sm text-catalog-movie-details">
-            <strong>Year:</strong> {movie.year}
+            <strong>{movieLabels.year}:</strong> {movie.year}
           </p>
-          <p className="text-sm text-catalog-movie-details">{movie.country}</p>
-          <p className="text-sm leading-relaxed">{movie.synopsis}</p>
+          <p className="text-sm text-catalog-movie-details">{movie.country.split(", ").map((name) => countryLabels[name]).join(", ")}</p>
+          <p className="text-sm leading-relaxed">{movieTexts[movie.id]?.[language].synopsis || movie.synopsis}</p>
 
-          <ul className="flex flex-wrap gap-1.5" aria-label="Genres">
+          <ul className="flex flex-wrap gap-1.5" aria-label={movieLabels.genres}>
             {movie.genres.map((genre) => (
               <li
                 key={genre}
                 className="rounded border border-default-border bg-catalog-genre-background px-2 py-0.5 text-xs text-catalog-movie-details"
               >
-                {genre}
+                {genreLabels[genre]}
               </li>
             ))}
           </ul>
 
           <p className="border-t border-default-border pt-3 text-sm text-catalog-movie-details">
-            {movie.duration} min
+            {movie.duration} {movieLabels.minutes}
           </p>
           {movie.watchUrl.length > 0 && (
             <div className="self-start">

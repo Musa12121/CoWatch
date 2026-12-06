@@ -1,70 +1,86 @@
 import { Link } from "react-router";
+import { useContext } from "react";
+import { LanguageContext } from "../context/LanguageContext";
+import {
+  footerTranslations,
+  legalBody,
+  legalHeadings,
+  translations,
+} from "../data/translations";
+
+const updatedDates = {
+  en: "November 24, 2026",
+  az: "24 noyabr 2026",
+  tr: "24 Kasım 2026",
+  ru: "24 ноября 2026",
+};
 
 export default function Legal() {
+  const { language } = useContext(LanguageContext)!;
+  const legalLabels = legalHeadings[language];
+  const footerLabels = footerTranslations[language];
+  const legalBodyLabels = legalBody[language];
+
   return (
     <main className="mx-auto w-9/10 flex flex-col gap-y-8 py-8 md:w-3/4 xl:w-1/2">
       <header className="flex flex-col gap-y-3">
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-          Terms &amp; Privacy
+          {footerLabels.terms}
         </h1>
         <p className="text-sm text-description-text transition-colors duration-200">
-          Updated <time dateTime="2026-11-24">November 24, 2026</time>
+          {legalLabels.updated}{" "}
+          <time dateTime="2026-11-24">{updatedDates[language]}</time>
         </p>
         <nav className="flex flex-wrap gap-4 text-sm">
           <a href="#terms" className="underline">
-            Terms of Service
+            {legalLabels.terms}
           </a>
           <a href="#privacy" className="underline">
-            Privacy Notice
+            {legalLabels.privacy}
           </a>
           <a href="#contact" className="underline">
-            Contact
+            {translations[language].contact}
           </a>
         </nav>
       </header>
 
-      <section id="terms" className="flex flex-col gap-4 border-t border-default-border pt-6">
-        <h2 className="text-2xl font-semibold">Terms of Service</h2>
+      <section
+        id="terms"
+        className="flex flex-col gap-4 border-t border-default-border pt-6"
+      >
+        <h2 className="text-2xl font-semibold">{legalLabels.terms}</h2>
 
         <div className="flex flex-col gap-1">
-          <h3 className="font-semibold">Using rooms</h3>
+          <h3 className="font-semibold">{legalLabels.usingRooms}</h3>
           <p className="leading-relaxed text-description-text">
-            CoWatch lets you invite people to a room, vote on a film, and watch
-            it together. Share invites with the people you mean to invite. Use a
-            nickname and avoid posting other people’s private information.
-            Harassment, impersonation, and attempts to disrupt the service are
-            prohibited.
+            {legalBodyLabels.usingRooms}
           </p>
         </div>
 
         <div className="flex flex-col gap-1">
-          <h3 className="font-semibold">Room admins</h3>
+          <h3 className="font-semibold">{legalLabels.roomAdmins}</h3>
           <p className="leading-relaxed text-description-text">
-            Admins can promote members, remove members, and delete the room.
-            Deleting a room ends the session for everyone. Admins also control
-            shared playback.
+            {legalBodyLabels.roomAdmins}
           </p>
         </div>
 
         <div className="flex flex-col gap-1">
-          <h3 className="font-semibold">Film and artwork rights</h3>
+          <h3 className="font-semibold">{legalLabels.filmRights}</h3>
           <p className="leading-relaxed text-description-text">
-            Film and image rights belong to their respective rights holders.
-            Follow the license for the edition you use. Copyright status can
-            vary by country and by edition. Film availability may change.
+            {legalBodyLabels.filmRights}
           </p>
           <div className="flex flex-wrap gap-4 text-sm">
             <Link
               to="/credits/licensing"
               className="underline underline-offset-4"
             >
-              Film licensing
+              {legalLabels.filmLicensing}
             </Link>
             <Link
               to="/credits/posters"
               className="underline underline-offset-4"
             >
-              Poster credits
+              {footerLabels.posterCredits}
             </Link>
           </div>
         </div>
@@ -74,48 +90,33 @@ export default function Legal() {
         id="privacy"
         className="flex flex-col gap-4 border-t border-default-border pt-6"
       >
-        <h2 className="text-2xl font-semibold">Privacy Notice</h2>
+        <h2 className="text-2xl font-semibold">{legalLabels.privacy}</h2>
 
         <div className="flex flex-col gap-1">
-          <h3 className="font-semibold">Room information</h3>
+          <h3 className="font-semibold">{legalLabels.roomInfo}</h3>
           <p className="leading-relaxed text-description-text">
-            To run the room, CoWatch stores the room name, group size, member
-            nicknames and roles, film picks, votes, and the shared playback
-            position. Anyone with the invite can see the room name, creator’s
-            nickname, and how full the room is. Members see each other’s
-            nicknames. Picks and their authors become visible when voting opens,
-            and vote totals appear in the results.
+            {legalBodyLabels.roomInfo}
           </p>
         </div>
 
         <div className="flex flex-col gap-1">
-          <h3 className="font-semibold">Room cookie</h3>
+          <h3 className="font-semibold">{legalLabels.roomCookie}</h3>
           <p className="leading-relaxed text-description-text">
-            When you create or join a room, CoWatch sets a cookie with a random
-            identifier to remember your seat. The app stores that identifier
-            with your room membership. The cookie can last up to one year.
-            Clearing it removes that browser’s access to the seat.
+            {legalBodyLabels.roomCookie}
           </p>
         </div>
 
         <div className="flex flex-col gap-1">
-          <h3 className="font-semibold">Hosting and video requests</h3>
+          <h3 className="font-semibold">{legalLabels.hosting}</h3>
           <p className="leading-relaxed text-description-text">
-            Vercel serves the website and a hosted database stores room
-            information. When your browser loads a film, it requests the video
-            directly from its media host. These providers may process connection
-            details such as your IP address and browser information to deliver
-            and operate their services.
+            {legalBodyLabels.hosting}
           </p>
         </div>
 
         <div className="flex flex-col gap-1">
-          <h3 className="font-semibold">How long room data stays</h3>
+          <h3 className="font-semibold">{legalLabels.retention}</h3>
           <p className="leading-relaxed text-description-text">
-            Rooms stay in the app database until an admin deletes them. Admins
-            can remove guests from a room. Deleting the room removes its
-            members, picks, votes, and playback state from the app database.
-            Hosting logs and backups may follow separate retention schedules.
+            {legalBodyLabels.retention}
           </p>
         </div>
       </section>
@@ -124,11 +125,11 @@ export default function Legal() {
         id="contact"
         className="flex flex-col gap-4 border-t border-default-border pt-6"
       >
-        <h2 className="text-2xl font-semibold">Contact</h2>
+        <h2 className="text-2xl font-semibold">
+          {translations[language].contact}
+        </h2>
         <p className="leading-relaxed text-description-text">
-          Use these contacts for questions, requests about your room data, or
-          film and artwork rights concerns. For a rights report, include the
-          title and the catalog page.
+          {legalBodyLabels.contact}
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-page-text">
           <a

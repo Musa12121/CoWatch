@@ -1,4 +1,9 @@
 import { Search } from "lucide-react";
+import { LanguageContext } from "../context/LanguageContext";
+import { useContext } from "react";
+import { catalogTranslations } from "../data/translations";
+import { genreTranslations } from "../data/translations";
+import {countryTranslations} from "../data/translations";
 
 interface CatalogControlsProps {
   search: string;
@@ -17,14 +22,6 @@ interface CatalogControlsProps {
   setTitleType: (value: string) => void;
 }
 
-const titleTypes = [
-  { value: "", label: "All titles" },
-  { value: "movie", label: "Movies" },
-  { value: "short", label: "Short films" },
-  { value: "series", label: "Series" },
-  { value: "anime", label: "Anime" },
-];
-
 export default function CatalogControls({
   search,
   setSearch,
@@ -41,10 +38,23 @@ export default function CatalogControls({
   titleType,
   setTitleType,
 }: CatalogControlsProps) {
+  const { language } = useContext(LanguageContext)!;
+  const text = catalogTranslations[language];
+  const genreLabels = genreTranslations[language];
+  const countryLabels = countryTranslations[language];
+
+  const titleTypes = [
+    { value: "", label: text.all },
+    { value: "movie", label: text.movie },
+    { value: "short", label: text.short },
+    { value: "series", label: text.series },
+    { value: "anime", label: text.anime },
+  ];
+
   return (
     <div className="flex flex-col gap-4">
       <label className="grid w-full gap-1.5 sm:w-115">
-        <span className="text-sm font-semibold">Search titles</span>
+        <span className="text-sm font-semibold">{text.searchTitles}</span>
 
         <span className="relative">
           <Search
@@ -56,15 +66,15 @@ export default function CatalogControls({
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Enter a title"
+            placeholder={text.searchPlaceholder}
             className="py-2.5 w-full rounded-md border border-catalog-filter-border bg-catalog-filter-background pr-3 pl-10 text-base transition-colors duration-200 placeholder:text-description-text placeholder:transition-colors placeholder:duration-200"
           />
         </span>
       </label>
-      <div aria-label="Title type" className="flex flex-wrap gap-2">
+      <div aria-label={text.titleType} className="flex flex-wrap gap-2">
         {titleTypes.map(({ value, label }) => (
           <button
-            key={label}
+            key={value}
             type="button"
             aria-pressed={titleType === value}
             onClick={() => setTitleType(value)}
@@ -76,63 +86,63 @@ export default function CatalogControls({
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <label className="grid gap-1.5">
-          <span className="text-sm font-semibold">Country</span>
+          <span className="text-sm font-semibold">{text.country}</span>
           <select
             value={country}
             onChange={(e) => setCountry(e.target.value)}
             className="rounded-md border border-catalog-filter-border bg-catalog-filter-background px-3 py-2.5 text-base transition-colors duration-200"
           >
-            <option value="">All countries</option>
+            <option value="">{text.allCountries}</option>
             {countries.map((option) => (
               <option key={option} value={option}>
-                {option}
+                {countryLabels[option]}
               </option>
             ))}
           </select>
         </label>
         <label className="grid gap-1.5">
-          <span className="text-sm font-semibold">Genre</span>
+          <span className="text-sm font-semibold">{text.genre}</span>
           <select
             value={genre}
             onChange={(e) => setGenre(e.target.value)}
             className="rounded-md border border-catalog-filter-border bg-catalog-filter-background px-3 py-2.5 text-base transition-colors duration-200"
           >
-            <option value="">All genres</option>
-            {genres.map((option) => (
-              <option key={option} value={option}>
-                {option}
+            <option value="">{text.allGenres}</option>
+            {genres.map((genre) => (
+              <option key={genre} value={genre}>
+                {genreLabels[genre]}
               </option>
             ))}
           </select>
         </label>
 
         <label className="grid gap-1.5">
-          <span className="text-sm font-semibold">Duration</span>
+          <span className="text-sm font-semibold">{text.duration}</span>
           <select
             value={durationFilter}
             onChange={(e) => setDurationFilter(e.target.value)}
             className="rounded-md border border-catalog-filter-border bg-catalog-filter-background px-3 py-2.5 text-base transition-colors duration-200"
           >
-            <option value="">Any duration</option>
-            <option value="short">Short</option>
-            <option value="medium">Medium</option>
-            <option value="long">Long</option>
+            <option value="">{text.anyDuration}</option>
+            <option value="short">{text.shortDuration}</option>
+            <option value="medium">{text.mediumDuration}</option>
+            <option value="long">{text.longDuration}</option>
           </select>
         </label>
         <label className="grid gap-1.5">
-          <span className="text-sm font-semibold">Sort by</span>
+          <span className="text-sm font-semibold">{text.sortBy}</span>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
             className="rounded-md border border-catalog-filter-border bg-catalog-filter-background px-3 py-2.5 text-base transition-colors duration-200"
           >
-            <option value="">Popular first</option>
-            <option value="title-asc">Title A–Z</option>
-            <option value="title-desc">Title Z–A</option>
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
-            <option value="shortest">Shortest first</option>
-            <option value="longest">Longest first</option>
+            <option value="">{text.popular}</option>
+            <option value="title-asc">{text.titleAsc}</option>
+            <option value="title-desc">{text.titleDesc}</option>
+            <option value="newest">{text.newest}</option>
+            <option value="oldest">{text.oldest}</option>
+            <option value="shortest">{text.shortest}</option>
+            <option value="longest">{text.longest}</option>
           </select>
         </label>
       </div>

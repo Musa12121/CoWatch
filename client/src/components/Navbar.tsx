@@ -4,16 +4,21 @@ import Contact from "./Contact";
 import { useContext } from "react";
 import { ThemeContext } from "../context/ThemeContext";
 import JoinRoom from "./JoinRoom";
+import { LanguageContext, type Language } from "../context/LanguageContext";
+import { translations } from "../data/translations";
 
 export default function Navbar() {
   const { isDark, setIsDark } = useContext(ThemeContext)!;
+  const { language, setLanguage } = useContext(LanguageContext)!;
+
+  const text = translations[language];
 
   return (
     <header className="w-full border-b border-default-border flex justify-center transition-colors duration-200">
       <div className="flex flex-wrap md:flex-nowrap w-9/10 items-center justify-between gap-x-2 gap-y-5 pt-1.5 md:h-18">
         <Link
           to="/"
-          aria-label="CoWatch home"
+          aria-label={`CoWatch - ${text.home}`}
           className="flex items-center gap-2"
         >
           <img
@@ -27,7 +32,7 @@ export default function Navbar() {
         </Link>
 
         <nav
-          aria-label="Main navigation"
+          aria-label={text.mainNavigation}
           className="order-last md:order-0 flex h-11 md:h-full w-full  md:flex-1 justify-center gap-8 sm:gap-3 lg:gap-9 xl:gap-12 font-nav font-extrabold"
         >
           <NavLink
@@ -40,7 +45,7 @@ export default function Navbar() {
               }`
             }
           >
-            Home
+            {text.home}
           </NavLink>
           <NavLink
             to="/catalog"
@@ -52,7 +57,7 @@ export default function Navbar() {
               }`
             }
           >
-            Catalog
+            {text.catalog}
           </NavLink>
           <Contact />
         </nav>
@@ -60,18 +65,40 @@ export default function Navbar() {
         <div className="nav-controls flex shrink-0 items-center gap-2">
           <JoinRoom />
 
-          <button
-            type="button"
-            aria-label="Language: English"
-            className="flex h-10.5 w-11.5 items-center justify-center gap-0.5 rounded-md border border-navbar-control-border bg-navbar-control-background text-xs font-semibold transition-colors duration-200"
-          >
-            EN <ChevronDown size={13} aria-hidden="true" />
-          </button>
+          <div className="relative grid h-11 w-11.5 place-items-center rounded-md border border-navbar-control-border bg-navbar-control-background focus-within:outline-2 focus-within:outline-page-link">
+            <span
+              aria-hidden="true"
+              className="flex items-center gap-0.5 text-xs font-semibold uppercase"
+            >
+              {language}
+              <ChevronDown size={13} />
+            </span>
+
+            <select
+              aria-label={text.language}
+              value={language}
+              onChange={(e) => setLanguage(e.target.value as Language)}
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+            >
+              <option value="en" lang="en">
+                English
+              </option>
+              <option value="az" lang="az">
+                Azərbaycanca
+              </option>
+              <option value="tr" lang="tr">
+                Türkçe
+              </option>
+              <option value="ru" lang="ru">
+                Русский
+              </option>
+            </select>
+          </div>
 
           <label className="relative grid size-10 place-items-center rounded-full border border-default-border bg-navbar-control-background transition-colors duration-200">
             <input
               type="checkbox"
-              aria-label="Dark mode"
+              aria-label={text.darkMode}
               checked={isDark}
               onChange={(e) => setIsDark(e.target.checked)}
               className="peer absolute inset-0 size-full opacity-0"

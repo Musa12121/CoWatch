@@ -1,10 +1,15 @@
 import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { translations } from "../data/translations";
+import { useContext } from "react";
+import { LanguageContext } from "../context/LanguageContext";
 
 export default function Contact() {
   const [isOpen, setIsOpen] = useState(false);
   const contactButton = useRef<HTMLButtonElement>(null);
+  const { language } = useContext(LanguageContext)!;
+  const text = translations[language];
 
   useEffect(() => {
     if (!isOpen) return;
@@ -30,7 +35,7 @@ export default function Contact() {
         className="cursor-pointer text-navbar-link hover:text-page-text transition-colors duration-200"
         onClick={() => setIsOpen(true)}
       >
-        Contact
+        {text.contact}
       </button>
 
       {isOpen &&
@@ -46,15 +51,15 @@ export default function Contact() {
           >
             <div
               role="dialog"
-              aria-label="contact"
+              aria-label={text.contact}
               className="w-9/10 sm:w-96 rounded-xl border border-default-border bg-contact-popup-background p-6 font-nav font-extrabold text-contact-popup-text"
             >
               <div className="flex items-start justify-between gap-4">
-                <h2 className="text-[28px] font-bold">Contact</h2>
+                <h2 className="text-[28px] font-bold">{text.contact}</h2>
                 <button
                   autoFocus
                   type="button"
-                  aria-label="Close contact popup"
+                  aria-label={text.close}
                   className="cursor-pointer text-sm text-contact-close-icon hover:text-contact-popup-text transition-colors duration-150"
                   onClick={() => setIsOpen(false)}
                 >

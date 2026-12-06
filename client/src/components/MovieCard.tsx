@@ -1,6 +1,9 @@
 import { Clock } from "lucide-react";
 import { Link } from "react-router";
 import WatchButton from "./WatchButton";
+import { countryTranslations, genreTranslations, movieTranslations } from "../data/translations";
+import { LanguageContext } from "../context/LanguageContext";
+import { useContext } from "react";
 
 interface MovieCardProps {
   id: number;
@@ -32,6 +35,10 @@ export default function MovieCard({
   const minutesLabel = minutes > 0 ? ` ${minutes}m` : "";
   const durationText =
     hours > 0 ? `${hours}h${minutesLabel}` : `${duration} min`;
+  const { language } = useContext(LanguageContext)!;
+  const countryLabels = countryTranslations[language];
+  const genreLabels = genreTranslations[language];
+  const movieLabels = movieTranslations[language];
 
   return (
     <article className="flex gap-4 rounded-xl border border-default-border bg-catalog-card-background p-3 sm:flex-col transition-colors duration-200">
@@ -54,16 +61,18 @@ export default function MovieCard({
             </Link>
           </h2>
         </h2>
-        <p className="text-xs text-catalog-movie-details">{country}</p>
+        <p className="text-xs text-catalog-movie-details">
+          {country.split(", ").map((name) => countryLabels[name]).join(", ")}
+        </p>
         <p className="text-sm leading-normal line-clamp-3">{description}</p>
 
-        <ul className="flex flex-wrap gap-1.5" aria-label="Genres">
+        <ul className="flex flex-wrap gap-1.5" aria-label={movieLabels.genres}>
           {genres.map((genre) => (
             <li
               key={genre}
               className="rounded border border-default-border px-2 py-0.5 text-xs whitespace-nowrap text-catalog-movie-details bg-catalog-genre-background"
             >
-              {genre}
+              {genreLabels[genre]}
             </li>
           ))}
         </ul>
@@ -73,11 +82,11 @@ export default function MovieCard({
             <Clock size={14} aria-hidden="true" />
             {durationText}
           </span>
-            <WatchButton
-              name={name}
-              watchProvider={watchProvider}
-              watchUrl={watchUrl}
-            />
+          <WatchButton
+            name={name}
+            watchProvider={watchProvider}
+            watchUrl={watchUrl}
+          />
         </div>
       </div>
     </article>

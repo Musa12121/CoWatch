@@ -1,4 +1,10 @@
-const croppedPoster = "Cropped, color adjusted, and title added";
+import { useContext } from "react";
+import { LanguageContext } from "../context/LanguageContext";
+import {
+  footerTranslations,
+  posterCreditsTranslations,
+} from "../data/translations";
+
 
 const credits = [
   {
@@ -7,7 +13,7 @@ const credits = [
     source: "https://commons.wikimedia.org/wiki/File:Brad_Pitt_PF.jpg",
     license: "CC BY 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-    changes: croppedPoster,
+    changes: "cropped",
   },
   {
     title: "Titanic",
@@ -15,7 +21,7 @@ const credits = [
     source: "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg",
     license: "Public domain (U.S.)",
     licenseUrl: "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg",
-    changes: "Photo cropped with title added",
+    changes: "photoCropped",
   },
   {
     title: "John Wick",
@@ -23,7 +29,7 @@ const credits = [
     source: "https://commons.wikimedia.org/wiki/File:Keanu_Reeves_BW_2014.jpg",
     license: "CC BY 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-    changes: croppedPoster,
+    changes: "cropped",
   },
   {
     title: "The Great Gatsby",
@@ -33,16 +39,7 @@ const credits = [
     license: "Public domain (U.S.)",
     licenseUrl:
       "https://commons.wikimedia.org/wiki/File:The_Great_Gatsby_cover_1925_wikisource.jpg",
-    changes: "Framed to fit",
-  },
-  {
-    title: "KPop Demon Hunters",
-    creator: "Kevin Paul (co-director Maggie Kang)",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Maggie_Kang_-_Kpop_Demon_Hunters.jpg",
-    license: "CC BY 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
-    changes: croppedPoster,
+    changes: "framed",
   },
   {
     title: "Wake Up Dead Man: A Knives Out Mystery",
@@ -51,7 +48,7 @@ const credits = [
       "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Innocents%2C_High_Beach_-_geograph.org.uk_-_6581515.jpg",
     license: "CC BY-SA 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
-    changes: croppedPoster,
+    changes: "cropped",
   },
   {
     title: "Rebel Ridge",
@@ -60,7 +57,7 @@ const credits = [
       "https://commons.wikimedia.org/wiki/File:Vernon_Parish_courthouse_from_SW_1.jpg",
     license: "CC0 1.0",
     licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-    changes: croppedPoster,
+    changes: "cropped",
   },
   {
     title: "The Killer",
@@ -70,28 +67,28 @@ const credits = [
       "https://commons.wikimedia.org/wiki/File:TheKillerBFILFF051023_(8_of_22)_(53255176376)_Cropped.jpg",
     license: "CC BY 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-    changes: croppedPoster,
+    changes: "cropped",
   },
 ];
 
 credits.sort((a, b) => a.title.localeCompare(b.title));
 
 export default function PosterCredits() {
+  const { language } = useContext(LanguageContext)!;
+  const posterLabels = posterCreditsTranslations[language];
+  const changeLabels: Record<string, string> = posterLabels.changes;
+
   return (
     <main className="mx-auto w-9/10 py-8 lg:py-14">
       <h1 className="mb-6 text-5xl font-bold leading-none tracking-tight lg:text-6xl xl:text-7xl">
-        Poster credits
+        {footerTranslations[language].posterCredits}
       </h1>
 
       <section
-        aria-label="Artwork attribution"
+        aria-label={posterLabels.label}
         className="flex flex-col gap-2 text-[13px] leading-5 text-description-text transition-colors duration-200"
       >
-        <p>
-          CoWatch’s illustrated posters were generated for this catalog. The
-          archival and studio artwork listed here is cropped to fit the poster
-          frames.
-        </p>
+        <p>{posterLabels.intro}</p>
 
         <ul className="list-disc flex flex-col gap-1.5 pl-4.5">
           {credits.map((credit) => (
@@ -108,7 +105,7 @@ export default function PosterCredits() {
               >
                 {credit.license}
               </a>
-              {credit.changes && ` · ${credit.changes}`}
+              {credit.changes && ` · ${changeLabels[credit.changes]}`}
             </li>
           ))}
         </ul>

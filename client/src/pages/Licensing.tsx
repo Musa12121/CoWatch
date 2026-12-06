@@ -1,3 +1,10 @@
+import { useContext } from "react";
+import { LanguageContext } from "../context/LanguageContext";
+import {
+  footerTranslations,
+  licensingTranslations,
+} from "../data/translations";
+
 const films = [
   {
     title: "Fight Club",
@@ -20,11 +27,6 @@ const films = [
     url: "https://tv.apple.com/az/movie/the-great-gatsby/umc.cmc.6g93mscp6hq913vboblz5oxz6",
   },
   {
-    title: "KPop Demon Hunters",
-    provider: "Netflix",
-    url: "https://www.netflix.com/title/81498621",
-  },
-  {
     title: "Wake Up Dead Man: A Knives Out Mystery",
     provider: "Netflix",
     url: "https://www.netflix.com/title/81458424",
@@ -44,19 +46,21 @@ const films = [
 films.sort((a, b) => a.title.localeCompare(b.title));
 
 export default function Licensing() {
+  const { language } = useContext(LanguageContext)!;
+  const text = licensingTranslations[language];
+
   return (
     <main className="mx-auto w-9/10 py-8 lg:py-14">
       <h1 className="mb-6 text-5xl font-bold leading-none tracking-tight lg:text-6xl xl:text-7xl">
-        Licensing
+        {footerTranslations[language].licensing}
       </h1>
 
       <section
-        aria-label="Film licenses"
+        aria-label={text.label}
         className="flex flex-col gap-2 text-[13px] leading-5 text-description-text transition-colors duration-200"
       >
         <p>
-          These films link to external streaming services. Availability and
-          pricing depend on the provider and your region.
+          {text.intro}
         </p>
 
         <ul className="list-disc flex flex-col gap-2 pl-4.5">
