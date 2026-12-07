@@ -9,6 +9,7 @@ import PosterCredits from "./pages/PosterCredits";
 import Licensing from "./pages/Licensing";
 import MovieDetails from "./pages/MovieDetails";
 import CreateRoom from "./pages/CreateRoom";
+import Lobby from "./pages/Lobby";
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="/credits/licensing" element={<Licensing />} />
         <Route path="/catalog/:id" element={<MovieDetails />} />
         <Route path="/create-room" element={<CreateRoom />} />
+        <Route path="/room/:roomId" element={<Lobby />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

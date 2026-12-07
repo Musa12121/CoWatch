@@ -1,8 +1,11 @@
+import cors from "cors";
 import express from 'express'
 import { randomUUID } from "node:crypto";
 
 const app = express();
+
 app.use(express.json());
+app.use(cors({ origin: "http://localhost:5173" }));
 
 type Member = {
     nickname: string;
@@ -100,6 +103,26 @@ app.post("/api/rooms/:roomId/join", (req, res) => {
     return res.status(201).json({
         roomId: room.id,
         memberToken: member.token,
+    });
+});
+
+app.get("/api/rooms/:roomId", (req, res) => {
+    const room = rooms.get(req.params.roomId);
+
+    if (!room) {
+        return res.status(404).json({ message: "Room not found." });
+    }
+
+    const members = room.members.map((member) => ({
+        nickname: member.nickname,
+        isAdmin: member.isAdmin,
+    }));
+
+    return res.json({
+        roomId: room.id,
+        name: room.name,
+        capacity: room.capacity,
+        members,
     });
 });
 
