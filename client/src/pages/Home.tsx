@@ -33,7 +33,7 @@ export default function Home() {
         <div aria-hidden="true" className={movieLines} />
         <section className="grid items-center gap-8 bg-home-hero-background p-6 grid-cols-1 md:grid-cols-[55fr_45fr] md:p-10 lg:p-12 xl:p-14 2xl:p-16 transition-colors duration-200">
           <div>
-            <h1 className="font-editorial font-normal leading-tight tracking-tight text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl">
+            <h1 className="font-editorial font-normal leading-tight tracking-tight text-4xl md:text-6xl lg:text-7xl 2xl:text-7xl">
               {hero.title}
             </h1>
 
@@ -42,7 +42,7 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link to="/create-room"
-                className="rounded-lg bg-main-button-background px-5 py-3 font-bold text-main-button-text"
+                className="rounded-lg bg-main-button-background px-5 py-3 font-bold text-main-button-text hover:scale-105 active:scale-95 transition-transform duration-200"
               >
                 {hero.createRoom}
               </Link>

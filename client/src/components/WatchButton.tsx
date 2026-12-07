@@ -23,7 +23,7 @@ export default function WatchButton({
       <button
         type="button"
         aria-label={movieLabels.watchTitle.replace("{title}", name)}
-        className="inline-flex items-center gap-2 rounded-md bg-main-button-background px-3 py-2 text-sm font-semibold text-main-button-text"
+        className="inline-flex items-center gap-2 rounded-md bg-main-button-background px-3 py-2 text-sm font-semibold text-main-button-text hover:bg-[#925d20] dark:hover:bg-[#dfac5f] active:scale-95 transition-transform duration-200"
         onClick={() => dialog.current?.showModal()}
       >
         <Play size={15} aria-hidden="true" />
