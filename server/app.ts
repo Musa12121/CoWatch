@@ -113,9 +113,12 @@ app.get("/api/rooms/:roomId", (req, res) => {
         return res.status(404).json({ message: "Room not found." });
     }
 
+    const authorization = req.get("Authorization");
+
     const members = room.members.map((member) => ({
         nickname: member.nickname,
         isAdmin: member.isAdmin,
+        isYou: authorization === "Bearer " + member.token,
     }));
 
     return res.json({

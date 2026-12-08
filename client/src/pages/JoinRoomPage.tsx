@@ -1,0 +1,75 @@
+import { useRef } from "react";
+import { useState, type SubmitEvent } from "react";
+import { useNavigate, useParams } from "react-router";
+
+export default function JoinRoomPage() {
+  const nicknameInput = useRef<HTMLInputElement>(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const { roomId } = useParams();
+  const navigate = useNavigate();
+
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    const form = new FormData(e.currentTarget);
+    const nickname = form.get("nickname");
+
+    fetch(`http://localhost:3001/api/rooms/${roomId}/join`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nickname }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.message) {
+          throw new Error(data.message);
+        }
+
+        sessionStorage.setItem(
+          `memberToken-room-${data.roomId}`,
+          data.memberToken,
+        );
+        navigate(`/room/${data.roomId}`);
+      })
+      .catch((error) => setError(error.message))
+      .finally(() => setLoading(false));
+  }
+  
+
+  return (
+    <main className="mx-auto my-8 w-11/12 rounded-xl border border-default-border bg-home-card-background p-6 sm:w-108">
+      <h1 className="text-3xl font-bold">Join a room</h1>
+
+      <form className="mt-6 grid gap-4" onSubmit={(e) => handleSubmit(e)}>
+        <label className="grid gap-2 text-sm font-semibold">
+          Your nickname
+          <input
+            className="room-input"
+            name="nickname"
+            autoComplete="nickname"
+            maxLength={32}
+            required
+            ref={nicknameInput}
+          />
+        </label>
+
+        {error && (
+          <p role="alert" className="text-red-500">
+            {error}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          className="rounded-md bg-main-button-background px-5 py-3 font-semibold text-main-button-text"
+          disabled={loading}
+        >
+          Join room
+        </button>
+      </form>
+    </main>
+  );
+}

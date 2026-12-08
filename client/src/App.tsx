@@ -10,6 +10,7 @@ import Licensing from "./pages/Licensing";
 import MovieDetails from "./pages/MovieDetails";
 import CreateRoom from "./pages/CreateRoom";
 import Lobby from "./pages/Lobby";
+import JoinRoomPage from "./pages/JoinRoomPage";
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/catalog/:id" element={<MovieDetails />} />
         <Route path="/create-room" element={<CreateRoom />} />
         <Route path="/room/:roomId" element={<Lobby />} />
+        <Route path="/room/:roomId/join" element={<JoinRoomPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

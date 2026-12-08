@@ -1,13 +1,35 @@
 import { Ticket, X, Link2 } from "lucide-react";
 import { useRef } from "react";
 import { translations } from "../data/translations";
-import { useContext } from "react";
+import { useContext, useState,type SubmitEvent } from "react";
 import { LanguageContext } from "../context/LanguageContext";
+import { useNavigate } from "react-router";
 
 export default function JoinRoom() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { language } = useContext(LanguageContext)!;
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
   const text = translations[language];
+
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const form = new FormData(e.currentTarget);
+    const invite = String(form.get("invite") || "").trim();
+
+    const linkStart = window.location.origin + "/room/";
+    const roomId = invite.replace(linkStart, "").replace("/join", "");
+
+    if (roomId.length !== 36 || roomId.includes("/")) {
+      setError("Enter a valid room link or ID.");
+      return;
+    }
+
+    dialogRef.current?.close();
+    navigate(`/room/${encodeURIComponent(roomId)}/join`);
+    setError("");
+  }
 
   return (
     <>
@@ -47,7 +69,7 @@ export default function JoinRoom() {
 
         <form
           className="mt-6.5 grid gap-5"
-          onSubmit={(e) => e.preventDefault()}
+          onSubmit={e=>handleSubmit(e)}
         >
           <label className="grid gap-2 text-sm font-semibold">
             {text.inviteLabel}
@@ -55,8 +77,11 @@ export default function JoinRoom() {
               required
               placeholder={text.invitePlaceholder}
               className="w-full rounded-md border border-catalog-filter-border bg-catalog-filter-background px-3 py-3 text-base font-normal placeholder:text-description-text focus:outline-2 focus:outline-page-link"
+              name="invite"
             />
           </label>
+
+          {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
 
           <button
             type="submit"
