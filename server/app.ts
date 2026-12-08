@@ -11,6 +11,7 @@ type Member = {
     nickname: string;
     token: string;
     isAdmin: boolean;
+    suggestedMovieId: number | null;
 };
 
 type Room = {
@@ -18,6 +19,7 @@ type Room = {
     name: string;
     capacity: number;
     members: Member[];
+    phase: "waiting" | "suggesting";
 };
 
 const rooms = new Map<string, Room>();
@@ -54,13 +56,15 @@ app.post("/api/rooms", (req, res) => {
         nickname: nickname.trim(),
         token: randomUUID(),
         isAdmin: true,
+        suggestedMovieId: null,
     };
 
-    const room = {
+    const room: Room = {
         id: randomUUID(),
         name: name.trim(),
         capacity,
         members: [host],
+        phase: "waiting"
     };
 
     rooms.set(room.id, room);
@@ -96,9 +100,14 @@ app.post("/api/rooms/:roomId/join", (req, res) => {
         nickname: nickname.trim(),
         token: randomUUID(),
         isAdmin: false,
+        suggestedMovieId: null,
     };
 
     room.members.push(member);
+
+    if (room.members.length === room.capacity) {
+        room.phase = "suggesting";
+    }
 
     return res.status(201).json({
         roomId: room.id,
@@ -118,7 +127,8 @@ app.get("/api/rooms/:roomId", (req, res) => {
     const members = room.members.map((member) => ({
         nickname: member.nickname,
         isAdmin: member.isAdmin,
-        isYou: authorization === "Bearer " + member.token,
+        isYou: authorization === ("Bearer " + member.token),
+        hasSuggested:member.suggestedMovieId!==null
     }));
 
     return res.json({
@@ -126,7 +136,44 @@ app.get("/api/rooms/:roomId", (req, res) => {
         name: room.name,
         capacity: room.capacity,
         members,
+        phase: room.phase
     });
+});
+
+app.post("/api/rooms/:roomId/suggestions", (req, res) => {
+    const room = rooms.get(req.params.roomId);
+
+    if (!req.body) { return res.status(400).json({ message: "You have to enter movie id." }) }
+
+    if (!room) {
+        return res.status(404).json({ message: "Room not found." });
+    }
+
+    const authorization = req.get("Authorization");
+    const requestSender = room.members.find(
+        (member) => authorization === ("Bearer " + member.token)
+    );
+
+    if (!requestSender) {
+        return res.status(403).json({ message: "Join the room first." });
+    }
+
+    if (room.phase !== "suggesting") {
+        return res.status(409).json({ message: "Suggestions are not open." });
+    }
+
+    if (requestSender.suggestedMovieId !== null) {
+        return res.status(409).json({ message: "You already submitted a pick." });
+    }
+
+    const { movieId } = req.body;
+
+    if (![20, 21, 23].includes(movieId)) {
+        return res.status(400).json({ message: "Choose a movie from the list." });
+    }
+
+    requestSender.suggestedMovieId = movieId;
+    return res.status(201).json({});
 });
 
 app.listen(3001, () => {

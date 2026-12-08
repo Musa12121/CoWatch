@@ -1,11 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import { useParams } from "react-router";
-import { Link2, Copy, Armchair, Trash2 } from "lucide-react";
+import {
+  Link2,
+  Copy,
+  Armchair,
+  Trash2,
+  Clapperboard,
+  CircleCheck,
+} from "lucide-react";
+import movies from "../data/movies";
 
 type Member = {
   nickname: string;
   isAdmin: boolean;
   isYou: boolean;
+  hasSuggested: boolean;
 };
 
 type Room = {
@@ -13,13 +22,28 @@ type Room = {
   name: string;
   capacity: number;
   members: Member[];
+  phase: "waiting" | "suggesting";
 };
+
+const roomSteps = [
+  { phase: "waiting", label: "Lobby" },
+  { phase: "suggesting", label: "Suggestions" },
+  { phase: "voting", label: "Voting" },
+  { phase: "results", label: "Results" },
+];
+
+const testMovieIds = [20, 21, 23];
+const suggestionMovies = movies.filter((movie) =>
+  testMovieIds.includes(movie.id),
+);
 
 export default function Lobby() {
   const { roomId } = useParams();
   const [room, setRoom] = useState<Room | null>(null);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [pickError, setPickError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -50,14 +74,14 @@ export default function Lobby() {
           }
         });
     }
+
     infoFetch();
+
     return () => {
       active = false;
       clearTimeout(timerId);
     };
   }, [roomId]);
-
-  const admin = room?.members.find((member) => member.isAdmin);
 
   function copyInvite() {
     navigator.clipboard
@@ -66,6 +90,39 @@ export default function Lobby() {
       .catch(() => {
         setCopied(false);
       });
+  }
+
+  function submitPick(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setPickError("");
+
+    const form = new FormData(e.currentTarget);
+    const movieId = Number(form.get("movieId"));
+    const token = sessionStorage.getItem(`memberToken-room-${roomId}`);
+
+    if (!token) {
+      setPickError("Join the room before submitting a pick.");
+      return;
+    }
+
+    setLoading(true);
+
+    fetch(`http://localhost:3001/api/rooms/${roomId}/suggestions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token,
+      },
+      body: JSON.stringify({ movieId }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.message) {
+          throw new Error(data.message);
+        }
+      })
+      .catch((error) => setPickError(error.message))
+      .finally(() => setLoading(false));
   }
 
   if (error) {
@@ -80,53 +137,162 @@ export default function Lobby() {
     return <p>Loading room...</p>;
   }
 
+  const currentMember = room.members.find((member) => member.isYou);
+  const admin = room?.members.find((member) => member.isAdmin);
+
   const inviteLink = `${window.location.origin}/room/${room.roomId}/join`;
   const joinedPercentage = (room.members.length / room.capacity) * 100;
+
   return (
     <main className="mx-auto w-9/10 py-8">
-      <h1 className="text-3xl font-bold">{room.name}</h1>
+      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+        {room.name}
+      </h1>
+      <ol
+        aria-label="Room progress"
+        className="mt-6 flex flex-wrap gap-x-10 gap-y-3 border-b border-default-border pb-5 text-sm"
+      >
+        {roomSteps.map((step, index) => {
+          const isActive = room.phase === step.phase;
+
+          return (
+            <li
+              key={step.phase}
+              aria-current={isActive ? "step" : undefined}
+              className={`flex items-center gap-2 ${
+                isActive ? "text-page-link" : "text-description-text"
+              }`}
+            >
+              <span
+                className={`grid size-5 place-items-center rounded-full border text-xs ${
+                  isActive
+                    ? "border-catalog-selected-tab-border bg-catalog-selected-tab-background"
+                    : "border-navbar-control-border"
+                }`}
+              >
+                {index + 1}
+              </span>
+
+              {step.label}
+            </li>
+          );
+        })}
+      </ol>
 
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
-        <section className="rounded-xl border border-default-border bg-home-card-background p-6 sm:p-8 lg:p-10">
-          <div className="grid size-11 place-items-center rounded-lg border border-catalog-selected-tab-border bg-catalog-selected-tab-background text-page-link">
-            <Link2 size={22} aria-hidden="true" />
-          </div>
+        {room.phase === "waiting" && (
+          <section className="rounded-xl border border-default-border bg-home-card-background p-6 sm:p-8 lg:p-10">
+            <div className="grid size-11 place-items-center rounded-lg border border-catalog-selected-tab-border bg-catalog-selected-tab-background text-page-link">
+              <Link2 size={22} aria-hidden="true" />
+            </div>
 
-          <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[42px]">
-            Invite your crew
-          </h2>
+            <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[42px]">
+              Invite your crew
+            </h2>
 
-          <p className="mt-2 text-description-text">
-            Share this link with your friends. Suggestions open as soon as
-            everyone joins.
-          </p>
+            <p className="mt-2 text-description-text">
+              Share this link with your friends. Suggestions open as soon as
+              everyone joins.
+            </p>
 
-          <label
-            htmlFor="invite-link"
-            className="mt-7 mb-2 block text-sm font-semibold"
-          >
-            Invitation link
-          </label>
-
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <input
-              id="invite-link"
-              className="room-input h-11.5 py-0 text-sm"
-              value={inviteLink}
-              onFocus={(event) => event.currentTarget.select()}
-              readOnly
-            />
-
-            <button
-              type="button"
-              onClick={copyInvite}
-              className="inline-flex h-11.5 shrink-0 items-center justify-center gap-2 rounded-md border border-navbar-control-border bg-navbar-control-background px-3.5 text-sm font-semibold hover:bg-catalog-selected-tab-background"
+            <label
+              htmlFor="invite-link"
+              className="mt-7 mb-2 block text-sm font-semibold"
             >
-              <Copy size={17} aria-hidden="true" />
-              {copied ? "Copied" : "Copy Link"}
-            </button>
-          </div>
-        </section>
+              Invitation link
+            </label>
+
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input
+                id="invite-link"
+                className="room-input h-11.5 py-0 text-sm"
+                value={inviteLink}
+                onFocus={(e) => e.currentTarget.select()}
+                readOnly
+              />
+
+              <button
+                type="button"
+                onClick={copyInvite}
+                className="inline-flex h-11.5 shrink-0 items-center justify-center gap-2 rounded-md border border-navbar-control-border bg-navbar-control-background px-3.5 text-sm font-semibold hover:bg-catalog-selected-tab-background"
+              >
+                <Copy size={17} aria-hidden="true" />
+                {copied ? "Copied" : "Copy Link"}
+              </button>
+            </div>
+          </section>
+        )}
+
+        {room.phase === "suggesting" && (
+          <section className="rounded-xl border border-default-border bg-home-card-background p-6 sm:p-8 lg:p-10">
+            <div className="mb-4 grid size-11 place-items-center rounded-lg border border-catalog-selected-tab-border bg-catalog-selected-tab-background text-page-link">
+              <Clapperboard size={22} aria-hidden="true" />
+            </div>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Suggest a movie
+            </h2>
+            {currentMember?.hasSuggested && (
+              <div
+                role="status"
+                className="mt-5 flex items-center gap-3 rounded-lg border border-[#bdcebd] bg-[#e8f2e9] p-4.5 text-[#274f37] dark:border-[#314737] dark:bg-[#19251f] dark:text-[#a1d3b3]"
+              >
+                <CircleCheck
+                  size={22}
+                  className="shrink-0"
+                  aria-hidden="true"
+                />
+                <div>
+                  <strong>Suggestion submitted</strong>
+                  <p className="mt-1 text-sm text-[#315c43] dark:text-[#b3c2b8]">
+                    Waiting for others to suggest a movie...
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {!currentMember?.hasSuggested && (
+              <>
+                <p className="mt-2 text-description-text">
+                  Choose one movie. Your pick stays secret until voting starts.
+                </p>
+                <form className="mt-6 grid gap-4" onSubmit={submitPick}>
+                  <label className="grid gap-2 text-sm font-semibold">
+                    Movie
+                    <select
+                      name="movieId"
+                      className="room-input"
+                      defaultValue=""
+                      required
+                    >
+                      <option value="" disabled>
+                        Choose a movie
+                      </option>
+                      {suggestionMovies.map((movie) => (
+                        <option key={movie.id} value={movie.id}>
+                          {movie.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  {pickError && (
+                    <p role="alert" className="text-sm text-red-500">
+                      {pickError}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="justify-self-start rounded-md bg-main-button-background px-4 py-3 text-sm font-semibold text-main-button-text"
+                    disabled={loading}
+                  >
+                    Submit pick
+                  </button>
+                </form>
+              </>
+            )}
+          </section>
+        )}
 
         <aside className="rounded-xl border border-default-border bg-home-card-background p-6">
           <h2 className="flex items-center gap-2 text-xl font-semibold">
@@ -151,22 +317,35 @@ export default function Lobby() {
             {room.members.map((member, index) => (
               <li
                 key={index}
-                className="flex items-center gap-2.5 py-3 text-sm"
+                className="grid grid-cols-[1fr_auto] items-center gap-2.5 py-3 text-sm "
               >
-                <span
-                  className="grid size-8 shrink-0 place-items-center rounded-full bg-catalog-selected-tab-background font-semibold text-page-link"
-                  aria-hidden="true"
-                >
-                  {Array.from(member.nickname)[0]}
-                </span>
+                <div className="flex items-center gap-4">
+                  <span
+                    className="grid size-8 shrink-0 place-items-center rounded-full bg-catalog-selected-tab-background font-semibold text-page-link"
+                    aria-hidden="true"
+                  >
+                    {member.nickname[0].toUpperCase()}
+                  </span>
+                  <strong className="break-all">
+                    {member.nickname}{" "}
+                    {member.isYou && (
+                      <small className="ml-1 text-description-text">
+                        (you)
+                      </small>
+                    )}
+                  </strong>
 
-                <div>
-                  <strong>{member.nickname}</strong>
-                  {member.isYou && (
-                    <small className="ml-1 text-description-text">(you)</small>
-                  )}
                   {member.isAdmin && <span> · Admin</span>}
                 </div>
+
+                {member.hasSuggested && (
+                  <CircleCheck
+                    size={16}
+                    className="ml-1 text-emerald-700 dark:text-emerald-300"
+                    role="img"
+                    aria-label="Suggestion submitted"
+                  />
+                )}
               </li>
             ))}
           </ul>
