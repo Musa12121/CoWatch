@@ -53,7 +53,9 @@ export default function Lobby() {
   const [pickError, setPickError] = useState("");
   const [loading, setLoading] = useState(false);
   const [voteError, setVoteError] = useState("");
-  const [votedMemberId, setVotedMemberId] = useState<string | null>(null);
+  const [votedMemberId, setVotedMemberId] = useState<string | null>(
+    sessionStorage.getItem(`votedMember-room-${roomId}`),
+  );
 
   useEffect(() => {
     let active = true;
@@ -161,6 +163,7 @@ export default function Lobby() {
           throw new Error(data.message);
         }
 
+        sessionStorage.setItem(`votedMember-room-${roomId}`, memberId);
         setVotedMemberId(memberId);
       })
       .catch((error) => setVoteError(error.message))
