@@ -8,10 +8,12 @@ app.use(express.json());
 app.use(cors({ origin: "http://localhost:5173" }));
 
 type Member = {
+    id: string
     nickname: string;
     token: string;
     isAdmin: boolean;
     suggestedMovieId: number | null;
+    votedForMemberId: string | null
 };
 
 type Room = {
@@ -19,7 +21,7 @@ type Room = {
     name: string;
     capacity: number;
     members: Member[];
-    phase: "waiting" | "suggesting";
+    phase: "waiting" | "suggesting" | "voting";
 };
 
 const rooms = new Map<string, Room>();
@@ -53,10 +55,12 @@ app.post("/api/rooms", (req, res) => {
     }
 
     const host = {
+        id: randomUUID(),
         nickname: nickname.trim(),
         token: randomUUID(),
         isAdmin: true,
         suggestedMovieId: null,
+        votedForMemberId: null
     };
 
     const room: Room = {
@@ -97,10 +101,12 @@ app.post("/api/rooms/:roomId/join", (req, res) => {
     }
 
     const member = {
+        id: randomUUID(),
         nickname: nickname.trim(),
         token: randomUUID(),
         isAdmin: false,
         suggestedMovieId: null,
+        votedForMemberId: null
     };
 
     room.members.push(member);
@@ -128,15 +134,31 @@ app.get("/api/rooms/:roomId", (req, res) => {
         nickname: member.nickname,
         isAdmin: member.isAdmin,
         isYou: authorization === ("Bearer " + member.token),
-        hasSuggested:member.suggestedMovieId!==null
+        hasSuggested: member.suggestedMovieId !== null
     }));
+
+    const suggestions = [];
+
+    if (room.phase === "voting") {
+        for (const member of room.members) {
+            if (member.suggestedMovieId !== null) {
+                suggestions.push({
+                    memberId: member.id,
+                    movieId: member.suggestedMovieId,
+                    nickname: member.nickname,
+                    isOwnPick: authorization === ("Bearer " + member.token),
+                });
+            }
+        }
+    }
 
     return res.json({
         roomId: room.id,
         name: room.name,
         capacity: room.capacity,
         members,
-        phase: room.phase
+        phase: room.phase,
+        suggestions
     });
 });
 
@@ -173,6 +195,56 @@ app.post("/api/rooms/:roomId/suggestions", (req, res) => {
     }
 
     requestSender.suggestedMovieId = movieId;
+    const everyoneSuggested = room.members.every(
+        (member) => member.suggestedMovieId !== null
+    );
+
+    if (everyoneSuggested) {
+        room.phase = "voting";
+    }
+    return res.status(201).json({});
+});
+
+app.post("/api/rooms/:roomId/votes", (req, res) => {
+    const room = rooms.get(req.params.roomId);
+
+    if (!room) {
+        return res.status(404).json({ message: "Room not found." });
+    }
+
+    if (!req.body) {
+        return res.status(400).json({ message: "Send the member ID." });
+    }
+
+    const authorization = req.get("Authorization");
+    const voter = room.members.find(
+        (member) => authorization === "Bearer " + member.token
+    );
+
+    if (!voter) {
+        return res.status(403).json({ message: "Join the room before voting." });
+    }
+
+    if (room.phase !== "voting") {
+        return res.status(409).json({ message: "Voting is not open." });
+    }
+
+    if (voter.votedForMemberId !== null) {
+        return res.status(409).json({ message: "You already voted." });
+    }
+
+    const { memberId } = req.body;
+    const chosenMember = room.members.find((member) => member.id === memberId);
+
+    if (!chosenMember) {
+        return res.status(400).json({ message: "Choose a valid suggestion." });
+    }
+
+    if (chosenMember.id === voter.id) {
+        return res.status(400).json({ message: "You cannot vote for your own pick." });
+    }
+
+    voter.votedForMemberId = chosenMember.id;
     return res.status(201).json({});
 });
 

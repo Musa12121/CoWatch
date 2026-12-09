@@ -22,7 +22,15 @@ type Room = {
   name: string;
   capacity: number;
   members: Member[];
-  phase: "waiting" | "suggesting";
+  phase: "waiting" | "suggesting" | "voting";
+  suggestions: Suggestion[];
+};
+
+type Suggestion = {
+  memberId: string;
+  movieId: number;
+  nickname: string;
+  isOwnPick: boolean;
 };
 
 const roomSteps = [
@@ -44,6 +52,8 @@ export default function Lobby() {
   const [copied, setCopied] = useState(false);
   const [pickError, setPickError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [voteError, setVoteError] = useState("");
+  const [votedMemberId, setVotedMemberId] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -122,6 +132,38 @@ export default function Lobby() {
         }
       })
       .catch((error) => setPickError(error.message))
+      .finally(() => setLoading(false));
+  }
+
+  function submitVote(memberId: string) {
+    setVoteError("");
+
+    const token = sessionStorage.getItem(`memberToken-room-${roomId}`);
+
+    if (!token) {
+      setVoteError("Join the room before voting.");
+      return;
+    }
+
+    setLoading(true);
+
+    fetch(`http://localhost:3001/api/rooms/${roomId}/votes`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token,
+      },
+      body: JSON.stringify({ memberId }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.message) {
+          throw new Error(data.message);
+        }
+
+        setVotedMemberId(memberId);
+      })
+      .catch((error) => setVoteError(error.message))
       .finally(() => setLoading(false));
   }
 
@@ -291,6 +333,67 @@ export default function Lobby() {
                 </form>
               </>
             )}
+          </section>
+        )}
+
+        {room.phase === "voting" && (
+          <section className="rounded-xl border border-default-border bg-home-card-background p-6 sm:p-8 lg:p-10">
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Vote for a movie
+            </h2>
+            {voteError && (
+              <p role="alert" className="mt-2 text-red-500">
+                {voteError}
+              </p>
+            )}
+
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {room.suggestions.map((suggestion) => {
+                const suggestedMovie = movies.find(
+                  (movie) => movie.id === suggestion.movieId,
+                );
+
+                if (!suggestedMovie) return null;
+                const isVotedPick = votedMemberId === suggestion.memberId;
+
+                return (
+                  <li
+                    key={suggestion.memberId}
+                    className={`rounded-lg border p-4 ${
+                      isVotedPick
+                        ? "border-[#bdcebd] bg-[#e8f2e9] text-[#274f37] dark:border-[#314737] dark:bg-[#19251f] dark:text-[#a1d3b3]"
+                        : "border-default-border bg-navbar-control-background"
+                    }`}
+                  >
+                    <h3 className="text-lg font-semibold">
+                      {suggestedMovie.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-description-text">
+                      Suggested by {suggestion.nickname}
+                    </p>
+                    {suggestion.isOwnPick && (
+                      <p className="mt-2 text-sm font-semibold text-page-link">
+                        Your pick
+                      </p>
+                    )}
+                    {!suggestion.isOwnPick && (
+                      <button
+                        type="button"
+                        onClick={() => submitVote(suggestion.memberId)}
+                        disabled={loading || votedMemberId !== null}
+                        className={`mt-3 rounded-md px-4 py-2 text-sm font-semibold ${
+                          isVotedPick
+                            ? "bg-emerald-700 text-white dark:bg-emerald-300 dark:text-emerald-950"
+                            : "bg-main-button-background text-main-button-text"
+                        }`}
+                      >
+                        {isVotedPick ? "Voted" : "Vote"}
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         )}
 
