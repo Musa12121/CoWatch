@@ -22,8 +22,9 @@ type Room = {
   name: string;
   capacity: number;
   members: Member[];
-  phase: "waiting" | "suggesting" | "voting";
+  phase: "waiting" | "suggesting" | "voting" | "result";
   suggestions: Suggestion[];
+  winnerMovieId: number | null;
 };
 
 type Suggestion = {
@@ -37,7 +38,7 @@ const roomSteps = [
   { phase: "waiting", label: "Lobby" },
   { phase: "suggesting", label: "Suggestions" },
   { phase: "voting", label: "Voting" },
-  { phase: "results", label: "Results" },
+  { phase: "result", label: "Result" },
 ];
 
 const testMovieIds = [20, 21, 23];
@@ -181,6 +182,8 @@ export default function Lobby() {
   if (!room) {
     return <p>Loading room...</p>;
   }
+
+  const winningMovie = movies.find((movie) => movie.id === room.winnerMovieId);
 
   const currentMember = room.members.find((member) => member.isYou);
   const admin = room?.members.find((member) => member.isAdmin);
@@ -397,6 +400,15 @@ export default function Lobby() {
                 );
               })}
             </ul>
+          </section>
+        )}
+
+        {room.phase === "result" && (
+          <section className="rounded-xl border border-default-border bg-home-card-background p-6 sm:p-8">
+            <p className="text-sm font-semibold text-page-link">
+              Tonight’s winner
+            </p>
+            <h2 className="mt-2 text-3xl font-bold">{winningMovie?.name}</h2>
           </section>
         )}
 

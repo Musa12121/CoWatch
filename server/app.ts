@@ -21,7 +21,8 @@ type Room = {
     name: string;
     capacity: number;
     members: Member[];
-    phase: "waiting" | "suggesting" | "voting";
+    phase: "waiting" | "suggesting" | "voting" | "result";
+    winnerMovieId: number | null;
 };
 
 const rooms = new Map<string, Room>();
@@ -68,7 +69,8 @@ app.post("/api/rooms", (req, res) => {
         name: name.trim(),
         capacity,
         members: [host],
-        phase: "waiting"
+        phase: "waiting",
+        winnerMovieId: null
     };
 
     rooms.set(room.id, room);
@@ -158,7 +160,8 @@ app.get("/api/rooms/:roomId", (req, res) => {
         capacity: room.capacity,
         members,
         phase: room.phase,
-        suggestions
+        suggestions,
+        winnerMovieId: room.winnerMovieId
     });
 });
 
@@ -245,6 +248,40 @@ app.post("/api/rooms/:roomId/votes", (req, res) => {
     }
 
     voter.votedForMemberId = chosenMember.id;
+
+    const everyoneVoted = room.members.every(
+        (member) => member.votedForMemberId !== null
+    );
+
+    if (everyoneVoted) {
+        const voteCounts = new Map<number, number>();
+
+        for (const member of room.members) {
+            const chosenMember = room.members.find(
+                (pick) => pick.id === member.votedForMemberId
+            );
+
+            const movieId = chosenMember?.suggestedMovieId;
+
+            if (typeof movieId !== "number") continue;
+
+            voteCounts.set(movieId, (voteCounts.get(movieId) ?? 0) + 1);
+        }
+
+        const highestVote = Math.max(...voteCounts.values());
+        const topMovieIds: number[] = [];
+
+        for (const [movieId, count] of voteCounts) {
+            if (count === highestVote) {
+                topMovieIds.push(movieId);
+            }
+        }
+
+        const index = Math.floor(Math.random() * topMovieIds.length);
+        room.winnerMovieId = topMovieIds[index] ?? null;
+        room.phase = "result";
+    }
+
     return res.status(201).json({});
 });
 
