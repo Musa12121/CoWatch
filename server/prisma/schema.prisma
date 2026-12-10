@@ -1,0 +1,35 @@
+enum RoomPhase {
+  waiting
+  suggesting
+  voting
+  result
+}
+
+model Room {
+  id            String    @id @default(uuid())
+  name          String
+  capacity      Int
+  phase         RoomPhase @default(waiting)
+  winnerMovieId Int?
+  members       Member[]
+}
+
+model Member {
+  id               String  @id @default(uuid())
+  nickname         String
+  tokenHash        String  @unique
+  isAdmin          Boolean @default(false)
+  suggestedMovieId Int?
+  votedForMemberId String?
+  roomId           String
+  room             Room    @relation(fields: [roomId], references: [id],onDelete: Cascade)
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

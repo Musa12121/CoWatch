@@ -57,6 +57,7 @@ export default function Lobby() {
   const [votedMemberId, setVotedMemberId] = useState<string | null>(
     sessionStorage.getItem(`votedMember-room-${roomId}`),
   );
+  const [showMovie, setShowMovie] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -184,6 +185,7 @@ export default function Lobby() {
   }
 
   const winningMovie = movies.find((movie) => movie.id === room.winnerMovieId);
+  const movieUrl = winningMovie?.watchUrl[0];
 
   const currentMember = room.members.find((member) => member.isYou);
   const admin = room?.members.find((member) => member.isAdmin);
@@ -409,6 +411,24 @@ export default function Lobby() {
               Tonight’s winner
             </p>
             <h2 className="mt-2 text-3xl font-bold">{winningMovie?.name}</h2>
+            {movieUrl && !showMovie && (
+              <button
+                type="button"
+                onClick={() => setShowMovie(true)}
+                className="mt-4 rounded-md bg-main-button-background px-4 py-2 font-semibold text-main-button-text"
+              >
+                Start watching
+              </button>
+            )}
+
+            {movieUrl && showMovie && (
+              <video
+                className="mt-4 w-full rounded-lg"
+                src={movieUrl}
+                controls
+                playsInline
+              />
+            )}
           </section>
         )}
 
