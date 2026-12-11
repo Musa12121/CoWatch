@@ -1,6 +1,7 @@
 import cors from "cors";
 import express from 'express'
 import { randomUUID } from "node:crypto";
+import {prisma} from './db.js'
 
 const app = express();
 
@@ -27,9 +28,10 @@ type Room = {
 
 const rooms = new Map<string, Room>();
 
-app.get('/api/health', (req, res) => {
-    return res.json({ status: "ok" })
-})
+app.get("/api/health", async (_req, res) => {
+  await prisma.room.findFirst();
+  res.json({ status: "ok" });
+});
 
 app.post("/api/rooms", (req, res) => {
     if (!req.body) {
