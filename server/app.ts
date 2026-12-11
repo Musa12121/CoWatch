@@ -8,25 +8,6 @@ const app = express();
 app.use(express.json());
 app.use(cors({ origin: "http://localhost:5173" }));
 
-type Member = {
-    id: string
-    nickname: string;
-    tokenHash: string;
-    isAdmin: boolean;
-    suggestedMovieId: number | null;
-    votedForMemberId: string | null
-};
-
-type Room = {
-    id: string;
-    name: string;
-    capacity: number;
-    members: Member[];
-    phase: "waiting" | "suggesting" | "voting" | "result";
-    winnerMovieId: number | null;
-};
-
-const rooms = new Map<string, Room>();
 
 function hashIt(token: string) {
     return createHash("sha256").update(token).digest("hex");
@@ -37,7 +18,7 @@ app.get("/api/health", async (_req, res) => {
     res.json({ status: "ok" });
 });
 
-app.post("/api/rooms", (req, res) => {
+app.post("/api/rooms", async (req, res) => {
     if (!req.body) {
         return res.status(400).json({ message: "Send the room details." });
     }
@@ -63,34 +44,34 @@ app.post("/api/rooms", (req, res) => {
 
     const memberToken = randomUUID();
 
-    const host = {
-        id: randomUUID(),
-        nickname: nickname.trim(),
-        tokenHash: hashIt(memberToken),
-        isAdmin: true,
-        suggestedMovieId: null,
-        votedForMemberId: null
-    };
+    const room = await prisma.$transaction(async (tx) => {
+        const room = await tx.room.create({
+            data: { name: name.trim(), capacity },
+        });
 
-    const room: Room = {
-        id: randomUUID(),
-        name: name.trim(),
-        capacity,
-        members: [host],
-        phase: "waiting",
-        winnerMovieId: null
-    };
+        const host = await tx.member.create({
+            data: {
+                roomId: room.id,
+                nickname: nickname.trim(),
+                tokenHash: hashIt(memberToken),
+                isAdmin: true,
+            },
+        });
 
-    rooms.set(room.id, room);
+        return room;
+    });
 
     return res.status(201).json({
         roomId: room.id,
-        memberToken: memberToken,
+        memberToken,
     });
 });
 
-app.post("/api/rooms/:roomId/join", (req, res) => {
-    const room = rooms.get(req.params.roomId);
+app.post("/api/rooms/:roomId/join", async (req, res) => {
+    const room = await prisma.room.findUnique({
+        where: { id: req.params.roomId },
+        include: { members: true },
+    });
 
     if (!room) {
         return res.status(404).json({ message: "Room not found." });
@@ -106,25 +87,33 @@ app.post("/api/rooms/:roomId/join", (req, res) => {
         return res.status(400).json({ message: "Enter a valid nickname." });
     }
 
-    if (room.members.length >= room.capacity) {
-        return res.status(409).json({ message: "This room is full." });
-    }
-
     const memberToken = randomUUID();
 
-    const member = {
-        id: randomUUID(),
-        nickname: nickname.trim(),
-        tokenHash: hashIt(memberToken),
-        isAdmin: false,
-        suggestedMovieId: null,
-        votedForMemberId: null
-    };
+    const member = await prisma.$transaction(async (tx) => {
+        const count = await tx.member.count({ where: { roomId: room.id } });
 
-    room.members.push(member);
+        if (count >= room.capacity) return null;
 
-    if (room.members.length === room.capacity) {
-        room.phase = "suggesting";
+        const newMember = await tx.member.create({
+            data: {
+                roomId: room.id,
+                nickname: nickname.trim(),
+                tokenHash: hashIt(memberToken),
+            },
+        });
+
+        if (count + 1 === room.capacity) {
+            await tx.room.update({
+                where: { id: room.id },
+                data: { phase: "suggesting" },
+            });
+        }
+
+        return newMember;
+    });
+
+    if (!member) {
+        return res.status(409).json({ message: "This room is full." });
     }
 
     return res.status(201).json({
@@ -133,8 +122,13 @@ app.post("/api/rooms/:roomId/join", (req, res) => {
     });
 });
 
-app.get("/api/rooms/:roomId", (req, res) => {
-    const room = rooms.get(req.params.roomId);
+app.get("/api/rooms/:roomId", async (req, res) => {
+    const room = await prisma.room.findUnique({
+        where: { id: req.params.roomId },
+        include: {
+            members: { orderBy: { isAdmin: "desc" } },
+        },
+    });
 
     if (!room) {
         return res.status(404).json({ message: "Room not found." });
@@ -180,8 +174,11 @@ app.get("/api/rooms/:roomId", (req, res) => {
     });
 });
 
-app.post("/api/rooms/:roomId/suggestions", (req, res) => {
-    const room = rooms.get(req.params.roomId);
+app.post("/api/rooms/:roomId/suggestions", async (req, res) => {
+    const room = await prisma.room.findUnique({
+        where: { id: req.params.roomId },
+        include: { members: true },
+    });
 
     if (!req.body) { return res.status(400).json({ message: "You have to enter movie id." }) }
 
@@ -208,29 +205,42 @@ app.post("/api/rooms/:roomId/suggestions", (req, res) => {
         return res.status(409).json({ message: "Suggestions are not open." });
     }
 
-    if (requestSender.suggestedMovieId !== null) {
-        return res.status(409).json({ message: "You already submitted a pick." });
-    }
-
     const { movieId } = req.body;
 
     if (![20, 21, 23].includes(movieId)) {
         return res.status(400).json({ message: "Choose a movie from the list." });
     }
 
-    requestSender.suggestedMovieId = movieId;
-    const everyoneSuggested = room.members.every(
-        (member) => member.suggestedMovieId !== null
-    );
+    const suggestChange = await prisma.member.updateMany({
+        where: {
+            id: requestSender.id,
+            roomId: room.id,
+            suggestedMovieId: null
+        },
+        data: { suggestedMovieId: movieId },
+    });
 
-    if (everyoneSuggested) {
-        room.phase = "voting";
+    if (suggestChange.count === 0) {
+        return res.status(409).json({ message: "You already submitted a pick." });
     }
+
+    await prisma.room.updateMany({
+        where: {
+            id: room.id,
+            phase: "suggesting",
+            members: { none: { suggestedMovieId: null } },
+        },
+        data: { phase: "voting" },
+    });
+
     return res.status(201).json({});
 });
 
-app.post("/api/rooms/:roomId/votes", (req, res) => {
-    const room = rooms.get(req.params.roomId);
+app.post("/api/rooms/:roomId/votes", async (req, res) => {
+    const room = await prisma.room.findUnique({
+        where: { id: req.params.roomId },
+        include: { members: true },
+    });
 
     if (!room) {
         return res.status(404).json({ message: "Room not found." });
@@ -274,40 +284,59 @@ app.post("/api/rooms/:roomId/votes", (req, res) => {
         return res.status(400).json({ message: "You cannot vote for your own pick." });
     }
 
-    voter.votedForMemberId = chosenMember.id;
+    const saved = await prisma.member.updateMany({
+        where: {
+            id: voter.id,
+            roomId: room.id,
+            votedForMemberId: null,
+        },
+        data: { votedForMemberId: chosenMember.id },
+    });
 
-    const everyoneVoted = room.members.every(
+    if (saved.count === 0) {
+        return res.status(409).json({ message: "You already voted." });
+    }
+
+    const members = await prisma.member.findMany({
+        where: { roomId: room.id },
+    });
+
+    const everyoneVoted = members.every(
         (member) => member.votedForMemberId !== null
     );
 
-    if (everyoneVoted) {
-        const voteCounts = new Map<number, number>();
-
-        for (const member of room.members) {
-            const chosenMember = room.members.find(
-                (pick) => pick.id === member.votedForMemberId
-            );
-
-            const movieId = chosenMember?.suggestedMovieId;
-
-            if (typeof movieId !== "number") continue;
-
-            voteCounts.set(movieId, (voteCounts.get(movieId) ?? 0) + 1);
-        }
-
-        const highestVote = Math.max(...voteCounts.values());
-        const topMovieIds: number[] = [];
-
-        for (const [movieId, count] of voteCounts) {
-            if (count === highestVote) {
-                topMovieIds.push(movieId);
-            }
-        }
-
-        const index = Math.floor(Math.random() * topMovieIds.length);
-        room.winnerMovieId = topMovieIds[index] ?? null;
-        room.phase = "result";
+    if (!everyoneVoted) {
+        return res.status(201).json({});
     }
+
+
+    const voteCounts = new Map<number, number>();
+
+    for (const member of members) {
+        const pick = members.find((candidate) => candidate.id === member.votedForMemberId);
+        const pickedMovieId = pick?.suggestedMovieId;
+
+        if (typeof pickedMovieId !== "number") continue;
+
+        voteCounts.set(pickedMovieId, (voteCounts.get(pickedMovieId) ?? 0) + 1);
+    }
+
+    const highestVote = Math.max(...voteCounts.values());
+    const topMovieIds: number[] = [];
+
+    for (const [movieId, count] of voteCounts) {
+        if (count === highestVote) {
+            topMovieIds.push(movieId);
+        }
+    }
+
+    const index = Math.floor(Math.random() * topMovieIds.length);
+    const winnerMovieId = topMovieIds[index] ?? null;
+
+    await prisma.room.updateMany({
+        where: { id: room.id, phase: "voting" },
+        data: { winnerMovieId, phase: "result" },
+    });
 
     return res.status(201).json({});
 });
