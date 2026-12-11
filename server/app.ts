@@ -1,7 +1,7 @@
 import cors from "cors";
 import express from 'express'
-import { randomUUID } from "node:crypto";
-import {prisma} from './db.js'
+import { randomUUID, createHash } from "node:crypto";
+import { prisma } from './db.js'
 
 const app = express();
 
@@ -11,7 +11,7 @@ app.use(cors({ origin: "http://localhost:5173" }));
 type Member = {
     id: string
     nickname: string;
-    token: string;
+    tokenHash: string;
     isAdmin: boolean;
     suggestedMovieId: number | null;
     votedForMemberId: string | null
@@ -28,9 +28,13 @@ type Room = {
 
 const rooms = new Map<string, Room>();
 
+function hashIt(token: string) {
+    return createHash("sha256").update(token).digest("hex");
+}
+
 app.get("/api/health", async (_req, res) => {
-  await prisma.room.findFirst();
-  res.json({ status: "ok" });
+    await prisma.room.findFirst();
+    res.json({ status: "ok" });
 });
 
 app.post("/api/rooms", (req, res) => {
@@ -57,10 +61,12 @@ app.post("/api/rooms", (req, res) => {
         return res.status(400).json({ message: "Choose a number between 2 and 5." });
     }
 
+    const memberToken = randomUUID();
+
     const host = {
         id: randomUUID(),
         nickname: nickname.trim(),
-        token: randomUUID(),
+        tokenHash: hashIt(memberToken),
         isAdmin: true,
         suggestedMovieId: null,
         votedForMemberId: null
@@ -79,7 +85,7 @@ app.post("/api/rooms", (req, res) => {
 
     return res.status(201).json({
         roomId: room.id,
-        memberToken: host.token,
+        memberToken: memberToken,
     });
 });
 
@@ -104,10 +110,12 @@ app.post("/api/rooms/:roomId/join", (req, res) => {
         return res.status(409).json({ message: "This room is full." });
     }
 
+    const memberToken = randomUUID();
+
     const member = {
         id: randomUUID(),
         nickname: nickname.trim(),
-        token: randomUUID(),
+        tokenHash: hashIt(memberToken),
         isAdmin: false,
         suggestedMovieId: null,
         votedForMemberId: null
@@ -121,7 +129,7 @@ app.post("/api/rooms/:roomId/join", (req, res) => {
 
     return res.status(201).json({
         roomId: room.id,
-        memberToken: member.token,
+        memberToken: memberToken,
     });
 });
 
@@ -133,11 +141,16 @@ app.get("/api/rooms/:roomId", (req, res) => {
     }
 
     const authorization = req.get("Authorization");
+    let tokenHash: string | undefined;
+
+    if (authorization?.startsWith("Bearer ")) {
+        tokenHash = hashIt(authorization.slice(7));
+    }
 
     const members = room.members.map((member) => ({
         nickname: member.nickname,
         isAdmin: member.isAdmin,
-        isYou: authorization === ("Bearer " + member.token),
+        isYou: tokenHash === member.tokenHash,
         hasSuggested: member.suggestedMovieId !== null
     }));
 
@@ -150,7 +163,7 @@ app.get("/api/rooms/:roomId", (req, res) => {
                     memberId: member.id,
                     movieId: member.suggestedMovieId,
                     nickname: member.nickname,
-                    isOwnPick: authorization === ("Bearer " + member.token),
+                    isOwnPick: tokenHash === member.tokenHash,
                 });
             }
         }
@@ -177,9 +190,15 @@ app.post("/api/rooms/:roomId/suggestions", (req, res) => {
     }
 
     const authorization = req.get("Authorization");
+    let tokenHash: string | undefined;
+
+    if (authorization?.startsWith("Bearer ")) {
+        tokenHash = hashIt(authorization.slice(7));
+    }
+
     const requestSender = room.members.find(
-        (member) => authorization === ("Bearer " + member.token)
-    );
+        (member) => tokenHash === member.tokenHash)
+
 
     if (!requestSender) {
         return res.status(403).json({ message: "Join the room first." });
@@ -222,8 +241,14 @@ app.post("/api/rooms/:roomId/votes", (req, res) => {
     }
 
     const authorization = req.get("Authorization");
+    let tokenHash: string | undefined;
+
+    if (authorization?.startsWith("Bearer ")) {
+        tokenHash = hashIt(authorization.slice(7));
+    }
+
     const voter = room.members.find(
-        (member) => authorization === "Bearer " + member.token
+        (member) => tokenHash === member.tokenHash
     );
 
     if (!voter) {
