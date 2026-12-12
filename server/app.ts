@@ -341,6 +341,37 @@ app.post("/api/rooms/:roomId/votes", async (req, res) => {
     return res.status(201).json({});
 });
 
+app.delete("/api/rooms/:roomId", async (req, res) => {
+    const authorization = req.get("Authorization");
+
+    if (!authorization?.startsWith("Bearer ")) {
+        return res.status(403).json({ message: "Only the host can delete this room." });
+    }
+
+    const deleted = await prisma.room.deleteMany({
+        where: {
+            id: req.params.roomId,
+            members: {
+                some: { isAdmin: true, tokenHash: hashIt(authorization.slice(7)) },
+            },
+        },
+    });
+
+    if (deleted.count === 0) {
+        const room = await prisma.room.findUnique({
+            where: { id: req.params.roomId }
+        });
+
+        if (!room) {
+            return res.status(404).json({ message: "Room not found." });
+        }
+
+        return res.status(403).json({ message: "Only the host can delete this room." });
+    }
+
+    return res.status(200).json({ deleted: true });;
+});
+
 app.listen(3001, () => {
     console.log('server running on http://localhost:3001')
 })

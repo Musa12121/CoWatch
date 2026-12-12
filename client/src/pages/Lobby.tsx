@@ -4,11 +4,11 @@ import {
   Link2,
   Copy,
   Armchair,
-  Trash2,
   Clapperboard,
   CircleCheck,
 } from "lucide-react";
 import movies from "../data/movies";
+import DeleteRoomButton from "../components/DeleteRoomButton";
 
 type Member = {
   nickname: string;
@@ -487,15 +487,7 @@ export default function Lobby() {
               </li>
             ))}
           </ul>
-          {admin?.isYou && (
-            <button
-              type="button"
-              className="mt-4 flex h-11.5 w-full items-center justify-center gap-2 rounded-md border border-navbar-control-border bg-navbar-control-background px-4 text-sm font-semibold text-page-link"
-            >
-              <Trash2 size={16} aria-hidden="true" />
-              Delete Room
-            </button>
-          )}
+          {admin?.isYou && <DeleteRoomButton roomId={room.roomId} />}
         </aside>
       </div>
     </main>
