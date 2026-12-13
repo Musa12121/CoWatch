@@ -6,12 +6,15 @@ enum RoomPhase {
 }
 
 model Room {
-  id            String    @id @default(uuid())
-  name          String
-  capacity      Int
-  phase         RoomPhase @default(waiting)
-  winnerMovieId Int?
-  members       Member[]
+  id                String    @id @default(uuid())
+  name              String
+  capacity          Int
+  phase             RoomPhase @default(waiting)
+  winnerMovieId     Int?
+  isPlaying         Boolean   @default(false)
+  playbackPosition  Float     @default(0)
+  playbackUpdatedAt DateTime  @default(now())
+  members           Member[]
 }
 
 model Member {
@@ -22,7 +25,7 @@ model Member {
   suggestedMovieId Int?
   votedForMemberId String?
   roomId           String
-  room             Room    @relation(fields: [roomId], references: [id],onDelete: Cascade)
+  room             Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
 }
 
 generator client {

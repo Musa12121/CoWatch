@@ -1,12 +1,6 @@
 import { useEffect, useState, type SubmitEvent } from "react";
-import { useParams } from "react-router";
-import {
-  Link2,
-  Copy,
-  Armchair,
-  Clapperboard,
-  CircleCheck,
-} from "lucide-react";
+import { useParams,Link } from "react-router";
+import { Link2, Copy, Armchair, Clapperboard, CircleCheck } from "lucide-react";
 import movies from "../data/movies";
 import DeleteRoomButton from "../components/DeleteRoomButton";
 
@@ -25,6 +19,8 @@ type Room = {
   phase: "waiting" | "suggesting" | "voting" | "result";
   suggestions: Suggestion[];
   winnerMovieId: number | null;
+  isPlaying: boolean;
+  playbackPosition: number;
 };
 
 type Suggestion = {
@@ -57,7 +53,6 @@ export default function Lobby() {
   const [votedMemberId, setVotedMemberId] = useState<string | null>(
     sessionStorage.getItem(`votedMember-room-${roomId}`),
   );
-  const [showMovie, setShowMovie] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -411,23 +406,8 @@ export default function Lobby() {
               Tonight’s winner
             </p>
             <h2 className="mt-2 text-3xl font-bold">{winningMovie?.name}</h2>
-            {movieUrl && !showMovie && (
-              <button
-                type="button"
-                onClick={() => setShowMovie(true)}
-                className="mt-4 rounded-md bg-main-button-background px-4 py-2 font-semibold text-main-button-text"
-              >
-                Start watching
-              </button>
-            )}
-
-            {movieUrl && showMovie && (
-              <video
-                className="mt-4 w-full rounded-lg"
-                src={movieUrl}
-                controls
-                playsInline
-              />
+            {movieUrl && (
+              <Link to={`/room/${room.roomId}/watch`} className="mt-4 inline-block rounded-md bg-main-button-background px-4 py-2 font-semibold text-main-button-text">Start watching</Link>
             )}
           </section>
         )}

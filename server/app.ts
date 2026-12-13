@@ -1,7 +1,8 @@
 import cors from "cors";
-import express from 'express'
+import express from "express";
 import { randomUUID, createHash } from "node:crypto";
 import { prisma } from './db.js'
+
 
 const app = express();
 
@@ -163,6 +164,12 @@ app.get("/api/rooms/:roomId", async (req, res) => {
         }
     }
 
+    let passedSeconds = 0;
+
+    if (room.isPlaying) {
+        passedSeconds = (Date.now() - room.playbackUpdatedAt.getTime()) / 1000;
+    }
+
     return res.json({
         roomId: room.id,
         name: room.name,
@@ -170,7 +177,9 @@ app.get("/api/rooms/:roomId", async (req, res) => {
         members,
         phase: room.phase,
         suggestions,
-        winnerMovieId: room.winnerMovieId
+        winnerMovieId: room.winnerMovieId,
+        isPlaying: room.isPlaying,
+        playbackPosition: room.playbackPosition + passedSeconds
     });
 });
 
@@ -370,6 +379,41 @@ app.delete("/api/rooms/:roomId", async (req, res) => {
     }
 
     return res.status(200).json({ deleted: true });;
+});
+
+app.patch("/api/rooms/:roomId/playback", async (req, res) => {
+    const authorization = req.get("Authorization") ?? '';
+
+    if (!authorization.startsWith("Bearer ")) {
+        return res.status(403).json({ message: "Only the host can control playback after voting ends." });
+    }
+
+    const { isPlaying, playbackPosition } = req.body ?? {};
+
+    if (
+        typeof isPlaying !== "boolean" ||
+        !Number.isFinite(playbackPosition) ||
+        playbackPosition < 0
+    ) {
+        return res.status(400).json({ message: "isPlaying must be true or false, and playbackPosition must be a finite number of seconds greater than or equal to 0." });
+    }
+
+    const updated = await prisma.room.updateMany({
+        where: {
+            id: req.params.roomId,
+            phase: "result",
+            members: {
+                some: { isAdmin: true, tokenHash: hashIt(authorization.slice(7)) },
+            },
+        },
+        data: { isPlaying, playbackPosition, playbackUpdatedAt: new Date() },
+    });
+
+    if (updated.count === 0) {
+        return res.status(403).json({ message: "Only the host can control playback after voting ends." });
+    }
+
+    return res.json({ updated: true });
 });
 
 app.listen(3001, () => {

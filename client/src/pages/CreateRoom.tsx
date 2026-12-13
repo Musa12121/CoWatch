@@ -20,18 +20,26 @@ export default function CreateRoom() {
       capacity: Number(form.get("capacity")),
     };
 
-
     fetch("http://localhost:3001/api/rooms", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(roomDetails),
     })
-      .then((response) => response.json())
+      .then((response) =>
+        response.json().catch(() => {
+          throw new Error(
+            `Could not create the room (HTTP ${response.status}).`,
+          );
+        }),
+      )
       .then((data) => {
         if (data.message) {
           throw new Error(data.message);
         }
-        sessionStorage.setItem(`memberToken-room-${data.roomId}`, data.memberToken);
+        sessionStorage.setItem(
+          `memberToken-room-${data.roomId}`,
+          data.memberToken,
+        );
         navigate(`/room/${data.roomId}`);
       })
       .catch((error) => {
