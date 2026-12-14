@@ -6,26 +6,30 @@ enum RoomPhase {
 }
 
 model Room {
-  id                String    @id @default(uuid())
-  name              String
-  capacity          Int
-  phase             RoomPhase @default(waiting)
-  winnerMovieId     Int?
-  isPlaying         Boolean   @default(false)
-  playbackPosition  Float     @default(0)
-  playbackUpdatedAt DateTime  @default(now())
-  members           Member[]
+  id                          String    @id @default(uuid())
+  name                        String
+  capacity                    Int
+  phase                       RoomPhase @default(waiting)
+  winnerMovieId               Int?
+  isPlaying                   Boolean   @default(false)
+  playbackPosition            Float     @default(0)
+  playbackUpdatedAt           DateTime  @default(now())
+  jumpRequestId               String?
+  requestedJumpTime           Float?
+  wasPlayingBeforeJumpRequest Boolean   @default(false)
+  members                     Member[]
 }
 
 model Member {
-  id               String  @id @default(uuid())
-  nickname         String
-  tokenHash        String  @unique
-  isAdmin          Boolean @default(false)
-  suggestedMovieId Int?
-  votedForMemberId String?
-  roomId           String
-  room             Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  id                    String  @id @default(uuid())
+  nickname              String
+  tokenHash             String  @unique
+  isAdmin               Boolean @default(false)
+  suggestedMovieId      Int?
+  votedForMemberId      String?
+  roomId                String
+  approvedJumpRequestId String?
+  room                  Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
 }
 
 generator client {

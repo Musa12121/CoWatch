@@ -54,7 +54,7 @@ export default function WatchRoomPage() {
         .finally(() => {
           if (controller.signal.aborted) return;
           setLoading(false);
-          timerId = setTimeout(fetchFunction, 1000);
+          timerId = setTimeout(fetchFunction, 500);
         });
     }
 

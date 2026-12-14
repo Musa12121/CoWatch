@@ -143,6 +143,7 @@ app.get("/api/rooms/:roomId", async (req, res) => {
     }
 
     const members = room.members.map((member) => ({
+        id: member.id,
         nickname: member.nickname,
         isAdmin: member.isAdmin,
         isYou: tokenHash === member.tokenHash,
@@ -405,6 +406,7 @@ app.patch("/api/rooms/:roomId/playback", async (req, res) => {
             members: {
                 some: { isAdmin: true, tokenHash: hashIt(authorization.slice(7)) },
             },
+            jumpRequestId: null
         },
         data: { isPlaying, playbackPosition, playbackUpdatedAt: new Date() },
     });
@@ -412,6 +414,118 @@ app.patch("/api/rooms/:roomId/playback", async (req, res) => {
     if (updated.count === 0) {
         return res.status(403).json({ message: "Only the host can control playback after voting ends." });
     }
+
+    return res.json({ updated: true });
+});
+
+app.post("/api/rooms/:roomId/jump-requests", async (req, res) => {
+    const authorization = req.get("Authorization");
+
+    if (!authorization?.startsWith("Bearer ")) {
+        return res.status(403).json({ message: "Only the admin can request a jump." });
+    }
+
+    const requestedJumpTime = req.body?.requestedJumpTime;
+
+    if (
+        typeof requestedJumpTime !== "number" ||
+        !Number.isFinite(requestedJumpTime) ||
+        requestedJumpTime < 0
+    ) {
+        return res.status(400).json({ message: "Enter a valid time in seconds." });
+    }
+
+    const tokenHash = hashIt(authorization.slice(7));
+
+    const room = await prisma.room.findUnique({
+        where: {
+            id: req.params.roomId,
+            phase: "result",
+            members: { some: { tokenHash, isAdmin: true } },
+        },
+    });
+
+    if (!room) {
+        return res.status(403).json({ message: "Only the admin can request a jump after voting." });
+    }
+
+    const { isPlaying, playbackPosition, playbackUpdatedAt } = room;
+    const now = new Date();
+    let pausePosition = playbackPosition;
+
+    if (isPlaying) {
+        pausePosition += Math.max(0, now.getTime() - playbackUpdatedAt.getTime()) / 1000;
+    }
+
+    const jumpRequestId = randomUUID();
+    const updated = await prisma.room.updateMany({
+        where: {
+            id: room.id,
+            phase: "result",
+            members: { some: { tokenHash, isAdmin: true } },
+            jumpRequestId: null,
+            isPlaying,
+            playbackPosition,
+            playbackUpdatedAt,
+        },
+        data: {
+            jumpRequestId,
+            requestedJumpTime,
+            wasPlayingBeforeJumpRequest: isPlaying,
+            isPlaying: false,
+            playbackPosition: pausePosition,
+            playbackUpdatedAt: now,
+        },
+    });
+
+    if (updated.count === 0) {
+        return res.status(409).json({ message: "A jump is already pending or playback changed." });
+    }
+
+    return res.status(201).json({ jumpRequestId });
+});
+
+app.patch("/api/rooms/:roomId/admin", async (req, res) => {
+    const { roomId } = req.params;
+    const authorization = req.get("Authorization");
+    const adminOnly = "Only the current admin can transfer admin access.";
+
+    if (!authorization?.startsWith("Bearer ")) {
+        return res.status(403).json({ message: adminOnly });
+    }
+
+    const memberId = req.body?.memberId;
+
+    if (typeof memberId !== "string" || !memberId.trim()) {
+        return res.status(400).json({ message: "Choose a member to make admin." });
+    }
+
+    const admin = await prisma.member.findUnique({
+        where: {
+            roomId,
+            tokenHash: hashIt(authorization.slice(7)),
+            isAdmin: true,
+        },
+    });
+
+    if (!admin) {
+        return res.status(403).json({ message: adminOnly });
+    }
+
+    if (admin.id === memberId) {
+        return res.status(400).json({ message: "Choose another member." });
+    }
+
+    await prisma.$transaction([
+        prisma.member.update({
+            where: { id: admin.id, roomId, isAdmin: true },
+            data: { isAdmin: false },
+        }),
+        prisma.member.update({
+            where: { id: memberId, roomId, isAdmin: false },
+            data: { isAdmin: true },
+        }),
+    ]);
 
     return res.json({ updated: true });
 });

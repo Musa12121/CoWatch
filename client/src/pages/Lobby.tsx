@@ -1,10 +1,11 @@
 import { useEffect, useState, type SubmitEvent } from "react";
-import { useParams,Link } from "react-router";
+import { useParams, Link } from "react-router";
 import { Link2, Copy, Armchair, Clapperboard, CircleCheck } from "lucide-react";
 import movies from "../data/movies";
 import DeleteRoomButton from "../components/DeleteRoomButton";
 
 type Member = {
+  id: string;
   nickname: string;
   isAdmin: boolean;
   isYou: boolean;
@@ -53,6 +54,8 @@ export default function Lobby() {
   const [votedMemberId, setVotedMemberId] = useState<string | null>(
     sessionStorage.getItem(`votedMember-room-${roomId}`),
   );
+  const [loadingAdminTransfer, setLoadingAdminTransfer] = useState(false);
+  const [transferError, setTransferError] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -91,6 +94,35 @@ export default function Lobby() {
       clearTimeout(timerId);
     };
   }, [roomId]);
+
+  function transferAdmin(memberId: string) {
+    const token = sessionStorage.getItem(`memberToken-room-${roomId}`);
+
+    if (!token) {
+      setTransferError("Your need to join a room.");
+      return;
+    }
+
+    setLoadingAdminTransfer(true);
+    setTransferError("");
+
+    fetch(`http://localhost:3001/api/rooms/${roomId}/admin`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ memberId }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.message) throw new Error(data.message);
+      })
+      .catch((error) => {
+        setTransferError(error.message ?? "Could not transfer admin access.");
+      })
+      .finally(() => setLoadingAdminTransfer(false));
+  }
 
   function copyInvite() {
     navigator.clipboard
@@ -407,7 +439,12 @@ export default function Lobby() {
             </p>
             <h2 className="mt-2 text-3xl font-bold">{winningMovie?.name}</h2>
             {movieUrl && (
-              <Link to={`/room/${room.roomId}/watch`} className="mt-4 inline-block rounded-md bg-main-button-background px-4 py-2 font-semibold text-main-button-text">Start watching</Link>
+              <Link
+                to={`/room/${room.roomId}/watch`}
+                className="mt-4 inline-block rounded-md bg-main-button-background px-4 py-2 font-semibold text-main-button-text"
+              >
+                Start watching
+              </Link>
             )}
           </section>
         )}
@@ -432,9 +469,9 @@ export default function Lobby() {
           </div>
 
           <ul className="mt-3 divide-y divide-default-border">
-            {room.members.map((member, index) => (
+            {room.members.map((member) => (
               <li
-                key={index}
+                key={member.id}
                 className="grid grid-cols-[1fr_auto] items-center gap-2.5 py-3 text-sm "
               >
                 <div className="flex items-center gap-4">
@@ -456,17 +493,31 @@ export default function Lobby() {
                   {member.isAdmin && <span> · Admin</span>}
                 </div>
 
-                {member.hasSuggested && (
-                  <CircleCheck
-                    size={16}
-                    className="ml-1 text-emerald-700 dark:text-emerald-300"
-                    role="img"
-                    aria-label="Suggestion submitted"
-                  />
-                )}
+                <div className="flex items-center gap-2">
+                  {member.hasSuggested && (
+                    <CircleCheck
+                      size={16}
+                      className="ml-1 text-emerald-700 dark:text-emerald-300"
+                      role="img"
+                      aria-label="Suggestion submitted"
+                    />
+                  )}
+
+                  {currentMember?.isAdmin && !member.isYou && (
+                    <button
+                      type="button"
+                      disabled={loadingAdminTransfer}
+                      onClick={() => transferAdmin(member.id)}
+                      className="rounded-md border border-navbar-control-border px-3 py-2 font-semibold text-page-link hover:bg-navbar-control-background disabled:opacity-50"
+                    >
+                      Make admin
+                    </button>
+                  )}
+                </div>
               </li>
             ))}
           </ul>
+          {transferError && <p role="alert">{transferError}</p>}
           {admin?.isYou && <DeleteRoomButton roomId={room.roomId} />}
         </aside>
       </div>
