@@ -56,6 +56,8 @@ export default function Lobby() {
   );
   const [loadingAdminTransfer, setLoadingAdminTransfer] = useState(false);
   const [transferError, setTransferError] = useState("");
+  const [kickError, setKickError] = useState("");
+  const [loadingKick, setLoadingKick] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -70,6 +72,11 @@ export default function Lobby() {
           if (!active) return;
           if (data.message) {
             throw new Error(data.message);
+          }
+
+          if (data.phase === "waiting" || data.phase === "suggesting") {
+            sessionStorage.removeItem(`votedMember-room-${roomId}`);
+            setVotedMemberId(null);
           }
 
           setRoom(data);
@@ -122,6 +129,29 @@ export default function Lobby() {
         setTransferError(error.message ?? "Could not transfer admin access.");
       })
       .finally(() => setLoadingAdminTransfer(false));
+  }
+
+  function kickMember(memberId: string) {
+    const token = sessionStorage.getItem(`memberToken-room-${roomId}`);
+
+    if (!token) {
+      setKickError("Your room session is missing.");
+      return;
+    }
+
+    setLoadingKick(true);
+    setKickError("");
+
+    fetch(`http://localhost:3001/api/rooms/${roomId}/members/${memberId}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.message) throw new Error(data.message);
+      })
+      .catch((error) => setKickError(error.message))
+      .finally(() => setLoadingKick(false));
   }
 
   function copyInvite() {
@@ -215,6 +245,8 @@ export default function Lobby() {
   const movieUrl = winningMovie?.watchUrl[0];
 
   const currentMember = room.members.find((member) => member.isYou);
+  if (!currentMember) return <p>You need to join this room.</p>;
+  
   const admin = room?.members.find((member) => member.isAdmin);
 
   const inviteLink = `${window.location.origin}/room/${room.roomId}/join`;
@@ -504,20 +536,31 @@ export default function Lobby() {
                   )}
 
                   {currentMember?.isAdmin && !member.isYou && (
-                    <button
-                      type="button"
-                      disabled={loadingAdminTransfer}
-                      onClick={() => transferAdmin(member.id)}
-                      className="rounded-md border border-navbar-control-border px-3 py-2 font-semibold text-page-link hover:bg-navbar-control-background disabled:opacity-50"
-                    >
-                      Make admin
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        disabled={loadingAdminTransfer}
+                        onClick={() => transferAdmin(member.id)}
+                        className="rounded-md border border-navbar-control-border px-3 py-2 font-semibold text-page-link hover:bg-navbar-control-background disabled:opacity-50"
+                      >
+                        Make admin
+                      </button>
+                      <button
+                        type="button"
+                        disabled={loadingKick}
+                        onClick={() => kickMember(member.id)}
+                        className="rounded-md border border-navbar-control-border px-3 py-2 text-red-600 disabled:opacity-50"
+                      >
+                        Kick
+                      </button>
+                    </>
                   )}
                 </div>
               </li>
             ))}
           </ul>
           {transferError && <p role="alert">{transferError}</p>}
+          {kickError && <p role="alert">{kickError}</p>}
           {admin?.isYou && <DeleteRoomButton roomId={room.roomId} />}
         </aside>
       </div>

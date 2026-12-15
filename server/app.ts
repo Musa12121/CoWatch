@@ -225,7 +225,8 @@ app.post("/api/rooms/:roomId/suggestions", async (req, res) => {
         where: {
             id: requestSender.id,
             roomId: room.id,
-            suggestedMovieId: null
+            suggestedMovieId: null,
+            room: { phase: "suggesting" },
         },
         data: { suggestedMovieId: movieId },
     });
@@ -299,6 +300,7 @@ app.post("/api/rooms/:roomId/votes", async (req, res) => {
             id: voter.id,
             roomId: room.id,
             votedForMemberId: null,
+            room: { phase: "voting" },
         },
         data: { votedForMemberId: chosenMember.id },
     });
@@ -528,6 +530,71 @@ app.patch("/api/rooms/:roomId/admin", async (req, res) => {
     ]);
 
     return res.json({ updated: true });
+});
+
+app.delete("/api/rooms/:roomId/members/:memberId", async (req, res) => {
+    const { roomId, memberId } = req.params;
+    const authorization = req.get("Authorization");
+
+    if (!authorization?.startsWith("Bearer ")) {
+        return res.status(403).json({ message: "You need to be in a room." });
+    }
+
+    const status = await prisma.$transaction(async (tx) => {
+        const room = await tx.room.findUnique({
+            where: {
+                id: roomId,
+                members: { some: { tokenHash: hashIt(authorization.slice(7)), isAdmin: true } },
+            },
+        });
+
+        if (!room) return 403;
+
+        const removed = await tx.member.deleteMany({
+            where: {
+                id: memberId,
+                roomId,
+                isAdmin: false,
+            },
+        });
+
+        if (removed.count === 0) return 404;
+
+        await tx.member.updateMany({
+            where: { roomId },
+            data: {
+                suggestedMovieId: null,
+                votedForMemberId: null,
+                approvedJumpRequestId: null,
+            },
+        });
+
+        await tx.room.update({
+            where: { id: roomId },
+            data: {
+                phase: "waiting",
+                winnerMovieId: null,
+                isPlaying: false,
+                playbackPosition: 0,
+                playbackUpdatedAt: new Date(),
+                jumpRequestId: null,
+                requestedJumpTime: null,
+                wasPlayingBeforeJumpRequest: false,
+            },
+        });
+
+        return 200;
+    });
+
+    if (status === 403) {
+        return res.status(403).json({ message: "Only the admin can remove members." });
+    }
+
+    if (status === 404) {
+        return res.status(404).json({ message: "That member could not be removed." });
+    }
+
+    return res.json({ removed: true });
 });
 
 app.listen(3001, () => {
