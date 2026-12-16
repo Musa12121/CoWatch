@@ -171,6 +171,17 @@ app.get("/api/rooms/:roomId", async (req, res) => {
         passedSeconds = (Date.now() - room.playbackUpdatedAt.getTime()) / 1000;
     }
 
+    const currentMember = room.members.find((member) => member.tokenHash === tokenHash);
+    let jumpRequest = null;
+
+    if (currentMember && room.jumpRequestId && room.requestedJumpTime !== null) {
+        jumpRequest = {
+            id: room.jumpRequestId,
+            requestedJumpTime: room.requestedJumpTime,
+            approvedByYou: currentMember.approvedJumpRequestId === room.jumpRequestId,
+        };
+    }
+
     return res.json({
         roomId: room.id,
         name: room.name,
@@ -180,7 +191,8 @@ app.get("/api/rooms/:roomId", async (req, res) => {
         suggestions,
         winnerMovieId: room.winnerMovieId,
         isPlaying: room.isPlaying,
-        playbackPosition: room.playbackPosition + passedSeconds
+        playbackPosition: room.playbackPosition + passedSeconds,
+        jumpRequest
     });
 });
 
@@ -485,6 +497,101 @@ app.post("/api/rooms/:roomId/jump-requests", async (req, res) => {
     }
 
     return res.status(201).json({ jumpRequestId });
+});
+
+app.post("/api/rooms/:roomId/jump-requests/:jumpRequestId/vote", async (req, res) => {
+    const { roomId, jumpRequestId } = req.params;
+    const authorization = req.get("Authorization");
+
+    if (!authorization?.startsWith("Bearer ")) {
+        return res.status(403).json({ message: "You need to join a room." });
+    }
+
+    const approved = req.body?.approved;
+
+    if (typeof approved !== "boolean") {
+        return res.status(400).json({ message: "Choose Approve or Reject." });
+    }
+
+    const tokenHash = hashIt(authorization.slice(7));
+
+    const room = await prisma.room.findUnique({
+        where: {
+            id: roomId,
+            jumpRequestId,
+            phase: "result",
+            members: { some: { tokenHash, isAdmin: false } },
+        },
+    });
+
+    if (!room || room.requestedJumpTime === null) {
+        return res.status(409).json({
+            message: "There is no active jump request you can vote on.",
+        });
+    }
+
+    const clearRequest = {
+        jumpRequestId: null,
+        requestedJumpTime: null,
+        wasPlayingBeforeJumpRequest: false,
+        isPlaying: false,
+    };
+
+    if (!approved) {
+        const canceled = await prisma.room.updateMany({
+            where: {
+                id: roomId,
+                jumpRequestId,
+                members: { some: { tokenHash, isAdmin: false } },
+            },
+            data: {
+                ...clearRequest,
+            },
+        });
+
+        if (canceled.count === 0) {
+            return res.status(409).json({ message: "This jump request is no longer active." });
+        }
+
+        return res.json({ finished: true });
+    }
+
+    const saved = await prisma.member.updateMany({
+        where: {
+            roomId,
+            tokenHash,
+            isAdmin: false,
+            room: { jumpRequestId },
+        },
+        data: { approvedJumpRequestId: jumpRequestId },
+    });
+
+    if (saved.count === 0) {
+        return res.status(409).json({ message: "This jump request is no longer active." });
+    }
+
+    const finished = await prisma.room.updateMany({
+        where: {
+            id: roomId,
+            jumpRequestId,
+            members: {
+                some: { tokenHash, isAdmin: false },
+                none: {
+                    isAdmin: false,
+                    OR: [
+                        { approvedJumpRequestId: null },
+                        { approvedJumpRequestId: { not: jumpRequestId } },
+                    ],
+                },
+            },
+        },
+        data: {
+            ...clearRequest,
+            playbackPosition: room.requestedJumpTime,
+        },
+    });
+
+    return res.json({ finished: finished.count === 1 });
 });
 
 app.patch("/api/rooms/:roomId/admin", async (req, res) => {
