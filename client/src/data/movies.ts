@@ -342,7 +342,7 @@ const movies = [
     id: 23,
     name: "Big Buck Bunny",
     watchProvider: ["Blender Video"],
-    watchUrl: ["https://video.blender.org/object-storage/web_videos/bf1f3fb5-b119-4f9f-9930-8e20e892b898-720.mp4"],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/bf1f3fb5-b119-4f9f-9930-8e20e892b898-720.mp4"],
     year: 2008,
     country: "Netherlands",
     description:
