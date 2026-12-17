@@ -505,18 +505,14 @@ export default function WatchRoomPage() {
         <details className="mt-4 text-sm text-description-text">
           <summary className="cursor-pointer">Credits</summary>
           <div className="mt-2">
-            © Blender Foundation ·{" "}
-            <a href={winnerCredit.source} className="underline">
-              Project credits
-            </a>
-            {" · "}
-            <a
-              href={`https://creativecommons.org/licenses/by/${winnerCredit.license}/`}
-              className="underline"
-            >
-              CC BY {winnerCredit.license}
-            </a>
-          </div>
+  <a href={winnerCredit.source} className="underline">
+    {winnerCredit.creditedTo}
+  </a>
+  {" · "}
+  <a href={winnerCredit.licenseUrl} className="underline">
+    {winnerCredit.license}
+  </a>
+</div>
         </details>
       )}
     </main>

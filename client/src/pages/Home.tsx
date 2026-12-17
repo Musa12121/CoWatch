@@ -2,7 +2,7 @@ import { Film, Vote } from "lucide-react";
 import { useEffect } from "react";
 import { useLocation } from "react-router";
 import { LanguageContext } from "../context/LanguageContext";
-import { homeHero,homeGuide } from "../data/translations";
+import { homeHero, homeGuide } from "../data/translations";
 import { useContext } from "react";
 import { Link } from "react-router";
 
@@ -40,14 +40,12 @@ export default function Home() {
             <p className="mt-4 text-base leading-relaxed sm:text-lg text-home-description">
               {hero.description}
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link to="/create-room"
-                className="rounded-lg bg-main-button-background px-5 py-3 font-bold text-main-button-text hover:scale-105 active:scale-95 transition-transform duration-200"
-              >
-                {hero.createRoom}
-              </Link>
-              <span className="text-sm text-home-description">{hero.noSignup}</span>
-            </div>
+            <Link
+              to="/create-room"
+              className="mt-8 inline-block rounded-lg bg-main-button-background px-5 py-3 font-bold text-main-button-text hover:scale-105 active:scale-95 transition-transform duration-200"
+            >
+              {hero.createRoom}
+            </Link>
           </div>
 
           <section className="rounded-xl border border-default-border bg-home-card-background p-4 sm:p-5 transition-colors duration-200">
@@ -92,9 +90,7 @@ export default function Home() {
               ))}
             </ul>
 
-            <p className="mt-3 text-xs text-home-description">
-              {hero.oneVote}
-            </p>
+            <p className="mt-3 text-xs text-home-description">{hero.oneVote}</p>
           </section>
         </section>
         <div aria-hidden="true" className={movieLines} />
@@ -105,7 +101,9 @@ export default function Home() {
             aria-hidden="true"
             className="h-6 w-1 rounded-sm bg-main-button-background"
           />
-          <h2 className="text-3xl tracking-tight lg:text-4xl">{howWorks.title}</h2>
+          <h2 className="text-3xl tracking-tight lg:text-4xl">
+            {howWorks.title}
+          </h2>
           <span aria-hidden="true" className="h-px flex-1 bg-default-border" />
         </div>
 

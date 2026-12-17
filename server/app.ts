@@ -2,6 +2,7 @@ import cors from "cors";
 import express from "express";
 import { randomUUID, createHash } from "node:crypto";
 import { prisma } from './db.js'
+import movies from "../client/src/data/movies.js";
 
 
 const app = express();
@@ -228,8 +229,9 @@ app.post("/api/rooms/:roomId/suggestions", async (req, res) => {
     }
 
     const { movieId } = req.body;
+    const movie = movies.find((movie) => movie.id === movieId);
 
-    if (![20, 21, 23].includes(movieId)) {
+    if (!movie || !movie.isHosted) {
         return res.status(400).json({ message: "Choose a movie from the list." });
     }
 

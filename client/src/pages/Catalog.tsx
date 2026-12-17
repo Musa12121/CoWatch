@@ -164,6 +164,7 @@ export default function Catalog() {
                 imageUrl={movie.imageUrl}
                 watchProvider={movie.watchProvider}
                 watchUrl={movie.watchUrl}
+                isHosted={movie.isHosted}
               />
             ))}
           </div>

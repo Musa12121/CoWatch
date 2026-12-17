@@ -38,10 +38,7 @@ const roomSteps = [
   { phase: "result", label: "Result" },
 ];
 
-const testMovieIds = [20, 21, 23];
-const suggestionMovies = movies.filter((movie) =>
-  testMovieIds.includes(movie.id),
-);
+const suggestionMovies = movies.filter((movie) => movie.isHosted);
 
 export default function Lobby() {
   const { roomId } = useParams();
@@ -246,7 +243,7 @@ export default function Lobby() {
 
   const currentMember = room.members.find((member) => member.isYou);
   if (!currentMember) return <p>You need to join this room.</p>;
-  
+
   const admin = room?.members.find((member) => member.isAdmin);
 
   const inviteLink = `${window.location.origin}/room/${room.roomId}/join`;

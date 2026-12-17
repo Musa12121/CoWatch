@@ -1,7 +1,11 @@
 import { Clock } from "lucide-react";
 import { Link } from "react-router";
 import WatchButton from "./WatchButton";
-import { countryTranslations, genreTranslations, movieTranslations } from "../data/translations";
+import {
+  countryTranslations,
+  genreTranslations,
+  movieTranslations,
+} from "../data/translations";
 import { LanguageContext } from "../context/LanguageContext";
 import { useContext } from "react";
 
@@ -16,6 +20,7 @@ interface MovieCardProps {
   imageUrl: string;
   watchProvider: string[];
   watchUrl: string[];
+  isHosted?: boolean;
 }
 
 export default function MovieCard({
@@ -29,6 +34,7 @@ export default function MovieCard({
   imageUrl,
   watchProvider,
   watchUrl,
+  isHosted = false,
 }: MovieCardProps) {
   const hours = Math.floor(duration / 60);
   const minutes = duration % 60;
@@ -62,7 +68,10 @@ export default function MovieCard({
           </h2>
         </h2>
         <p className="text-xs text-catalog-movie-details">
-          {country.split(", ").map((name) => countryLabels[name]).join(", ")}
+          {country
+            .split(", ")
+            .map((name) => countryLabels[name])
+            .join(", ")}
         </p>
         <p className="text-sm leading-normal line-clamp-3">{description}</p>
 
@@ -82,11 +91,20 @@ export default function MovieCard({
             <Clock size={14} aria-hidden="true" />
             {durationText}
           </span>
-          <WatchButton
-            name={name}
-            watchProvider={watchProvider}
-            watchUrl={watchUrl}
-          />
+          {isHosted ? (
+            <Link
+              to={`/catalog/${id}`}
+              className="rounded-md bg-main-button-background px-3 py-2 text-sm font-semibold text-main-button-text"
+            >
+              {movieLabels.watch}
+            </Link>
+          ) : (
+            <WatchButton
+              name={name}
+              watchProvider={watchProvider}
+              watchUrl={watchUrl}
+            />
+          )}
         </div>
       </div>
     </article>

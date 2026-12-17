@@ -2,6 +2,7 @@ const movies = [
   {
     id: 1,
     name: "Fight Club",
+    isHosted: false,
     watchProvider: ["Apple TV", "Netflix"],
     watchUrl: [
       "https://tv.apple.com/az/movie/fight-club/umc.cmc.70dbl3043tb6ealg0u12k1pih",
@@ -21,6 +22,7 @@ const movies = [
   {
     id: 2,
     name: "Titanic",
+    isHosted: false,
     watchProvider: ["Apple TV"],
     watchUrl: ["https://tv.apple.com/az/movie/titanic/umc.cmc.2xfg89gkgo2469x0985e0eqq7"],
     year: 1997,
@@ -37,6 +39,7 @@ const movies = [
   {
     id: 3,
     name: "John Wick",
+    isHosted: false,
     watchProvider: ["Apple TV"],
     watchUrl: ["https://tv.apple.com/az/movie/john-wick/umc.cmc.7bztxfm8c2y0g5888tox6ed3u"],
     year: 2014,
@@ -53,6 +56,7 @@ const movies = [
   {
     id: 4,
     name: "The Great Gatsby",
+    isHosted: false,
     watchProvider: ["Apple TV"],
     watchUrl: ["https://tv.apple.com/az/movie/the-great-gatsby/umc.cmc.6g93mscp6hq913vboblz5oxz6"],
     year: 2013,
@@ -69,6 +73,7 @@ const movies = [
   {
     id: 6,
     name: "Wake Up Dead Man: A Knives Out Mystery",
+    isHosted: false,
     watchProvider: ["Netflix"],
     watchUrl: ["https://www.netflix.com/az/title/81458424"],
     year: 2025,
@@ -85,6 +90,7 @@ const movies = [
   {
     id: 7,
     name: "Rebel Ridge",
+    isHosted: false,
     watchProvider: ["Netflix"],
     watchUrl: ["https://www.netflix.com/az/title/81157729"],
     year: 2024,
@@ -101,6 +107,7 @@ const movies = [
   {
     id: 8,
     name: "The Killer",
+    isHosted: false,
     watchProvider: ["Netflix"],
     watchUrl: ["https://www.netflix.com/az/title/80234448"],
     year: 2023,
@@ -117,6 +124,7 @@ const movies = [
   {
     id: 9,
     name: "The Dark Knight",
+    isHosted: false,
     watchProvider: ["Apple TV"],
     watchUrl: ["https://tv.apple.com/az/movie/the-dark-knight/umc.cmc.1uf4c3neuc9yxhnjv7t4rd5wa"],
     year: 2008,
@@ -133,6 +141,7 @@ const movies = [
   {
     id: 10,
     name: "Glass Onion: A Knives Out Mystery",
+    isHosted: false,
     watchProvider: ["Netflix"],
     watchUrl: ["https://www.netflix.com/az/title/81458416"],
     year: 2022,
@@ -149,6 +158,7 @@ const movies = [
   {
     id: 11,
     name: "The Man from Earth",
+    isHosted: false,
     watchProvider: ["Plex"],
     watchUrl: ["https://watch.plex.tv/movie/the-man-from-earth"],
     year: 2007,
@@ -165,6 +175,7 @@ const movies = [
   {
     id: 12,
     name: "Arcane",
+    isHosted: false,
     watchProvider: ["Netflix"],
     watchUrl: ["https://www.netflix.com/az/title/81435684"],
     year: 2021,
@@ -181,6 +192,7 @@ const movies = [
   {
     id: 13,
     name: "Cyberpunk: Edgerunners",
+    isHosted: false,
     watchProvider: ["Netflix"],
     watchUrl: ["https://www.netflix.com/az/title/81054853"],
     year: 2022,
@@ -197,6 +209,7 @@ const movies = [
   {
     id: 14,
     name: "The Kid",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The_Kid_(1921)_by_Charlie_Chaplin.webm"],
     year: 1921,
@@ -213,6 +226,7 @@ const movies = [
   {
     id: 15,
     name: "Sherlock Jr.",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:Sherlock%20Jr.%20-%20Buster%20Keaton%20(1924)%20HD%20(720p).ogv"],
     year: 1924,
@@ -229,6 +243,7 @@ const movies = [
   {
     id: 16,
     name: "The General",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The%20General%20(1926).webm"],
     year: 1926,
@@ -245,6 +260,7 @@ const movies = [
   {
     id: 17,
     name: "The Gold Rush",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The_Gold_Rush.webm"],
     year: 1925,
@@ -261,6 +277,7 @@ const movies = [
   {
     id: 18,
     name: "The Circus",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The%20Circus%20(1928)%20by%20Charlie%20Chaplin%20(restored%20version).webm"],
     year: 1928,
@@ -277,6 +294,7 @@ const movies = [
   {
     id: 19,
     name: "Metropolis",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/metropolis-fritz-lang-1926"],
     year: 1927,
@@ -293,8 +311,9 @@ const movies = [
   {
     id: 20,
     name: "Sintel",
+    isHosted: true,
     watchProvider: ["Blender Video"],
-    watchUrl: ["https://video.blender.org/object-storage/web_videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-818.mp4"],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/sintel-movie.mp4"],
     year: 2010,
     country: "Netherlands",
     description:
@@ -309,8 +328,9 @@ const movies = [
   {
     id: 21,
     name: "Spring",
+    isHosted: true,
     watchProvider: ["Blender Video"],
-    watchUrl: ["https://video.blender.org/object-storage/web_videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-804.mp4"],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/spring-movie.mp4"],
     year: 2019,
     country: "Netherlands",
     description:
@@ -325,8 +345,9 @@ const movies = [
   {
     id: 22,
     name: "Sprite Fright",
+    isHosted: true,
     watchProvider: ["Internet Archive"],
-    watchUrl: ["https://archive.org/details/sprite-fright"],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/sprite-fright.mp4"],
     year: 2021,
     country: "Netherlands",
     description:
@@ -341,8 +362,9 @@ const movies = [
   {
     id: 23,
     name: "Big Buck Bunny",
+    isHosted: true,
     watchProvider: ["Blender Video"],
-    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/bf1f3fb5-b119-4f9f-9930-8e20e892b898-720.mp4"],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/big-buck-bunny.mp4"],
     year: 2008,
     country: "Netherlands",
     description:
@@ -357,6 +379,7 @@ const movies = [
   {
     id: 24,
     name: "A Trip to the Moon",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_lune_(black_and_white,_1902).webm"],
     year: 1902,
@@ -373,6 +396,7 @@ const movies = [
   {
     id: 25,
     name: "The Great Train Robbery",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The%20Great%20Train%20Robbery%20(1903)%2C%20Original%20version.webm"],
     year: 1903,
@@ -389,8 +413,9 @@ const movies = [
   {
     id: 26,
     name: "Tears of Steel",
+    isHosted: true,
     watchProvider: ["Blender Video"],
-    watchUrl: ["https://video.blender.org/object-storage/web_videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-800.mp4"],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/tears-of-steel.mp4"],
     year: 2012,
     country: "Netherlands",
     description:
@@ -405,6 +430,7 @@ const movies = [
   {
     id: 27,
     name: "Sol Levante",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:Sol%20Levante.webm"],
     year: 2020,
@@ -421,6 +447,7 @@ const movies = [
   {
     id: 28,
     name: "The Cabinet of Dr. Caligari",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The_Cabinet_of_Dr._Caligari_(1920).webm"],
     year: 1920,
@@ -437,6 +464,7 @@ const movies = [
   {
     id: 29,
     name: "Nosferatu",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:Nosferatu_(1922).webm"],
     year: 1922,
@@ -453,6 +481,7 @@ const movies = [
   {
     id: 30,
     name: "The Passion of Joan of Arc",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/the-passion-of-joan-of-arc-1928-french"],
     year: 1928,
@@ -469,6 +498,7 @@ const movies = [
   {
     id: 31,
     name: "The Phantom Carriage",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/korkarlen_1921"],
     year: 1921,
@@ -485,6 +515,7 @@ const movies = [
   {
     id: 32,
     name: "Häxan",
+    isHosted: false,
     watchProvider: ["Plex"],
     watchUrl: ["https://watch.plex.tv/movie/haxan"],
     year: 1922,
@@ -501,6 +532,7 @@ const movies = [
   {
     id: 35,
     name: "The Adventures of Prince Achmed",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/prince-achmed-english-subtitles"],
     year: 1926,
@@ -517,6 +549,7 @@ const movies = [
   {
     id: 36,
     name: "A Trip to Mars (Himmelskibet)",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:Himmelskibet%20(1918).webm"],
     year: 1918,
@@ -533,6 +566,7 @@ const movies = [
   {
     id: 37,
     name: "The Abyss (Afgrunden)",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The_Abyss_(1910).webm"],
     year: 1910,
@@ -549,6 +583,7 @@ const movies = [
   {
     id: 38,
     name: "Laborer’s Love",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:%E5%8A%B3%E5%B7%A5%E4%B9%8B%E7%88%B1%E6%83%85_(1922).webm"],
     year: 1922,
@@ -565,6 +600,7 @@ const movies = [
   {
     id: 39,
     name: "Kaliya Mardan",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:Kaliya%20Mardan%2C%20The%20Childhood%20of%20Krishna%2C%201919.webm"],
     year: 1919,
@@ -581,6 +617,7 @@ const movies = [
   {
     id: 40,
     name: "Un Chien Andalou",
+    isHosted: false,
     watchProvider: ["Bloodstream"],
     watchUrl: ["https://bloodstreamtv.com/show-details/un-chien-andalou-1929-1"],
     year: 1929,
@@ -597,6 +634,7 @@ const movies = [
   {
     id: 41,
     name: "The Legend of the Maiden Tower (Qız qalası)",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: [
       "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4%D0%B0_%D0%BE_%D0%94%D0%B5%D0%B2%D0%B8%D1%87%D1%8C%D0%B5%D0%B9_%D0%B1%D0%B0%D1%88%D0%BD%D0%B5_(1923).webm",
@@ -615,6 +653,7 @@ const movies = [
   {
     id: 42,
     name: "All Quiet on the Western Front",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/all-quiet-on-the-western-front-1930_202407"],
     year: 1930,
@@ -631,6 +670,7 @@ const movies = [
   {
     id: 43,
     name: "The Blue Angel (Der blaue Engel)",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/the-blue-angel_1930"],
     year: 1930,
@@ -647,6 +687,7 @@ const movies = [
   {
     id: 44,
     name: "Animal Crackers",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/marx_brothers_202101"],
     year: 1930,
@@ -663,6 +704,7 @@ const movies = [
   {
     id: 45,
     name: "Morocco",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/morocco-1930-hd"],
     year: 1930,
@@ -679,6 +721,7 @@ const movies = [
   {
     id: 46,
     name: "King of Jazz",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/king-of-jazz-1930-pdd26"],
     year: 1930,
@@ -695,6 +738,7 @@ const movies = [
   {
     id: 47,
     name: "Anna Christie",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/anna-christie-1930-greta-garbo-english"],
     year: 1930,
@@ -711,6 +755,7 @@ const movies = [
   {
     id: 48,
     name: "Hell’s Angels",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/hells-angels_1930"],
     year: 1930,
@@ -727,6 +772,7 @@ const movies = [
   {
     id: 49,
     name: "The Big Trail",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/the-big-trail_1930"],
     year: 1930,
@@ -743,6 +789,7 @@ const movies = [
   {
     id: 50,
     name: "The Big House",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/the-big-house_1930"],
     year: 1930,
@@ -759,6 +806,7 @@ const movies = [
   {
     id: 51,
     name: "Murder!",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/murder-1930"],
     year: 1930,
@@ -775,6 +823,7 @@ const movies = [
   {
     id: 52,
     name: "Free and Easy",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/free-and-easy-1930-pdd26"],
     year: 1930,
@@ -791,6 +840,7 @@ const movies = [
   {
     id: 53,
     name: "Within Our Gates",
+    isHosted: false,
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046435/00046435.mp4"],
     year: 1920,
@@ -807,6 +857,7 @@ const movies = [
   {
     id: 54,
     name: "The Hitch-Hiker",
+    isHosted: false,
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047382/00047382.mp4"],
     year: 1953,
@@ -823,6 +874,7 @@ const movies = [
   {
     id: 55,
     name: "Under Western Stars",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/UnderWesternStars"],
     year: 1938,
@@ -839,6 +891,7 @@ const movies = [
   {
     id: 56,
     name: "St. Louis Blues",
+    isHosted: false,
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00063365/00063365.mp4"],
     year: 1929,
@@ -855,6 +908,7 @@ const movies = [
   {
     id: 57,
     name: "Popeye the Sailor Meets Sindbad the Sailor",
+    isHosted: false,
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00068306/00068306.mp4"],
     year: 1936,
@@ -871,6 +925,7 @@ const movies = [
   {
     id: 58,
     name: "The House I Live In",
+    isHosted: false,
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00009167/00009167.mp4"],
     year: 1945,
@@ -887,6 +942,7 @@ const movies = [
   {
     id: 59,
     name: "The Middleton Family at the New York World’s Fair",
+    isHosted: false,
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00021068/00021068.mp4"],
     year: 1939,
@@ -903,6 +959,7 @@ const movies = [
   {
     id: 60,
     name: "Modesta",
+    isHosted: false,
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045468/00045468.mp4"],
     year: 1956,
@@ -919,6 +976,7 @@ const movies = [
   {
     id: 61,
     name: "Master Hands",
+    isHosted: false,
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02297907/02297907.mp4"],
     year: 1936,
@@ -935,6 +993,7 @@ const movies = [
   {
     id: 62,
     name: "The Memphis Belle: A Story of a Flying Fortress",
+    isHosted: false,
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00009301/00009301.mp4"],
     year: 1944,
@@ -951,6 +1010,7 @@ const movies = [
   {
     id: 63,
     name: "All My Babies: A Midwife’s Own Story",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/0891_All_My_Babies_A_Midwifes_Own_Story_15_00_56_00"],
     year: 1953,
@@ -967,6 +1027,7 @@ const movies = [
   {
     id: 64,
     name: "Duck and Cover",
+    isHosted: false,
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01836081/01836081.mp4"],
     year: 1951,
@@ -983,6 +1044,7 @@ const movies = [
   {
     id: 65,
     name: "Trance and Dance in Bali",
+    isHosted: false,
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02425201/02425201.mp4"],
     year: 1952,
@@ -999,8 +1061,9 @@ const movies = [
   {
     id: 66,
     name: "Elephants Dream",
+    isHosted: true,
     watchProvider: ["Blender"],
-    watchUrl: ["https://orange.blender.org/download/"],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/elephants-dream.mp4"],
     year: 2006,
     country: "Netherlands",
     description:
@@ -1015,8 +1078,9 @@ const movies = [
   {
     id: 67,
     name: "Cosmos Laundromat: First Cycle",
+    isHosted: true,
     watchProvider: ["Wikimedia Commons"],
-    watchUrl: ["https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm"],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/cosmos-laundromat-first-cycle.mp4"],
     year: 2015,
     country: "Netherlands",
     description:
@@ -1031,6 +1095,7 @@ const movies = [
   {
     id: 68,
     name: "Glass Half",
+    isHosted: false,
     watchProvider: ["Blender Studio"],
     watchUrl: ["https://studio.blender.org/projects/glass-half/"],
     year: 2015,
@@ -1047,6 +1112,7 @@ const movies = [
   {
     id: 69,
     name: "Coffee Run",
+    isHosted: false,
     watchProvider: ["Blender Studio"],
     watchUrl: ["https://studio.blender.org/projects/coffee-run/"],
     year: 2020,
@@ -1063,6 +1129,7 @@ const movies = [
   {
     id: 70,
     name: "Charge",
+    isHosted: false,
     watchProvider: ["Blender Studio"],
     watchUrl: ["https://studio.blender.org/projects/charge/"],
     year: 2022,
@@ -1079,6 +1146,7 @@ const movies = [
   {
     id: 71,
     name: "Wing It!",
+    isHosted: false,
     watchProvider: ["Blender Studio"],
     watchUrl: ["https://studio.blender.org/projects/wing-it/"],
     year: 2023,
@@ -1095,8 +1163,9 @@ const movies = [
   {
     id: 72,
     name: "Singularity",
+    isHosted: true,
     watchProvider: ["Wikimedia Commons"],
-    watchUrl: ["https://commons.wikimedia.org/wiki/File:SINGULARITY_-_Blender_Open_Movie-full_movie.webm"],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/singularity.mp4"],
     year: 2026,
     country: "Netherlands",
     description:
@@ -1111,6 +1180,7 @@ const movies = [
   {
     id: 73,
     name: "Meridian",
+    isHosted: false,
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:Meridian%20UHD4k5994%20HDR%20P3PQ.webm"],
     year: 2016,
@@ -1127,6 +1197,7 @@ const movies = [
   {
     id: 74,
     name: "Pepper & Carrot Motion Comic",
+    isHosted: false,
     watchProvider: ["Morevna Project"],
     watchUrl: ["https://morevnaproject.org/pepper-and-carrot/"],
     year: 2017,
@@ -1143,6 +1214,7 @@ const movies = [
   {
     id: 75,
     name: "Caminandes: Llama Drama",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=JOhiWY7XmoY"],
     year: 2013,
@@ -1159,6 +1231,7 @@ const movies = [
   {
     id: 76,
     name: "Caminandes: Gran Dillama",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=Z4C82eyhwgU"],
     year: 2013,
@@ -1175,6 +1248,7 @@ const movies = [
   {
     id: 77,
     name: "Caminandes: Llamigos",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=SkVqJ1SGeL0"],
     year: 2016,
@@ -1191,6 +1265,7 @@ const movies = [
   {
     id: 78,
     name: "The Big Picture: Nurses in the Army",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/gov.archives.arc.2569560"],
     year: 1954,
@@ -1207,6 +1282,7 @@ const movies = [
   {
     id: 79,
     name: "The Air Force Story: Between Two Wars",
+    isHosted: false,
     watchProvider: ["Periscope Film on YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=iizUPfSaQBg"],
     year: 1953,
@@ -1223,6 +1299,7 @@ const movies = [
   {
     id: 80,
     name: "The Dull Sword (Namakura Gatana)",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/100183", "https://animation.filmarchives.jp/en/works/play/100183"],
     year: 1917,
@@ -1239,6 +1316,7 @@ const movies = [
   {
     id: 81,
     name: "The Hare and the Tortoise",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/42154", "https://animation.filmarchives.jp/en/works/play/42154"],
     year: 1924,
@@ -1255,6 +1333,7 @@ const movies = [
   {
     id: 82,
     name: "Ubasuteyama",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/42190", "https://animation.filmarchives.jp/en/works/play/42190"],
     year: 1925,
@@ -1271,6 +1350,7 @@ const movies = [
   {
     id: 83,
     name: "The Pot",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/5231", "https://animation.filmarchives.jp/en/works/play/5231"],
     year: 1925,
@@ -1287,6 +1367,7 @@ const movies = [
   {
     id: 84,
     name: "A Story of Tobacco",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/41025", "https://animation.filmarchives.jp/en/works/play/41025"],
     year: 1926,
@@ -1303,6 +1384,7 @@ const movies = [
   {
     id: 85,
     name: "The Thief of Baguda Castle",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/15479", "https://animation.filmarchives.jp/en/works/play/15479"],
     year: 1926,
@@ -1319,6 +1401,7 @@ const movies = [
   {
     id: 86,
     name: "The Story of the Monkey King",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/41061", "https://animation.filmarchives.jp/en/works/play/41061"],
     year: 1926,
@@ -1335,6 +1418,7 @@ const movies = [
   {
     id: 87,
     name: "A Ship of Oranges",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/86030", "https://animation.filmarchives.jp/en/works/play/86030"],
     year: 1927,
@@ -1351,6 +1435,7 @@ const movies = [
   {
     id: 88,
     name: "Monkey and the Crabs",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/43683", "https://animation.filmarchives.jp/en/works/play/43683"],
     year: 1927,
@@ -1367,6 +1452,7 @@ const movies = [
   {
     id: 89,
     name: "The Nation of Fish",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/5229", "https://animation.filmarchives.jp/en/works/play/5229"],
     year: 1928,
@@ -1383,6 +1469,7 @@ const movies = [
   {
     id: 90,
     name: "The Blossom Man",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/43689", "https://animation.filmarchives.jp/en/works/play/43689"],
     year: 1928,
@@ -1399,6 +1486,7 @@ const movies = [
   {
     id: 91,
     name: "The Animal Olympics",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/43800", "https://animation.filmarchives.jp/en/works/play/43800"],
     year: 1928,
@@ -1415,6 +1503,7 @@ const movies = [
   {
     id: 92,
     name: "Momotaro, Japan’s No. 1",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/41087", "https://animation.filmarchives.jp/en/works/play/41087"],
     year: 1928,
@@ -1431,6 +1520,7 @@ const movies = [
   {
     id: 93,
     name: "The Golden Flower",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/42165", "https://animation.filmarchives.jp/en/works/play/42165"],
     year: 1929,
@@ -1447,6 +1537,7 @@ const movies = [
   {
     id: 94,
     name: "Taro’s Train",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/49032", "https://animation.filmarchives.jp/en/works/play/49032"],
     year: 1929,
@@ -1463,6 +1554,7 @@ const movies = [
   {
     id: 95,
     name: "Two Worlds",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/86947", "https://animation.filmarchives.jp/en/works/play/86947"],
     year: 1929,
@@ -1479,6 +1571,7 @@ const movies = [
   {
     id: 96,
     name: "The Lump (Kobutori)",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/66988", "https://animation.filmarchives.jp/en/works/play/66988"],
     year: 1929,
@@ -1495,6 +1588,7 @@ const movies = [
   {
     id: 97,
     name: "At the Border Checkpoint",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/42203", "https://animation.filmarchives.jp/en/works/play/42203"],
     year: 1930,
@@ -1511,6 +1605,7 @@ const movies = [
   {
     id: 98,
     name: "Nonsense Story, Vol. 1: Monkey Island",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/42168", "https://animation.filmarchives.jp/en/works/play/42168"],
     year: 1930,
@@ -1527,6 +1622,7 @@ const movies = [
   {
     id: 99,
     name: "My Ski Trip",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/44396", "https://animation.filmarchives.jp/en/works/play/44396"],
     year: 1930,
@@ -1543,6 +1639,7 @@ const movies = [
   {
     id: 100,
     name: "The Donkey",
+    isHosted: false,
     watchProvider: ["National Film Archive of Japan (English subtitles)", "National Film Archive of Japan (original)"],
     watchUrl: ["https://animation.filmarchives.jp/en/works/playen/5432", "https://animation.filmarchives.jp/en/works/play/5432"],
     year: 1930,
@@ -1559,6 +1656,7 @@ const movies = [
   {
     id: 101,
     name: "Aimless Bullet",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=LfxIfK8ThFc"],
     year: 1961,
@@ -1575,6 +1673,7 @@ const movies = [
   {
     id: 102,
     name: "The Coachman",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=UqqB0HUFmUU"],
     year: 1961,
@@ -1591,6 +1690,7 @@ const movies = [
   {
     id: 103,
     name: "A Hometown in Heart",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=F6wHkx_KeHY"],
     year: 1949,
@@ -1607,6 +1707,7 @@ const movies = [
   {
     id: 104,
     name: "Kanehsatake: 270 Years of Resistance",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=7yP3srFvhKs"],
     year: 1993,
@@ -1623,6 +1724,7 @@ const movies = [
   {
     id: 105,
     name: "The Corporation",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=dpjypnxnS4U"],
     year: 2003,
@@ -1639,6 +1741,7 @@ const movies = [
   {
     id: 106,
     name: "Sita Sings the Blues",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=RzTg7YXuy34"],
     year: 2008,
@@ -1655,6 +1758,7 @@ const movies = [
   {
     id: 107,
     name: "O olmasın, bu olsun",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=mZTbGUGk7Rc"],
     year: 1956,
@@ -1671,6 +1775,7 @@ const movies = [
   {
     id: 108,
     name: "Arşın mal alan",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=KkVJYUDFsuU"],
     year: 1945,
@@ -1687,6 +1792,7 @@ const movies = [
   {
     id: 109,
     name: "Hababam Sınıfı",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=hf2-8MRPGu8"],
     year: 1975,
@@ -1703,6 +1809,7 @@ const movies = [
   {
     id: 110,
     name: "Tosun Paşa",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=ZvXzoYwm-GU"],
     year: 1976,
@@ -1719,6 +1826,7 @@ const movies = [
   {
     id: 113,
     name: "Kung Fury",
+    isHosted: false,
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=bS5P_LAqiVg"],
     year: 2015,
@@ -1735,6 +1843,7 @@ const movies = [
   {
     id: 114,
     name: "The Internet’s Own Boy: The Story of Aaron Swartz",
+    isHosted: false,
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/TheInternetsOwnBoyTheStoryOfAaronSwartz"],
     year: 2014,

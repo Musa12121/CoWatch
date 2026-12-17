@@ -5,8 +5,9 @@ import WatchButton from "../components/WatchButton";
 import { countryTranslations, genreTranslations } from "../data/translations";
 import { LanguageContext } from "../context/LanguageContext";
 import { useContext } from "react";
-import {movieTranslations} from "../data/translations";
+import { movieTranslations } from "../data/translations";
 import { movieTexts } from "../data/movieTexts";
+import { filmCredits } from "../data/movieCredits";
 
 export default function MovieDetails() {
   const { id } = useParams<{ id: string }>();
@@ -21,6 +22,9 @@ export default function MovieDetails() {
   if (!movie) {
     return <Navigate to="/not-found" />;
   }
+
+  const hostedUrl = movie.isHosted ? movie.watchUrl[0] : undefined;
+  const credit = filmCredits.find((item) => item.id === movie.id);
 
   return (
     <main className="mx-auto w-9/10 py-8 lg:py-14">
@@ -47,10 +51,20 @@ export default function MovieDetails() {
           <p className="text-sm text-catalog-movie-details">
             <strong>{movieLabels.year}:</strong> {movie.year}
           </p>
-          <p className="text-sm text-catalog-movie-details">{movie.country.split(", ").map((name) => countryLabels[name]).join(", ")}</p>
-          <p className="text-sm leading-relaxed">{movieTexts[movie.id]?.[language].synopsis || movie.synopsis}</p>
+          <p className="text-sm text-catalog-movie-details">
+            {movie.country
+              .split(", ")
+              .map((name) => countryLabels[name])
+              .join(", ")}
+          </p>
+          <p className="text-sm leading-relaxed">
+            {movieTexts[movie.id]?.[language].synopsis || movie.synopsis}
+          </p>
 
-          <ul className="flex flex-wrap gap-1.5" aria-label={movieLabels.genres}>
+          <ul
+            className="flex flex-wrap gap-1.5"
+            aria-label={movieLabels.genres}
+          >
             {movie.genres.map((genre) => (
               <li
                 key={genre}
@@ -64,7 +78,7 @@ export default function MovieDetails() {
           <p className="border-t border-default-border pt-3 text-sm text-catalog-movie-details">
             {movie.duration} {movieLabels.minutes}
           </p>
-          {movie.watchUrl.length > 0 && (
+          {!hostedUrl && movie.watchUrl.length > 0 && (
             <div className="self-start">
               <WatchButton
                 name={movie.name}
@@ -75,6 +89,30 @@ export default function MovieDetails() {
           )}
         </div>
       </article>
+      {hostedUrl && (
+        <video
+          src={hostedUrl}
+          aria-label={movie.name}
+          controls
+          playsInline
+          preload="metadata"
+          className="mt-5 block aspect-video w-full rounded-lg border border-default-border bg-black object-contain lg:w-230"
+        />
+      )}
+      {hostedUrl && credit && (
+        <details className="mt-4 text-sm text-description-text">
+          <summary className="cursor-pointer">Credits</summary>
+          <div className="mt-2">
+  <a href={credit.source} className="underline">
+    {credit.creditedTo}
+  </a>
+  {" · "}
+  <a href={credit.licenseUrl} className="underline">
+    {credit.license}
+  </a>
+</div>
+        </details>
+      )}
     </main>
   );
 }
