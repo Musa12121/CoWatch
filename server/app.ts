@@ -643,25 +643,27 @@ app.patch("/api/rooms/:roomId/admin", async (req, res) => {
 
 app.delete("/api/rooms/:roomId/members/:memberId", async (req, res) => {
     const { roomId, memberId } = req.params;
+    const leaving = memberId === "me";
     const authorization = req.get("Authorization");
 
     if (!authorization?.startsWith("Bearer ")) {
-        return res.status(403).json({ message: "You need to be in a room." });
+        return res.status(401).json({ message: "You need to join a room." });
     }
 
+    const tokenHash = hashIt(authorization.slice(7));
+
     const status = await prisma.$transaction(async (tx) => {
-        const room = await tx.room.findUnique({
-            where: {
-                id: roomId,
-                members: { some: { tokenHash: hashIt(authorization.slice(7)), isAdmin: true } },
-            },
+        const requester = await tx.member.findUnique({
+            where: { tokenHash, roomId },
         });
 
-        if (!room) return 403;
+        if (!requester) return 401;
+        if (leaving && requester.isAdmin) return 409;
+        if (!leaving && !requester.isAdmin) return 403;
 
         const removed = await tx.member.deleteMany({
             where: {
-                id: memberId,
+                id: leaving ? requester.id : memberId,
                 roomId,
                 isAdmin: false,
             },
@@ -694,6 +696,12 @@ app.delete("/api/rooms/:roomId/members/:memberId", async (req, res) => {
 
         return 200;
     });
+
+    if (status === 409) {
+        return res.status(409).json({
+            message: "Transfer admin status before leaving the room.",
+        });
+    }
 
     if (status === 403) {
         return res.status(403).json({ message: "Only the admin can remove members." });

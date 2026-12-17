@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router";
 import { Link2, Copy, Armchair, Clapperboard, CircleCheck } from "lucide-react";
 import movies from "../data/movies";
 import DeleteRoomButton from "../components/DeleteRoomButton";
+import LeaveRoomButton from "../components/LeaveRoomButton";
 
 type Member = {
   id: string;
@@ -558,6 +559,7 @@ export default function Lobby() {
           </ul>
           {transferError && <p role="alert">{transferError}</p>}
           {kickError && <p role="alert">{kickError}</p>}
+          <LeaveRoomButton roomId={room.roomId} isAdmin={currentMember.isAdmin} />
           {admin?.isYou && <DeleteRoomButton roomId={room.roomId} />}
         </aside>
       </div>
