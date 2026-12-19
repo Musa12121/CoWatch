@@ -7,7 +7,7 @@ import {
   movieTranslations,
 } from "../data/translations";
 import { LanguageContext } from "../context/LanguageContext";
-import { useContext } from "react";
+import React, { useContext } from "react";
 
 interface MovieCardProps {
   id: number;
@@ -23,7 +23,7 @@ interface MovieCardProps {
   isHosted?: boolean;
 }
 
-export default function MovieCard({
+function MovieCard({
   id,
   name,
   year,
@@ -57,15 +57,13 @@ export default function MovieCard({
       <div className="grid grid-rows-[auto_auto_auto_1fr_auto_auto] flex-1 flex-col gap-2">
         <p className="text-xs text-catalog-movie-details">{year}</p>
 
-        <h2 className="font-editorial text-xl sm:text-2xl leading-tight">
-          <h2 className="font-editorial text-xl leading-tight sm:text-2xl">
-            <Link
-              to={`/catalog/${id}`}
-              className="underline-offset-4 hover:underline"
-            >
-              {name}
-            </Link>
-          </h2>
+        <h2 className="font-editorial text-xl leading-tight sm:text-2xl">
+          <Link
+            to={`/catalog/${id}`}
+            className="underline-offset-4 hover:underline"
+          >
+            {name}
+          </Link>
         </h2>
         <p className="text-xs text-catalog-movie-details">
           {country
@@ -110,3 +108,5 @@ export default function MovieCard({
     </article>
   );
 }
+
+export default React.memo(MovieCard);

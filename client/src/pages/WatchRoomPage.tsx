@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
-import { LoaderCircle, Play, Pause, Maximize,VolumeX,Volume1,Volume2 } from "lucide-react";
+import {
+  LoaderCircle,
+  Play,
+  Pause,
+  Maximize,
+  VolumeX,
+  Volume1,
+  Volume2,
+} from "lucide-react";
 import movies from "../data/movies";
 import { filmCredits } from "../data/movieCredits";
 
@@ -352,7 +360,9 @@ export default function WatchRoomPage() {
             setDuration(Number.isFinite(length) ? length : 0);
           }}
           onTimeUpdate={(e) => {
-            setVideoTime(e.currentTarget.currentTime);
+            if (currentMember.isAdmin) {
+              setVideoTime(e.currentTarget.currentTime);
+            }
           }}
           onVolumeChange={(e) => setVolume(e.currentTarget.volume)}
         />
@@ -505,14 +515,14 @@ export default function WatchRoomPage() {
         <details className="mt-4 text-sm text-description-text">
           <summary className="cursor-pointer">Credits</summary>
           <div className="mt-2">
-  <a href={winnerCredit.source} className="underline">
-    {winnerCredit.creditedTo}
-  </a>
-  {" · "}
-  <a href={winnerCredit.licenseUrl} className="underline">
-    {winnerCredit.license}
-  </a>
-</div>
+            <a href={winnerCredit.source} className="underline">
+              {winnerCredit.creditedTo}
+            </a>
+            {" · "}
+            <a href={winnerCredit.licenseUrl} className="underline">
+              {winnerCredit.license}
+            </a>
+          </div>
         </details>
       )}
     </main>
