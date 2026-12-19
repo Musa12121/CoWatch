@@ -131,11 +131,11 @@ export default function CreateRoom() {
 
           <button
             type="submit"
-            className="flex items-center justify-center gap-2 rounded-md bg-main-button-background px-5 py-3 text-sm font-semibold text-main-button-text hover:scale-105 active:scale-95 transition-transform duration-200"
+            className="flex items-center justify-center gap-2 rounded-md bg-main-button-background px-5 py-3 text-sm font-semibold text-main-button-text enabled:hover:scale-105 enabled:active:scale-95 transition-transform duration-200 disabled:opacity-70"
             disabled={loading}
           >
             <Plus size={19} aria-hidden="true" />
-            Create Room
+            {loading ? "Creating room..." : "Create Room"}
           </button>
         </form>
       </div>

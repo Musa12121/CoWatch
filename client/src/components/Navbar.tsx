@@ -65,7 +65,7 @@ export default function Navbar() {
         <div className="nav-controls flex shrink-0 items-center gap-2">
           <JoinRoom />
 
-          <div className="relative grid h-11 w-11.5 place-items-center rounded-md border border-navbar-control-border bg-navbar-control-background focus-within:outline-2 focus-within:outline-page-link">
+          <div className="relative grid h-11 w-11.5 place-items-center rounded-md border border-navbar-control-border bg-navbar-control-background hover:bg-catalog-selected-tab-background transition-colors duration-100">
             <span
               aria-hidden="true"
               className="flex items-center gap-0.5 text-xs font-semibold uppercase"
@@ -95,7 +95,7 @@ export default function Navbar() {
             </select>
           </div>
 
-          <label className="relative grid size-10 place-items-center rounded-full border border-default-border bg-navbar-control-background transition-colors duration-200">
+          <label className="relative grid size-10 place-items-center rounded-full border border-default-border bg-navbar-control-background transition-colors duration-200 hover:bg-catalog-selected-tab-background">
             <input
               type="checkbox"
               aria-label={text.darkMode}

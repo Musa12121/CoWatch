@@ -37,7 +37,6 @@ export default function JoinRoomPage() {
       .catch((error) => setError(error.message))
       .finally(() => setLoading(false));
   }
-  
 
   return (
     <main className="mx-auto my-8 w-11/12 rounded-xl border border-default-border bg-home-card-background p-6 sm:w-108">
@@ -64,10 +63,10 @@ export default function JoinRoomPage() {
 
         <button
           type="submit"
-          className="rounded-md bg-main-button-background px-5 py-3 font-semibold text-main-button-text"
+          className="rounded-md bg-main-button-background px-5 py-3 font-semibold text-main-button-text transition-all enabled:hover:bg-main-button-background/85 enabled:hover:scale-[1.02] disabled:opacity-70"
           disabled={loading}
         >
-          Join room
+          {loading ? "Joining room..." : "Join room"}
         </button>
       </form>
     </main>

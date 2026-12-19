@@ -81,7 +81,7 @@ export default function DeleteRoomButton({ roomId }: { roomId: string }) {
                 type="button"
                 disabled={deleting}
                 onClick={() => dialogRef.current!.close()}
-                className="rounded-md border border-default-border px-4 py-2 text-sm font-semibold"
+                className="rounded-md border border-default-border px-4 py-2 text-sm font-semibold transition-colors enabled:hover:bg-page-text/10 disabled:opacity-70"
               >
                 Cancel
               </button>
@@ -89,7 +89,7 @@ export default function DeleteRoomButton({ roomId }: { roomId: string }) {
                 type="button"
                 disabled={deleting}
                 onClick={deleteRoom}
-                className="rounded-md bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
+                className="rounded-md bg-red-700 px-4 py-2 text-sm font-semibold text-white transition-all enabled:hover:bg-red-800 disabled:opacity-70"
               >
                 {deleting ? "Deleting..." : "Delete Room"}
               </button>

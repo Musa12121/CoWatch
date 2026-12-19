@@ -52,10 +52,12 @@ export default function Lobby() {
   const [votedMemberId, setVotedMemberId] = useState<string | null>(
     sessionStorage.getItem(`votedMember-room-${roomId}`),
   );
+  const [pendingVoteId, setPendingVoteId] = useState<string | null>(null);
   const [loadingAdminTransfer, setLoadingAdminTransfer] = useState(false);
   const [transferError, setTransferError] = useState("");
   const [kickError, setKickError] = useState("");
-  const [loadingKick, setLoadingKick] = useState(false);
+  const [kickingMemberId, setKickingMemberId] = useState<string | null>(null);
+  const loadingKick = kickingMemberId !== null;
 
   useEffect(() => {
     let active = true;
@@ -137,7 +139,7 @@ export default function Lobby() {
       return;
     }
 
-    setLoadingKick(true);
+    setKickingMemberId(memberId);
     setKickError("");
 
     fetch(`http://localhost:3001/api/rooms/${roomId}/members/${memberId}`, {
@@ -149,7 +151,7 @@ export default function Lobby() {
         if (data.message) throw new Error(data.message);
       })
       .catch((error) => setKickError(error.message))
-      .finally(() => setLoadingKick(false));
+      .finally(() => setKickingMemberId(null));
   }
 
   function copyInvite() {
@@ -204,7 +206,7 @@ export default function Lobby() {
       return;
     }
 
-    setLoading(true);
+    setPendingVoteId(memberId);
 
     fetch(`http://localhost:3001/api/rooms/${roomId}/votes`, {
       method: "POST",
@@ -224,7 +226,7 @@ export default function Lobby() {
         setVotedMemberId(memberId);
       })
       .catch((error) => setVoteError(error.message))
-      .finally(() => setLoading(false));
+      .finally(() => setPendingVoteId(null));
   }
 
   if (error) {
@@ -390,10 +392,10 @@ export default function Lobby() {
 
                   <button
                     type="submit"
-                    className="justify-self-start rounded-md bg-main-button-background px-4 py-3 text-sm font-semibold text-main-button-text"
+                    className="justify-self-start rounded-md bg-main-button-background px-4 py-3 text-sm font-semibold text-main-button-text in-button-text transition-all enabled:hover:bg-main-button-background/85 enabled:hover:scale-[1.02] disabled:opacity-70 enabled:active:scale-95"
                     disabled={loading}
                   >
-                    Submit pick
+                    {loading ? "Submitting pick..." : "Submit pick"}
                   </button>
                 </form>
               </>
@@ -445,14 +447,18 @@ export default function Lobby() {
                       <button
                         type="button"
                         onClick={() => submitVote(suggestion.memberId)}
-                        disabled={loading || votedMemberId !== null}
+                        disabled={pendingVoteId !== null || votedMemberId !== null}
                         className={`mt-3 rounded-md px-4 py-2 text-sm font-semibold ${
                           isVotedPick
                             ? "bg-emerald-700 text-white dark:bg-emerald-300 dark:text-emerald-950"
-                            : "bg-main-button-background text-main-button-text"
+                            : "bg-main-button-background text-main-button-text transition-all enabled:hover:bg-main-button-background/85 disabled:opacity-70"
                         }`}
                       >
-                        {isVotedPick ? "Voted" : "Vote"}
+                        {isVotedPick
+                          ? "Voted"
+                          : pendingVoteId === suggestion.memberId
+                            ? "Voting..."
+                            : "Vote"}{" "}
                       </button>
                     )}
                   </li>
@@ -537,7 +543,7 @@ export default function Lobby() {
                     <>
                       <button
                         type="button"
-                        disabled={loadingAdminTransfer}
+                        disabled={loadingAdminTransfer || loadingKick}
                         onClick={() => transferAdmin(member.id)}
                         className="rounded-md border border-navbar-control-border px-3 py-2 font-semibold text-page-link hover:bg-navbar-control-background disabled:opacity-50"
                       >
@@ -545,11 +551,11 @@ export default function Lobby() {
                       </button>
                       <button
                         type="button"
-                        disabled={loadingKick}
+                        disabled={loadingKick || loadingAdminTransfer}
                         onClick={() => kickMember(member.id)}
-                        className="rounded-md border border-navbar-control-border px-3 py-2 text-red-600 disabled:opacity-50"
+                        className="rounded-md border border-navbar-control-border px-3 py-2 text-red-600 transition-colors enabled:hover:bg-red-500/10 disabled:opacity-50"
                       >
-                        Kick
+                        {kickingMemberId === member.id ? "Kicking..." : "Kick"}
                       </button>
                     </>
                   )}
@@ -559,7 +565,10 @@ export default function Lobby() {
           </ul>
           {transferError && <p role="alert">{transferError}</p>}
           {kickError && <p role="alert">{kickError}</p>}
-          <LeaveRoomButton roomId={room.roomId} isAdmin={currentMember.isAdmin} />
+          <LeaveRoomButton
+            roomId={room.roomId}
+            isAdmin={currentMember.isAdmin}
+          />
           {admin?.isYou && <DeleteRoomButton roomId={room.roomId} />}
         </aside>
       </div>

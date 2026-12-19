@@ -92,7 +92,7 @@ function MovieCard({
           {isHosted ? (
             <Link
               to={`/catalog/${id}`}
-              className="rounded-md bg-main-button-background px-3 py-2 text-sm font-semibold text-main-button-text"
+              className="rounded-md bg-main-button-background px-3 py-2 text-sm font-semibold text-main-button-text hover:bg-[#925d20] dark:hover:bg-[#dfac5f] transition-colors"
             >
               {movieLabels.watch}
             </Link>

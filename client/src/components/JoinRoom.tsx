@@ -35,7 +35,7 @@ export default function JoinRoom() {
     <>
       <button
         type="button"
-        className="flex h-10 items-center gap-2 rounded-sm border border-navbar-control-border bg-navbar-control-background px-4 text-sm font-semibold"
+        className="flex h-10 items-center gap-2 rounded-sm border border-navbar-control-border bg-navbar-control-background px-4 text-sm font-semibold transition-colors duration-100 hover:bg-catalog-selected-tab-background"
         onClick={() => dialogRef.current?.showModal()}
       >
         <Ticket size={17} aria-hidden="true" className="hidden sm:block" />

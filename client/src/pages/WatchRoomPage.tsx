@@ -486,7 +486,7 @@ export default function WatchRoomPage() {
                   type="button"
                   disabled={jumpVoteLoading}
                   onClick={() => voteOnJump(true)}
-                  className="flex-1 rounded-md bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 active:scale-95 disabled:opacity-50 sm:flex-none"
+                  className="flex-1 rounded-md bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition enabled:hover:bg-emerald-800 enabled:active:scale-95 disabled:opacity-50 sm:flex-none"
                 >
                   Accept
                 </button>
@@ -495,11 +495,16 @@ export default function WatchRoomPage() {
                   type="button"
                   disabled={jumpVoteLoading}
                   onClick={() => voteOnJump(false)}
-                  className="flex-1 rounded-md bg-red-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-800 active:scale-95 disabled:opacity-50 sm:flex-none"
+                  className="flex-1 rounded-md bg-red-700 px-4 py-2.5 text-sm font-semibold text-white transition enabled:hover:bg-red-800 enabled:active:scale-95 disabled:opacity-50 sm:flex-none"
                 >
                   Reject
                 </button>
               </div>
+              {jumpVoteLoading && (
+                <p role="status" className="mt-2 text-sm text-description-text">
+                  Sending vote...
+                </p>
+              )}
             </>
           )}
         </section>
