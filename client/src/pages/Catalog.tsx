@@ -6,7 +6,7 @@ import movies from "../data/movies";
 import { LanguageContext } from "../context/LanguageContext";
 import { useContext } from "react";
 import { catalogTranslations, translations } from "../data/translations";
-import { movieTexts } from "../data/movieTexts";
+import { movieTexts } from "../data/movieTextTranslations";
 
 const genres = [...new Set(movies.flatMap((movie) => movie.genres))].sort();
 
@@ -155,10 +155,10 @@ export default function Catalog() {
               <MovieCard
                 key={movie.id}
                 id={movie.id}
-                name={movie.name}
+                name={movieTexts[movie.id]?.[language].title ?? movie.name}
                 year={movie.year}
                 country={movie.country}
-                description={movieTexts[movie.id]?.[language].description || movie.description}
+                description={movieTexts[movie.id]?.[language].description ?? movie.description}
                 duration={movie.duration}
                 genres={movie.genres}
                 imageUrl={movie.imageUrl}

@@ -64,7 +64,7 @@ export default function Lobby() {
     let timerId: number | undefined;
     function infoFetch() {
       const token = sessionStorage.getItem(`memberToken-room-${roomId}`);
-      fetch(`http://localhost:3001/api/rooms/${roomId}`, {
+      fetch(`/api/rooms/${roomId}`, {
         headers: token ? { Authorization: "Bearer " + token } : {},
       })
         .then((response) => response.json())
@@ -113,7 +113,7 @@ export default function Lobby() {
     setLoadingAdminTransfer(true);
     setTransferError("");
 
-    fetch(`http://localhost:3001/api/rooms/${roomId}/admin`, {
+    fetch(`/api/rooms/${roomId}/admin`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -142,7 +142,7 @@ export default function Lobby() {
     setKickingMemberId(memberId);
     setKickError("");
 
-    fetch(`http://localhost:3001/api/rooms/${roomId}/members/${memberId}`, {
+    fetch(`/api/rooms/${roomId}/members/${memberId}`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     })
@@ -178,7 +178,7 @@ export default function Lobby() {
 
     setLoading(true);
 
-    fetch(`http://localhost:3001/api/rooms/${roomId}/suggestions`, {
+    fetch(`/api/rooms/${roomId}/suggestions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -208,7 +208,7 @@ export default function Lobby() {
 
     setPendingVoteId(memberId);
 
-    fetch(`http://localhost:3001/api/rooms/${roomId}/votes`, {
+    fetch(`/api/rooms/${roomId}/votes`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

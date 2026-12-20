@@ -6,7 +6,7 @@ import { countryTranslations, genreTranslations } from "../data/translations";
 import { LanguageContext } from "../context/LanguageContext";
 import { useContext } from "react";
 import { movieTranslations } from "../data/translations";
-import { movieTexts } from "../data/movieTexts";
+import { movieTexts } from "../data/movieTextTranslations";
 import { filmCredits } from "../data/movieCredits";
 
 export default function MovieDetails() {
@@ -22,6 +22,8 @@ export default function MovieDetails() {
   if (!movie) {
     return <Navigate to="/not-found" />;
   }
+
+  const movieTitle = movieTexts[movie.id]?.[language].title ?? movie.name;
 
   const hostedUrl = movie.isHosted ? movie.watchUrl[0] : undefined;
   const credit = filmCredits.find((item) => item.id === movie.id);
@@ -39,13 +41,13 @@ export default function MovieDetails() {
       <article className="grid grid-cols-[2fr_3fr] gap-3 rounded-xl border border-default-border bg-catalog-card-background p-3 sm:gap-6 sm:p-6 md:grid-cols-[220px_1fr] lg:w-230">
         <img
           src={movie.imageUrl}
-          alt={`${movie.name} poster`}
+          alt={`${movieTitle} poster`}
           className="aspect-2/3 w-full rounded-lg object-cover"
         />
 
         <div className="flex flex-col gap-3 sm:gap-4">
           <h1 className="font-editorial text-3xl leading-tight md:text-5xl">
-            {movie.name}
+            {movieTitle}
           </h1>
 
           <p className="text-sm text-catalog-movie-details">
@@ -81,7 +83,7 @@ export default function MovieDetails() {
           {!hostedUrl && movie.watchUrl.length > 0 && (
             <div className="self-start">
               <WatchButton
-                name={movie.name}
+                name={movieTitle}
                 watchProvider={movie.watchProvider}
                 watchUrl={movie.watchUrl}
               />
@@ -92,7 +94,7 @@ export default function MovieDetails() {
       {hostedUrl && (
         <video
           src={hostedUrl}
-          aria-label={movie.name}
+          aria-label={movieTitle}
           controls
           playsInline
           preload="metadata"

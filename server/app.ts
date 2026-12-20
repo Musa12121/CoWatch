@@ -151,6 +151,16 @@ app.get("/api/rooms/:roomId", async (req, res) => {
         hasSuggested: member.suggestedMovieId !== null
     }));
 
+    if (
+        members.some((member) => member.isYou) &&
+        Date.now() - room.lastActiveAt.getTime() >= 60_000
+    ) {
+        await prisma.room.updateMany({
+            where: { id: room.id, lastActiveAt: room.lastActiveAt },
+            data: { lastActiveAt: new Date() },
+        });
+    }
+
     const suggestions = [];
 
     if (room.phase === "voting") {
@@ -714,6 +724,17 @@ app.delete("/api/rooms/:roomId/members/:memberId", async (req, res) => {
     return res.json({ removed: true });
 });
 
-app.listen(3001, () => {
-    console.log('server running on http://localhost:3001')
-})
+async function deleteInactiveRooms() {
+    const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000);
+
+    try {
+        await prisma.room.deleteMany({
+            where: { lastActiveAt: { lt: cutoff } },
+        });
+    } catch (error) {
+        console.error("Room cleanup failed:", error);
+    }
+}
+
+export { deleteInactiveRooms };
+export default app;

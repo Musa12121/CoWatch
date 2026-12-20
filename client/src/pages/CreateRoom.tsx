@@ -20,7 +20,7 @@ export default function CreateRoom() {
       capacity: Number(form.get("capacity")),
     };
 
-    fetch("http://localhost:3001/api/rooms", {
+    fetch("/api/rooms", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(roomDetails),

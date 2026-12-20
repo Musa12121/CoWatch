@@ -19,7 +19,7 @@ export default function DeleteRoomButton({ roomId }: { roomId: string }) {
     setError("");
     setDeleting(true);
 
-    fetch(`http://localhost:3001/api/rooms/${roomId}`, {
+    fetch(`/api/rooms/${roomId}`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     })

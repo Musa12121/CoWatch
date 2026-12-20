@@ -25,7 +25,7 @@ export default function LeaveRoomButton({
     setError("");
     setLeaving(true);
 
-    fetch(`http://localhost:3001/api/rooms/${roomId}/members/me`, {
+    fetch(`/api/rooms/${roomId}/members/me`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     })

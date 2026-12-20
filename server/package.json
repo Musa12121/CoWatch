@@ -5,7 +5,8 @@
   "main": "app.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tsx watch app.ts"
+    "dev": "tsx watch dev.ts",
+    "postinstall": "prisma generate --config prisma7.config.ts"
   },
   "keywords": [],
   "author": "",

@@ -83,7 +83,7 @@ export default function WatchRoomPage() {
 
     function fetchFunction() {
       const shouldSyncJump = waitingForJumpResult.current;
-      fetch(`http://localhost:3001/api/rooms/${roomId}`, {
+      fetch(`/api/rooms/${roomId}`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
         signal: controller.signal,
       })
@@ -196,7 +196,7 @@ export default function WatchRoomPage() {
       return;
     }
 
-    fetch(`http://localhost:3001/api/rooms/${roomId}/playback`, {
+    fetch(`/api/rooms/${roomId}/playback`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -246,7 +246,7 @@ export default function WatchRoomPage() {
 
     setError("");
 
-    fetch(`http://localhost:3001/api/rooms/${roomId}/jump-requests`, {
+    fetch(`/api/rooms/${roomId}/jump-requests`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -271,7 +271,7 @@ export default function WatchRoomPage() {
     setError("");
 
     fetch(
-      `http://localhost:3001/api/rooms/${roomId}/jump-requests/${jumpRequest.id}/vote`,
+      `/api/rooms/${roomId}/jump-requests/${jumpRequest.id}/vote`,
       {
         method: "POST",
         headers: {

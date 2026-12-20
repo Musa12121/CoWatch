@@ -18,6 +18,7 @@ model Room {
   requestedJumpTime           Float?
   wasPlayingBeforeJumpRequest Boolean   @default(false)
   members                     Member[]
+  lastActiveAt                DateTime  @default(now())
 }
 
 model Member {

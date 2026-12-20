@@ -17,7 +17,7 @@ export default function JoinRoomPage() {
     const form = new FormData(e.currentTarget);
     const nickname = form.get("nickname");
 
-    fetch(`http://localhost:3001/api/rooms/${roomId}/join`, {
+    fetch(`/api/rooms/${roomId}/join`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ nickname }),
