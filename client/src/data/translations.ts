@@ -443,6 +443,7 @@ export const genreTranslations: Record<Language, Record<string, string>> = {
 
 export const countryTranslations: Record<Language, Record<string, string>> = {
   en: {
+    Australia: "Australia",
     Azerbaijan: "Azerbaijan",
     Canada: "Canada",
     China: "China",
@@ -461,6 +462,7 @@ export const countryTranslations: Record<Language, Record<string, string>> = {
     "United Kingdom": "United Kingdom",
   },
   az: {
+    Australia: "Avstraliya",
     Azerbaijan: "Azərbaycan",
     Canada: "Kanada",
     China: "Çin",
@@ -479,6 +481,7 @@ export const countryTranslations: Record<Language, Record<string, string>> = {
     "United Kingdom": "Birləşmiş Krallıq",
   },
   tr: {
+    Australia: "Avustralya",
     Azerbaijan: "Azerbaycan",
     Canada: "Kanada",
     China: "Çin",
@@ -497,6 +500,7 @@ export const countryTranslations: Record<Language, Record<string, string>> = {
     "United Kingdom": "Birleşik Krallık",
   },
   ru: {
+    Australia: "Австралия",
     Azerbaijan: "Азербайджан",
     Canada: "Канада",
     China: "Китай",

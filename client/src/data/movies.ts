@@ -1263,40 +1263,6 @@ const movies = [
     type: "series",
   },
   {
-    id: 78,
-    name: "The Big Picture: Nurses in the Army",
-    isHosted: false,
-    watchProvider: ["Internet Archive"],
-    watchUrl: ["https://archive.org/details/gov.archives.arc.2569560"],
-    year: 1954,
-    country: "USA",
-    description:
-      "The U.S. Army’s television series follows Army nurses working in Korea and Japan in the aftermath of the Korean War.",
-    synopsis:
-      "An episode of the U.S. Army's television series follows military nurses serving in Korea and Japan after the Korean War. It shows the work they do on hospital wards and how patient care fits into everyday life on base. The program was made to introduce that work to a TV audience.",
-    duration: 28,
-    genres: ["Documentary", "History"],
-    imageUrl: "/posters/the-big-picture-nurses-in-the-army.jpg",
-    type: "series",
-  },
-  {
-    id: 79,
-    name: "The Air Force Story: Between Two Wars",
-    isHosted: false,
-    watchProvider: ["Periscope Film on YouTube"],
-    watchUrl: ["https://www.youtube.com/watch?v=iizUPfSaQBg"],
-    year: 1953,
-    country: "USA",
-    description:
-      "An archival installment traces the growth of U.S. military aviation from 1930 to 1935, before the Air Force became its own service.",
-    synopsis:
-      "This U.S. Air Force documentary looks at American military aviation from 1930 through 1935. Alongside the aircraft themselves, it covers jobs such as flying the mail and dropping supplies from the air. The footage shows a service working out what airplanes could do in peacetime.",
-    duration: 14,
-    genres: ["Documentary", "History"],
-    imageUrl: "/posters/the-air-force-story-between-two-wars.jpg",
-    type: "series",
-  },
-  {
     id: 80,
     name: "The Dull Sword (Namakura Gatana)",
     isHosted: false,
@@ -1856,6 +1822,91 @@ const movies = [
     genres: ["Documentary"],
     imageUrl: "/posters/the-internets-own-boy-2014.jpg",
     type: "movie",
+  },
+  {
+    id: 115,
+    name: "096",
+    isHosted: false,
+    watchProvider: [],
+    watchUrl: [],
+    year: 2020,
+    country: "USA",
+    description:
+      "A containment breach leaves investigators trying to understand how a dangerous creature escaped.",
+    synopsis:
+      "After a creature known as SCP-096 escapes from a secret facility, an inspector questions the scientist involved in its containment. Their interview pieces together the events that led to the breach and examines the decisions that made it worse.",
+    duration: 24,
+    genres: ["Horror", "Sci-fi"],
+    imageUrl: "/cinema-seats.jpg",
+    type: "short",
+  },
+  {
+    id: 116,
+    name: "Hero",
+    isHosted: false,
+    watchProvider: [],
+    watchUrl: [],
+    year: 2018,
+    country: "Netherlands",
+    description:
+      "A lone fighter takes on a hulking opponent in a hand-drawn steampunk world.",
+    synopsis:
+      "A young fighter faces a much larger opponent in a rocky wasteland. The short moves from a quiet standoff into a fast fight, using hand-drawn characters and moving backgrounds built with Blender's Grease Pencil.",
+    duration: 4,
+    genres: ["Animation", "Action", "Fantasy"],
+    imageUrl: "/cinema-seats.jpg",
+    type: "short",
+  },
+  {
+    id: 117,
+    name: "Pandora",
+    isHosted: false,
+    watchProvider: [],
+    watchUrl: [],
+    year: 2014,
+    country: "Australia",
+    description:
+      "A five-minute, hand-drawn animated short by Australian filmmaker Hugh Freeman.",
+    synopsis:
+      "Hugh Freeman created Pandora as his final university project. The film uses 2D animation to tell its story through expressive character movement and a distinct visual style.",
+    duration: 5,
+    genres: ["Animation"],
+    imageUrl: "/cinema-seats.jpg",
+    type: "short",
+  },
+  {
+    id: 118,
+    name: "Tag Team",
+    isHosted: false,
+    watchProvider: [],
+    watchUrl: [],
+    year: 2024,
+    country: "USA",
+    description:
+      "A group of young graffiti artists sets out to rescue a friend caught painting after dark.",
+    synopsis:
+      "For DJ, Coby, and their crew, rooftops and alleyways are places to paint together. When the police catch one of them, the others have to turn a night of painting into a rescue. Joseph Jones mixes 2D and 3D animation to give the chase a comic-book feel.",
+    duration: 7,
+    genres: ["Animation", "Action", "Comedy"],
+    imageUrl: "/cinema-seats.jpg",
+    type: "short",
+  },
+  {
+    id: 119,
+    name: "The Daily Dweebs",
+    isHosted: false,
+    watchProvider: [],
+    watchUrl: [],
+    year: 2017,
+    country: "Netherlands",
+    description:
+      "A minute of comic mischief with Dixey, a dog living in 1950s suburbia.",
+    synopsis:
+      "Blender Studio's animated pilot follows Dixey through a small suburban misadventure. His reactions do most of the storytelling, taking him through a rapid series of moods in about a minute.",
+    duration: 1,
+    genres: ["Animation", "Comedy"],
+    imageUrl: "/cinema-seats.jpg",
+    type: "short",
   },
 ];
 

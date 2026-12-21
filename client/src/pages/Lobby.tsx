@@ -1,6 +1,6 @@
 import { useEffect, useState, type SubmitEvent } from "react";
 import { useParams, Link } from "react-router";
-import { Link2, Copy, Armchair, Clapperboard, CircleCheck } from "lucide-react";
+import { Link2, Copy, Armchair, Clapperboard, CircleCheck,LoaderCircle } from "lucide-react";
 import movies from "../data/movies";
 import DeleteRoomButton from "../components/DeleteRoomButton";
 import LeaveRoomButton from "../components/LeaveRoomButton";
@@ -238,8 +238,17 @@ export default function Lobby() {
   }
 
   if (!room) {
-    return <p>Loading room...</p>;
-  }
+  return (
+    <div role="status" className="flex justify-center py-16">
+      <LoaderCircle
+        size={40}
+        className="animate-spin text-page-link"
+        aria-hidden="true"
+      />
+      <span className="sr-only">Loading room...</span>
+    </div>
+  );
+}
 
   const winningMovie = movies.find((movie) => movie.id === room.winnerMovieId);
   const movieUrl = winningMovie?.watchUrl[0];

@@ -2232,66 +2232,6 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Холодным зимним днём лама находит ягоду и замечает, что она нужна и пингвину. Соперники гонятся за лакомством по снегу и льду. Чем больше на пути препятствий, тем очевиднее польза от взаимной помощи.",
         },
     },
-    78: {
-        en: {
-            title: "The Big Picture: Nurses in the Army",
-            description:
-                "The U.S. Army’s television series follows Army nurses working in Korea and Japan in the aftermath of the Korean War.",
-            synopsis:
-                "An episode of the U.S. Army's television series follows military nurses serving in Korea and Japan after the Korean War. It shows the work they do on hospital wards and how patient care fits into everyday life on base. The program was made to introduce that work to a TV audience.",
-        },
-        az: {
-            title: "Böyük mənzərə: Orduda tibb bacıları",
-            description:
-                "Televiziya buraxılışı Koreya müharibəsindən sonra çalışan hərbi tibb bacılarını tanıdır.",
-            synopsis:
-                "ABŞ ordusunun televiziya seriyasının bu buraxılışı Koreya və Yaponiyada xidmət edən tibb bacılarını izləyir. Xəstəxana palatalarındakı işi və xəstələrə qulluğun bazadakı gündəlik həyatla necə birləşdiyini göstərir. Proqram bu xidməti geniş tamaşaçıya tanıtmaq üçün hazırlanıb.",
-        },
-        tr: {
-            title: "Büyük Resim: Orduda Hemşireler",
-            description:
-                "Bir televizyon bölümü, Kore Savaşı sonrasında görev yapan askerî hemşireleri tanıtır.",
-            synopsis:
-                "ABD ordusunun televizyon dizisinin bu bölümü Kore ve Japonya'da görev yapan hemşireleri izler. Hastane koğuşlarındaki çalışmaları ve hasta bakımının üs hayatındaki yerini gösterir. Program, bu işi evlerindeki seyircilere tanıtmak için hazırlanmıştır.",
-        },
-        ru: {
-            title: "Общая картина: Медсёстры в армии",
-            description:
-                "Телевыпуск знакомит с работой военных медсестёр после Корейской войны.",
-            synopsis:
-                "Выпуск армейского телесериала США следит за медсёстрами, служащими в Корее и Японии. Камера показывает работу в палатах и место ухода за пациентами в повседневной жизни базы. Передача рассказывает об этой службе широкой публике.",
-        },
-    },
-    79: {
-        en: {
-            title: "The Air Force Story: Between Two Wars",
-            description:
-                "An archival installment traces the growth of U.S. military aviation from 1930 to 1935, before the Air Force became its own service.",
-            synopsis:
-                "This U.S. Air Force documentary looks at American military aviation from 1930 through 1935. Alongside the aircraft themselves, it covers jobs such as flying the mail and dropping supplies from the air. The footage shows a service working out what airplanes could do in peacetime.",
-        },
-        az: {
-            title: "Hərbi Hava Qüvvələrinin tarixi: İki müharibə arasında",
-            description:
-                "Arxiv sənədli filmi 1930–1935-ci illərdə ABŞ hərbi aviasiyasının inkişafını izləyir.",
-            synopsis:
-                "Bu buraxılış ABŞ hərbi aviasiyasının 1930-cu ildən 1935-ci ilədək keçdiyi yolu göstərir. Təyyarələrlə yanaşı, poçt daşınması və havadan təchizat atılması kimi işlər də nümayiş olunur. Kadrlar aviasiyanın sülh dövründə yeni vəzifələrini necə tapdığını göstərir.",
-        },
-        tr: {
-            title: "Hava Kuvvetleri Tarihi: İki Savaş Arasında",
-            description:
-                "Arşiv belgeseli, 1930–1935 arasında ABD askerî havacılığının gelişimini inceler.",
-            synopsis:
-                "Bu bölüm Amerikan askerî havacılığının 1930'dan 1935'e kadarki gelişimini ele alır. Uçakların yanında posta taşıma ve havadan erzak ulaştırma gibi işlere de yer verilir. Görüntüler, havacılığın barış zamanında hangi görevleri üstlenebileceğinin araştırıldığı dönemi gösterir.",
-        },
-        ru: {
-            title: "История ВВС: Между двумя войнами",
-            description:
-                "Архивный выпуск рассказывает об американской военной авиации 1930–1935 годов.",
-            synopsis:
-                "Фильм прослеживает развитие авиации США с 1930 по 1935 год. Помимо самих самолётов, он показывает доставку почты и сброс грузов. Архивные кадры знакомят со временем, когда военные выясняли, какие задачи авиация может выполнять в мирные годы.",
-        },
-    },
     80: {
         en: {
             title: "The Dull Sword (Namakura Gatana)",
