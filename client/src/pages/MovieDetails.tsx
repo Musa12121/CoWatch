@@ -98,7 +98,7 @@ export default function MovieDetails() {
           controls
           playsInline
           preload="metadata"
-          className="mt-5 block w-full bg-black lg:w-230"
+          className="mt-5 block w-full bg-black lg:w-230 aspect-video"
         />
       )}
       {hostedUrl && credit && (
