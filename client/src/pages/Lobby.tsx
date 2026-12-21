@@ -1,6 +1,6 @@
 import { useEffect, useState, type SubmitEvent } from "react";
 import { useParams, Link } from "react-router";
-import { Link2, Copy, Armchair, Clapperboard, CircleCheck,LoaderCircle } from "lucide-react";
+import { Link2, Copy, Armchair, CircleCheck,LoaderCircle } from "lucide-react";
 import movies from "../data/movies";
 import DeleteRoomButton from "../components/DeleteRoomButton";
 import LeaveRoomButton from "../components/LeaveRoomButton";
@@ -342,10 +342,8 @@ export default function Lobby() {
         )}
 
         {room.phase === "suggesting" && (
-          <section className="rounded-xl border border-default-border bg-home-card-background p-6 sm:p-8 lg:p-10">
-            <div className="mb-4 grid size-11 place-items-center rounded-lg border border-catalog-selected-tab-border bg-catalog-selected-tab-background text-page-link">
-              <Clapperboard size={22} aria-hidden="true" />
-            </div>
+          <section className="rounded-xl border border-default-border bg-home-card-background p-6 sm:p-8 lg:px-10 lg:py-14">
+            
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
               Suggest a movie
             </h2>
@@ -373,7 +371,7 @@ export default function Lobby() {
                 <p className="mt-2 text-description-text">
                   Choose one movie. Your pick stays secret until voting starts.
                 </p>
-                <form className="mt-6 grid gap-4" onSubmit={submitPick}>
+                <form className="mt-8 grid gap-5" onSubmit={submitPick}>
                   <label className="grid gap-2 text-sm font-semibold">
                     Movie
                     <select

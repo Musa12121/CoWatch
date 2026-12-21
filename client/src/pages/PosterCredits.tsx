@@ -8,28 +8,12 @@ import {
 
 const credits = [
   {
-    title: "Fight Club",
-    creator: "Maggie (Brad Pitt plays Tyler Durden)",
-    source: "https://commons.wikimedia.org/wiki/File:Brad_Pitt_PF.jpg",
-    license: "CC BY 2.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-    changes: "cropped",
-  },
-  {
     title: "Titanic",
     creator: "Francis Godolphin Osbourne Stuart (1912 ship photograph)",
     source: "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg",
     license: "Public domain (U.S.)",
     licenseUrl: "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg",
     changes: "photoCropped",
-  },
-  {
-    title: "John Wick",
-    creator: "Anna Hanks (Keanu Reeves at the Fantastic Fest premiere)",
-    source: "https://commons.wikimedia.org/wiki/File:Keanu_Reeves_BW_2014.jpg",
-    license: "CC BY 2.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-    changes: "cropped",
   },
   {
     title: "The Great Gatsby",
@@ -42,32 +26,46 @@ const credits = [
     changes: "framed",
   },
   {
-    title: "Wake Up Dead Man: A Knives Out Mystery",
-    creator: "David Howard (Holy Innocents Church, exterior filming location)",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Innocents%2C_High_Beach_-_geograph.org.uk_-_6581515.jpg",
-    license: "CC BY-SA 2.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
-    changes: "cropped",
-  },
-  {
-    title: "Rebel Ridge",
-    creator: "Ammodramus (Leesville courthouse filming location)",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Vernon_Parish_courthouse_from_SW_1.jpg",
+    title: "The Man from Earth",
+    creator: "Lisa Redfern (woodland cabin, thematic cover)",
+    source: "https://commons.wikimedia.org/wiki/File:Log_cabin_at_dusk_Public_Domain.jpg",
     license: "CC0 1.0",
     licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-    changes: "cropped",
+    changes: "displayCrop",
   },
   {
-    title: "The Killer",
-    creator:
-      "Raph_PH (David Fincher at the BFI London Film Festival screening)",
-    source:
-      "https://commons.wikimedia.org/wiki/File:TheKillerBFILFF051023_(8_of_22)_(53255176376)_Cropped.jpg",
+    title: "Arcane",
+    creator: "© Thomas Wolf, www.foto-tw.de (Zollverein mine, thematic cover)",
+    source: "https://commons.wikimedia.org/wiki/File:Zeche_Zollverein_abends.jpg",
+    license: "CC BY-SA 3.0 DE",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    changes: "displayCrop",
+  },
+  {
+    title: "Cyberpunk: Edgerunners",
+    creator: "Marco Togni - www.marcotogni.it (Shinjuku at night, thematic cover)",
+    source: "https://commons.wikimedia.org/wiki/File:Shinjuku-Kabukicho-Tokyo.jpg",
     license: "CC BY 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-    changes: "cropped",
+    changes: "displayCrop",
+  },
+  {
+    title: "Laborer’s Love",
+    creator: "Zhang Shichuan (frame of Carpenter Zheng assembling a staircase)",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Zheng_Zhegu_as_Carpenter_Zheng_assembling_a_staircase_in_Labourer's_Love_(1922).jpg",
+    license: "Public domain",
+    licenseUrl:
+      "https://commons.wikimedia.org/wiki/File:Zheng_Zhegu_as_Carpenter_Zheng_assembling_a_staircase_in_Labourer's_Love_(1922).jpg",
+    changes: "displayCrop",
+  },
+  {
+    title: "The Internet’s Own Boy: The Story of Aaron Swartz",
+    creator: "Peacearth (MIT Great Dome campus photograph)",
+    source: "https://commons.wikimedia.org/wiki/File:Great_dome_of_MIT%2C_Feb_2021.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    changes: "displayCrop",
   },
 ];
 

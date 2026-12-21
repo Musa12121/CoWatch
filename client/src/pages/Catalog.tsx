@@ -1,7 +1,6 @@
 import MovieCard from "../components/MovieCard";
 import CatalogControls from "../components/CatalogControls";
 import { useState } from "react";
-import { Film } from "lucide-react";
 import movies from "../data/movies";
 import { LanguageContext } from "../context/LanguageContext";
 import { useContext } from "react";
@@ -170,7 +169,6 @@ export default function Catalog() {
           </div>
         ) : (
           <div className="flex flex-col justify-center items-center gap-2.5 rounded-xl border border-default-border bg-catalog-card-background px-5 py-10 text-center transition-colors duration-200">
-            <Film size={32} aria-hidden="true" className="text-page-link" />
             <h2 className="text-2xl font-extrabold tracking-wide">
               {text.noMatches}
             </h2>

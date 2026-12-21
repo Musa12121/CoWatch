@@ -1,4 +1,4 @@
-import { Clapperboard, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useState, type SubmitEvent } from "react";
 import { Link, useNavigate } from "react-router";
 
@@ -60,10 +60,6 @@ export default function CreateRoom() {
       </div>
 
       <div className="p-6 sm:p-8 lg:p-12">
-        <div className="mb-4 hidden md:grid size-12 place-items-center rounded-lg border border-catalog-selected-tab-border bg-catalog-selected-tab-background text-page-link">
-          <Clapperboard size={23} aria-hidden="true" />
-        </div>
-
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           Create a room
         </h1>

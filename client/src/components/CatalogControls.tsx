@@ -47,8 +47,6 @@ export default function CatalogControls({
     { value: "", label: text.all },
     { value: "movie", label: text.movie },
     { value: "short", label: text.short },
-    { value: "series", label: text.series },
-    { value: "anime", label: text.anime },
   ];
 
   return (

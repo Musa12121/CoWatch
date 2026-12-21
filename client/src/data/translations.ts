@@ -595,42 +595,46 @@ export const licensingTranslations = {
 export const posterCreditsTranslations = {
   en: {
     label: "Artwork attribution",
-    intro: "CoWatch’s illustrated posters were generated for this catalog. The archival and studio artwork listed here is cropped to fit the poster frames.",
+    intro: "CoWatch’s illustrated posters were generated for this catalog. The list below gives the sources and licenses for the photos and artwork shown here.",
     publicDomain: "Public domain (U.S.)",
     changes: {
       cropped: "Cropped, color adjusted, and title added",
       photoCropped: "Photo cropped with title added",
       framed: "Framed to fit",
+      displayCrop: "Cropped for display",
     },
   },
   az: {
     label: "İllüstrasiya mənbələri",
-    intro: "CoWatch-un illüstrasiyalı posterləri bu kataloq üçün hazırlanıb. Burada göstərilən arxiv və studiya təsvirləri poster çərçivələrinə uyğun kəsilib.",
+    intro: "CoWatch-un illüstrasiyalı posterləri bu kataloq üçün hazırlanıb. Aşağıdakı siyahıda burada göstərilən fotoşəkil və təsvirlərin mənbələri və lisenziyaları qeyd olunub.",
     publicDomain: "İctimai mülkiyyət (ABŞ)",
     changes: {
       cropped: "Kəsilib, rənglər tənzimlənib və başlıq əlavə olunub",
       photoCropped: "Foto kəsilib və başlıq əlavə olunub",
       framed: "Çərçivəyə uyğunlaşdırılıb",
+      displayCrop: "Göstərilmək üçün kəsilib",
     },
   },
   tr: {
     label: "Görsel kaynakları",
-    intro: "CoWatch’un illüstrasyonlu afişleri bu katalog için oluşturuldu. Burada listelenen arşiv ve stüdyo görselleri afiş çerçevelerine uyacak şekilde kırpıldı.",
+    intro: "CoWatch’un illüstrasyonlu afişleri bu katalog için oluşturuldu. Aşağıdaki listede burada gösterilen fotoğraf ve görsellerin kaynakları ve lisansları yer alır.",
     publicDomain: "Kamu malı (ABD)",
     changes: {
       cropped: "Kırpıldı, renkleri ayarlandı ve başlık eklendi",
       photoCropped: "Fotoğraf kırpıldı ve başlık eklendi",
       framed: "Çerçeveye uyarlandı",
+      displayCrop: "Gösterim için kırpıldı",
     },
   },
   ru: {
     label: "Авторы иллюстраций",
-    intro: "Иллюстрированные постеры CoWatch созданы для этого каталога. Перечисленные здесь архивные и студийные изображения обрезаны по формату постеров.",
+    intro: "Иллюстрированные постеры CoWatch созданы для этого каталога. В списке ниже указаны источники и лицензии представленных фотографий и иллюстраций.",
     publicDomain: "Общественное достояние (США)",
     changes: {
       cropped: "Изображение обрезано, цвет скорректирован, добавлено название",
       photoCropped: "Фото обрезано, добавлено название",
       framed: "Подогнано под рамку",
+      displayCrop: "Обрезано при отображении",
     },
   },
 };

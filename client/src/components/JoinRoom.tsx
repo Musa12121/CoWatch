@@ -56,9 +56,7 @@ export default function JoinRoom() {
           <X aria-hidden="true" />
         </button>
 
-        <div className="mb-4.5 grid size-11.25 place-items-center rounded-[3px] border border-catalog-selected-tab-border bg-catalog-selected-tab-background text-page-link dark:border-[#805b35] dark:bg-[#4b3522]">
-          <Ticket aria-hidden="true" />
-        </div>
+
 
         <h2 className="font-sans text-3xl sm:text-4xl xl:text-5xl leading-tight tracking-tighter">
           {text.joinTitle}

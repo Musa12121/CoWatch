@@ -132,7 +132,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "В 1922 году Ник Каррауэй переезжает на Лонг-Айленд и становится соседом Джея Гэтсби, миллионера, известного роскошными вечеринками. Гэтсби надеется снова увидеть Дейзи, кузину Ника, которую любил много лет назад. Помогая им встретиться, Ник оказывается втянут в историю, которую Гэтсби хочет переписать.",
         },
     },
-    6: {
+    5: {
         en: {
             title: "Wake Up Dead Man: A Knives Out Mystery",
             description:
@@ -162,7 +162,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Молодой священник приезжает в городок, где прихожане преданы своему давнему наставнику. После необъяснимой смерти детектив Бенуа Блан просит его о помощи. Расследование приводит их к людям, которые годами хранят свои обиды и секреты.",
         },
     },
-    7: {
+    6: {
         en: {
             title: "Rebel Ridge",
             description:
@@ -192,7 +192,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Терри Ричмонд приезжает в городок, чтобы внести залог за двоюродного брата. Полицейские забирают деньги, а времени вернуть их почти нет. Сотрудница суда помогает Терри выяснить, как местные власти обращались с другими жителями.",
         },
     },
-    8: {
+    7: {
         en: {
             title: "The Killer",
             description:
@@ -222,37 +222,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Наёмный убийца несколько дней наблюдает за квартирой в Париже. После промаха он возвращается домой и узнаёт, что заказчики уже приняли меры. Поиски становятся личным делом, и придерживаться собственных правил ему всё труднее.",
         },
     },
-    9: {
-        en: {
-            title: "The Dark Knight",
-            description:
-                "The Joker forces Batman and Gotham’s new district attorney to decide how far they’ll go to save the city.",
-            synopsis:
-                "Batman, Lieutenant Gordon, and district attorney Harvey Dent are closing in on organized crime in Gotham. The Joker interrupts their work with a series of public crimes designed to turn their own allies and the city against them. As the pressure builds, Dent and Batman face choices that cannot be settled by catching one man.",
-        },
-        az: {
-            title: "Qara cəngavər",
-            description:
-                "Coker Betmen və prokuror Harvi Denti Qotemin gələcəyi uğrunda çətin seçimlərə məcbur edir.",
-            synopsis:
-                "Betmen, Qordon və Harvi Dent şəhərin cinayət şəbəkəsini sıxışdırırlar. Coker bir sıra açıq hücumla onların müttəfiqlərinə və şəhər sakinlərinə qorxu salır. Dentlə Betmen bir nəfəri tutmaqla həll olunmayacaq seçimlər qarşısında qalırlar.",
-        },
-        tr: {
-            title: "Kara Şövalye",
-            description:
-                "Joker, Batman ve savcı Harvey Dent'i Gotham'ın geleceği için zor kararlar almaya iter.",
-            synopsis:
-                "Batman, Gordon ve Harvey Dent, Gotham'ın suç örgütlerini köşeye sıkıştırır. Joker, herkesin gözü önünde işlediği suçlarla şehri ve müttefiklerini onlara karşı çevirmeye çalışır. Dent ile Batman'in önündeki sorun tek bir kişiyi yakalamakla çözülecek gibi değildir.",
-        },
-        ru: {
-            title: "Тёмный рыцарь",
-            description:
-                "Джокер ставит Бэтмена и прокурора Харви Дента перед трудным выбором.",
-            synopsis:
-                "Бэтмен, Гордон и Харви Дент теснят преступные группировки Готэма. Джокер устраивает серию громких преступлений, чтобы настроить против них город и союзников. Бэтмену и Денту предстоит сделать выбор, который не сводится к поимке одного человека.",
-        },
-    },
-    10: {
+    8: {
         en: {
             title: "Glass Onion: A Knives Out Mystery",
             description:
@@ -282,7 +252,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Технологический миллиардер зовёт старых друзей на частный греческий остров сыграть в детектив. Среди гостей оказывается Бенуа Блан. Когда происходит настоящая смерть, отношения каждого гостя с хозяином острова становятся частью расследования.",
         },
     },
-    11: {
+    9: {
         en: {
             title: "The Man from Earth",
             description:
@@ -312,67 +282,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "В день отъезда профессор собирает друзей и рассказывает, что пережил несколько тысячелетий. Они проверяют его рассказ вопросами о биологии, истории и религии. Обычное прощание в гостиной меняет их представление о человеке, которого они давно знают.",
         },
     },
-    12: {
-        en: {
-            title: "Arcane",
-            description:
-                "Two sisters come of age on opposite sides of a conflict between Piltover and the streets of Zaun.",
-            synopsis:
-                "Sisters Vi and Powder grow up in the streets beneath the wealthy city of Piltover. A job above ground sets off events that pull them into different circles as tensions between Piltover and Zaun grow. The rise of a new technology gives both cities more power and raises the cost of a mistake.",
-        },
-        az: {
-            title: "Arcane",
-            description:
-                "İki bacı Piltoverlə Zaun arasındakı münaqişənin ayrı tərəflərində böyüyür.",
-            synopsis:
-                "Vi və Pauder varlı Piltoverin aşağısındakı yoxsul küçələrdə böyüyürlər. Yuxarı şəhərdəki bir iş onları ayrı çevrələrə aparır. Yeni texnologiya Piltoverlə Zaun arasındakı tarazlığı dəyişdikcə bacıların qərarlarının nəticələri də ağırlaşır.",
-        },
-        tr: {
-            title: "Arcane",
-            description:
-                "İki kız kardeş, Piltover ile Zaun arasındaki çatışmanın farklı taraflarında büyür.",
-            synopsis:
-                "Vi ve Powder, zengin Piltover'ın altındaki sokaklarda büyür. Yukarı şehirdeki bir iş onları farklı çevrelere sürükler. Yeni bir teknoloji iki şehrin güç dengesini değiştirirken kardeşlerin aldığı kararlar, çevrelerindeki herkes için tehlikeli sonuçlar doğurur.",
-        },
-        ru: {
-            title: "Аркейн",
-            description:
-                "Две сестры оказываются по разные стороны конфликта между Пилтовером и Зауном.",
-            synopsis:
-                "Вай и Паудер растут в бедных кварталах под богатым Пилтовером. Одно дело в верхнем городе разводит их по разным кругам. Новая технология меняет баланс сил, и решения сестёр всё сильнее сказываются на обеих сторонах.",
-        },
-    },
-    13: {
-        en: {
-            title: "Cyberpunk: Edgerunners",
-            description:
-                "A street kid with a risky cybernetic upgrade joins a mercenary crew in Night City.",
-            synopsis:
-                "David Martinez lives in Night City, where wealth and cybernetic upgrades decide how much of a future most people get. After a personal loss, he installs a dangerous piece of military gear and starts taking jobs with a mercenary crew. Each new job pushes him to decide how far he can change himself and still look after the people he cares about.",
-        },
-        az: {
-            title: "Cyberpunk: Edgerunners",
-            description:
-                "Nayt-Sitidə gənc oğlan təhlükəli implantla muzdlu dəstəyə qoşulur.",
-            synopsis:
-                "Devid Martinesin yaşadığı şəhərdə pul və implantlar insanların gələcəyini müəyyən edir. Ağır itkidən sonra o, riskli hərbi implant taxdırır və muzdlu dəstədə işə başlayır. Hər tapşırıq onu yaxınlarını qorumaq üçün özündən nə qədər keçməyə hazır olduğu ilə üzləşdirir.",
-        },
-        tr: {
-            title: "Cyberpunk: Edgerunners",
-            description:
-                "Night City'de bir genç, tehlikeli bir implantla paralı asker ekibine katılır.",
-            synopsis:
-                "David Martinez'in yaşadığı şehirde para ve sibernetik donanım, insanların önündeki fırsatları belirler. Ağır bir kayıptan sonra tehlikeli bir askerî implant taktırıp bir ekibe katılır. Her yeni işte hem kendisini hem de yakınlarını korumak giderek zorlaşır.",
-        },
-        ru: {
-            title: "Киберпанк: Бегущие по краю",
-            description:
-                "Юноша из Найт-Сити ставит опасный имплант и вступает в отряд наёмников.",
-            synopsis:
-                "В Найт-Сити деньги и импланты определяют, какие возможности есть у человека. После тяжёлой потери Дэвид Мартинес устанавливает военное устройство и начинает работать с наёмниками. С каждым новым заданием ему труднее менять себя и при этом заботиться о близких.",
-        },
-    },
-    14: {
+    10: {
         en: {
             title: "The Kid",
             description:
@@ -402,7 +312,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Женщина оставляет младенца в надежде, что его примут в состоятельную семью. Мальчика находит Бродяга и растит его в тесной мансарде. Они зарабатывают мелким ремонтом окон, пока визит врача не ставит их совместную жизнь под угрозу.",
         },
     },
-    15: {
+    11: {
         en: {
             title: "Sherlock Jr.",
             description:
@@ -432,7 +342,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Киномеханик мечтает о работе детектива. Когда пропадают часы и обвиняют его самого, дело становится личным. Заснув на работе, он попадает в фильм на экране и получает возможность сыграть сыщика, которым хотел бы стать.",
         },
     },
-    16: {
+    12: {
         en: {
             title: "The General",
             description:
@@ -462,7 +372,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Во время Гражданской войны солдаты Севера угоняют локомотив Джонни Грея, в котором находится его возлюбленная. Джонни отправляется следом на другом паровозе. На вражеской территории ему приходится самому справляться с препятствиями на путях.",
         },
     },
-    17: {
+    13: {
         en: {
             title: "The Gold Rush",
             description:
@@ -492,7 +402,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Старатель отправляется на Клондайк и во время метели оказывается в избушке с двумя незнакомцами. Позже в шахтёрском городке он влюбляется в танцовщицу Джорджию. Решив, что удача наконец повернулась к нему лицом, он зовёт её на ужин.",
         },
     },
-    18: {
+    14: {
         en: {
             title: "The Circus",
             description:
@@ -522,7 +432,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Убегая от полиции, Бродяга попадает на арену и смешит публику. Директор цирка нанимает его и обнаруживает, что тот смешнее всего, когда не пытается выступать. За кулисами Бродяга влюбляется в наездницу, которой в цирке живётся несладко.",
         },
     },
-    19: {
+    15: {
         en: {
             title: "Metropolis",
             description:
@@ -552,7 +462,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Фредер живёт среди богатых в городе, который держится на труде подземных рабочих. Последовав за Марией, он видит, чего людям стоит обслуживать машины. Отец обращается к изобретателю, чьё создание может подорвать доверие, завоёванное Марией.",
         },
     },
-    20: {
+    16: {
         en: {
             title: "Sintel",
             description:
@@ -582,7 +492,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Юная путешественница выхаживает раненого дракона, пока тот не научится летать. Когда его уносит более крупный дракон, Синтел идёт по следу через горы и незнакомые земли. Спустя годы поиски приводят её к пещере.",
         },
     },
-    21: {
+    17: {
         en: {
             title: "Spring",
             description:
@@ -612,7 +522,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "В последние дни зимы пастушка с собакой пересекает каменистую долину. В туманном лесу она встречает огромных духов, связанных со сменой времён года. Фильм без диалогов следует за ней по мере того, как оживает пейзаж.",
         },
     },
-    22: {
+    18: {
         en: {
             title: "Sprite Fright",
             description:
@@ -642,7 +552,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Компания подростков отправляется в лес и встречает существ, похожих на ожившие грибы. Один из ребят очарован ими, а остальные ведут себя в лесу как дома. С наступлением темноты весёлые на вид существа превращают поход в кошмар.",
         },
     },
-    23: {
+    19: {
         en: {
             title: "Big Buck Bunny",
             description:
@@ -672,7 +582,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Большой кролик хочет спокойно провести утро в лесу. Трое грызунов, привыкших дразнить мелких зверей, выбирают его новой мишенью. Насмотревшись на их проделки, кролик пускает в ход ветки, верёвки и лесные тропинки.",
         },
     },
-    24: {
+    20: {
         en: {
             title: "A Trip to the Moon",
             description:
@@ -702,7 +612,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Группа астрономов отправляется на Луну в капсуле, которую выстреливают из пушки. После жёсткой посадки путешественники спускаются в пещеру и встречают лунных жителей. Рисованные декорации и сценические трюки превращают их побег в раннюю кинофантазию.",
         },
     },
-    25: {
+    21: {
         en: {
             title: "The Great Train Robbery",
             description:
@@ -732,7 +642,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Шайка заставляет телеграфиста остановить поезд, обчищает багажный вагон и грабит пассажиров. Когда телеграфиста находят, в окрестностях собирают отряд. Погоня уходит в лес, где грабители пытаются скрыться с деньгами.",
         },
     },
-    26: {
+    22: {
         en: {
             title: "Tears of Steel",
             description:
@@ -762,37 +672,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Спустя годы после расставания у амстердамского моста городу угрожают роботы. Команда пытается воссоздать тот момент и изменить память о нём. В короткометражке живые актёры соседствуют с компьютерными машинами и декорациями.",
         },
     },
-    27: {
-        en: {
-            title: "Sol Levante",
-            description:
-                "A young warrior and her familiar search for a sacred place said to grant wishes.",
-            synopsis:
-                "A young warrior and her small companion travel through a magical landscape in search of a place said to grant wishes. The journey takes them from quiet encounters with nature to danger on a far larger scale. The short tells its story largely through movement, light, and sound.",
-        },
-        az: {
-            title: "Sol Levante",
-            description:
-                "Gənc döyüşçü arzuları gerçəkləşdirən bir yer axtarır.",
-            synopsis:
-                "Gənc döyüşçü balaca yol yoldaşı ilə sehrli diyardan keçir. Onlar arzuları yerinə yetirdiyi deyilən bir məkana çatmağa çalışırlar. Sakit təbiət mənzərələrindən böyük təhlükəyə keçən film hekayəsini əsasən hərəkət, işıq və səslə danışır.",
-        },
-        tr: {
-            title: "Sol Levante",
-            description:
-                "Genç bir savaşçı, dilekleri gerçekleştiren bir yer arar.",
-            synopsis:
-                "Genç savaşçı ve küçük yol arkadaşı, büyülü bir manzarada yol alır. Dilekleri gerçekleştirdiği söylenen bir yere ulaşmaya çalışırlar. Sakin doğa görüntülerinden büyük bir tehlikeye uzanan kısa film, hikâyesini hareket, ışık ve sesle anlatır.",
-        },
-        ru: {
-            title: "Sol Levante",
-            description:
-                "Юная воительница ищет место, способное исполнить желания.",
-            synopsis:
-                "Юная воительница и её маленький спутник идут через волшебные земли к месту, где, по преданию, сбываются желания. Тихое путешествие сменяется большой опасностью. Короткометражка рассказывает историю главным образом движением, светом и звуком.",
-        },
-    },
-    28: {
+    23: {
         en: {
             title: "The Cabinet of Dr. Caligari",
             description:
@@ -822,7 +702,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "На ярмарке Калигари демонстрирует сомнамбулу Чезаре. Когда тот предсказывает смерть, Фрэнсис начинает искать связь между представлением и преступлениями. История разворачивается среди кривых улиц, наклонных стен и нарисованных теней.",
         },
     },
-    29: {
+    24: {
         en: {
             title: "Nosferatu",
             description:
@@ -852,7 +732,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Хуттер отправляется в замок продать графу Орлоку дом и замечает всё более тревожные привычки хозяина. Когда граф отплывает в город Хуттера, за кораблём тянется след загадочных смертей. Жена Хуттера Эллен чувствует надвигающуюся опасность.",
         },
     },
-    30: {
+    25: {
         en: {
             title: "The Passion of Joan of Arc",
             description:
@@ -882,7 +762,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Пленённую Жанну допрашивают о её вере и видениях. Судьи требуют, чтобы она отказалась от своих слов. Камера следит за лицами Жанны и её обвинителей, и тяжесть происходящего передаётся через их взгляды и реакции.",
         },
     },
-    31: {
+    26: {
         en: {
             title: "The Phantom Carriage",
             description:
@@ -912,7 +792,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "По преданию, последний умерший до полуночи на Новый год целый год возит Смерть. После драки рассказчик сталкивается с этой легендой лицом к лицу. Ночь заставляет его вспомнить людей, которым он причинил боль пьянством и жестокостью.",
         },
     },
-    32: {
+    27: {
         en: {
             title: "Häxan",
             description:
@@ -942,7 +822,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Беньямин Кристенсен исследует представления о ведьмах и демонах с помощью рисунков, исторических рассказов и инсценировок. Фильм переходит от воображаемых обрядов к допросам обвинённых в колдовстве. Страшные костюмы и эффекты соседствуют с размышлением о природе страха.",
         },
     },
-    35: {
+    28: {
         en: {
             title: "The Adventures of Prince Achmed",
             description:
@@ -972,7 +852,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Колдун хитростью усаживает Ахмеда на летающего коня, который уносит его из дома. В пути принц встречает Пари Бану, ведьму и юного Аладдина. Вырезанные вручную силуэты придают приключению вид ожившего театра теней.",
         },
     },
-    36: {
+    29: {
         en: {
             title: "A Trip to Mars (Himmelskibet)",
             description:
@@ -1002,7 +882,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Исследователь собирает команду и отправляется на Марс на воздушном корабле. Земляне готовятся навязать свои порядки, но встречают общество, которое отвергает насилие. Поездка заставляет их пересмотреть привычки и убеждения, привезённые с Земли.",
         },
     },
-    37: {
+    30: {
         en: {
             title: "The Abyss (Afgrunden)",
             description:
@@ -1032,7 +912,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Во время отдыха за городом учительница музыки обручается с молодым человеком. Увлечение цирковым артистом заставляет её бросить жениха и пуститься в странствия. Аста Нильсен показывает, как первоначальная страсть оборачивается ревностью и бедой.",
         },
     },
-    38: {
+    31: {
         en: {
             title: "Laborer’s Love",
             description:
@@ -1062,7 +942,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Бывший плотник продаёт фрукты рядом с врачебным кабинетом и хочет жениться на дочери доктора. Тот просит привести к нему побольше пациентов. Влюблённый применяет старые навыки на лестнице соседнего дома, удивляя жителей и врача.",
         },
     },
-    39: {
+    32: {
         en: {
             title: "Kaliya Mardan",
             description:
@@ -1092,7 +972,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "В сохранившихся кадрах Кришна играет с друзьями у водоёма, где обитает змей Калия. Когда Кришна ныряет, друзья пугаются за него. Дадасахеб Пхалке показывает встречу с помощью ранних киноэффектов.",
         },
     },
-    40: {
+    33: {
         en: {
             title: "Un Chien Andalou",
             description:
@@ -1122,7 +1002,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Пока облако проходит перед Луной, мужчина точит бритву. Дальше фильм перескакивает между комнатами, предметами и людьми по тревожной логике сна. Луис Бунюэль и Сальвадор Дали оставляют зрителю самому искать связь между кадрами.",
         },
     },
-    41: {
+    34: {
         en: {
             title: "The Legend of the Maiden Tower (Qız qalası)",
             description:
@@ -1152,7 +1032,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Один из ранних немых фильмов Азербайджана делает знаменитую башню Баку центром трагедии. Молодая женщина оказывается во власти планов правителя, и башня играет решающую роль в её судьбе. Это ранняя экранная версия городской легенды.",
         },
     },
-    42: {
+    35: {
         en: {
             title: "All Quiet on the Western Front",
             description:
@@ -1182,7 +1062,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Пауль и его одноклассники записываются в германскую армию после речи учителя. В окопах их ждут голод, обстрелы и гибель друзей. Даже возвращение домой не избавляет Пауля от чувства, что пославшие его на войну люди не понимают пережитого.",
         },
     },
-    43: {
+    36: {
         en: {
             title: "The Blue Angel (Der blaue Engel)",
             description:
@@ -1212,7 +1092,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Профессор Рат приходит в кабаре, чтобы застать там учеников. Увидев певицу Лолу Лолу, он сам становится завсегдатаем. Потеряв положение в школе, Рат быстро понимает, что в артистической труппе прежний авторитет ему ничем не поможет.",
         },
     },
-    44: {
+    37: {
         en: {
             title: "Animal Crackers",
             description:
@@ -1242,7 +1122,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "На приёме в честь путешественника капитана Сполдинга выставляют ценную картину. У нескольких гостей на неё свои планы, и весь вечер полотна исчезают и меняются местами. Братья Маркс срывают расследование песнями, колкостями и бесконечными спорами.",
         },
     },
-    45: {
+    38: {
         en: {
             title: "Morocco",
             description:
@@ -1272,7 +1152,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Эми Джолли приезжает в Марокко и начинает выступать в кабаре. Она влюбляется в бойца Иностранного легиона, а состоятельный поклонник предлагает ей спокойное будущее. Новый приказ легиону заставляет Эми определиться, за кем она готова последовать.",
         },
     },
-    46: {
+    39: {
         en: {
             title: "King of Jazz",
             description:
@@ -1302,7 +1182,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Оркестр Пола Уайтмена ведёт зрителя от рисованной комедии к танцевальным номерам. На сцене появляются певцы и огромные декорации, а цвет передаётся двухцветным Technicolor. Одним из главных номеров становится масштабное исполнение «Рапсодии в стиле блюз».",
         },
     },
-    47: {
+    40: {
         en: {
             title: "Anna Christie",
             description:
@@ -1332,7 +1212,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Анна вновь встречается с отцом, капитаном баржи. Она влюбляется в моряка, которого тот спасает, и начинает мечтать о новой жизни на воде. Чем ближе они становятся, тем труднее Анне решить, сколько рассказать о своём прошлом.",
         },
     },
-    48: {
+    41: {
         en: {
             title: "Hell’s Angels",
             description:
@@ -1362,7 +1242,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Братья Рой и Монте становятся лётчиками британской армии, а их немецкий друг Карл служит у противника. Их дружба и соперничество проходят испытание приказами и верностью своим странам. Воздушные бои снимались с настоящими самолётами.",
         },
     },
-    49: {
+    42: {
         en: {
             title: "The Big Trail",
             description:
@@ -1392,7 +1272,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Переселенцы переправляют повозки и скот через реки, равнины и горы. Проводник следит за людьми, которых подозревает в гибели старого друга. Его личные поиски начинают влиять на решения, от которых зависит весь обоз.",
         },
     },
-    50: {
+    43: {
         en: {
             title: "The Big House",
             description:
@@ -1422,7 +1302,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Молодого человека осуждают за непредумышленное убийство и сажают в камеру с двумя опытными заключёнными. Вскоре он зажат между надзирателями и готовящими побег сокамерниками. В такой тесноте даже небольшое предательство способно изменить всё.",
         },
     },
-    51: {
+    44: {
         en: {
             title: "Murder!",
             description:
@@ -1452,7 +1332,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Актрису находят рядом с мёртвой коллегой и признают виновной. Присяжный сэр Джон жалеет, что согласился с остальными, и берётся выяснить правду сам. Поиски возвращают его в труппу, где каждый умеет убедительно играть свою роль.",
         },
     },
-    52: {
+    45: {
         en: {
             title: "Free and Easy",
             description:
@@ -1482,7 +1362,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Девушка отправляется в Голливуд с матерью и менеджером Элмером. Он пытается устроить её в кино, но мешает репетициям и съёмкам. В конце концов камеры студии обращают внимание на самого Элмера, хотя он этого совсем не планировал.",
         },
     },
-    53: {
+    46: {
         en: {
             title: "Within Our Gates",
             description:
@@ -1512,7 +1392,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Сильвия Лэндри ищет на севере средства для школы на юге страны. Помощь приходит откуда не ждали, а прошлое её семьи постепенно раскрывается. Оскар Мишо через историю Сильвии говорит о расизме, неравенстве в образовании и насилии.",
         },
     },
-    54: {
+    47: {
         en: {
             title: "The Hitch-Hiker",
             description:
@@ -1542,7 +1422,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "По пути на рыбалку двое друзей берут в машину незнакомца. Тот достаёт оружие и заставляет их ехать через пустыню. Пока полиция ищет преступника, друзья ждут редкого момента, когда он отвлечётся.",
         },
     },
-    55: {
+    48: {
         en: {
             title: "Under Western Stars",
             description:
@@ -1572,7 +1452,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Из-за засухи владельцам ранчо не хватает воды, а местные запасы контролирует частная компания. Герой Роя Роджерса баллотируется в Конгресс. Чтобы в Вашингтоне его услышали, он показывает, как нехватка воды сказывается на соседях.",
         },
     },
-    56: {
+    49: {
         en: {
             title: "St. Louis Blues",
             description:
@@ -1602,7 +1482,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Бесси узнаёт, что её любимый встречается с другой. Позже в переполненном баре она поёт о своей боли, а посетители слушают и отвечают ей. В основе короткометражки лежит блюз У. К. Хэнди.",
         },
     },
-    57: {
+    50: {
         en: {
             title: "Popeye the Sailor Meets Sindbad the Sailor",
             description:
@@ -1632,7 +1512,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Синдбад хвастается, что он величайший моряк на свете. Огромная птица разбивает корабль Попая и уносит Олив Ойл. Попай идёт выручать её, и моряки встречаются среди гигантских существ и объёмных декораций.",
         },
     },
-    58: {
+    51: {
         en: {
             title: "The House I Live In",
             description:
@@ -1662,7 +1542,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Выйдя из студии звукозаписи, Синатра видит, как мальчики дразнят другого ребёнка из-за его веры. Он говорит с ними о том, как люди разных убеждений живут в одной стране. Разговор переходит в песню, давшую фильму название.",
         },
     },
-    59: {
+    52: {
         en: {
             title: "The Middleton Family at the New York World’s Fair",
             description:
@@ -1692,7 +1572,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Миддлтоны осматривают выставки об электричестве, промышленности и будущем быте. Дочь прислушивается к советам двух очень разных людей. Через семейную историю компания Westinghouse показывает, какое место технология может занять в доме.",
         },
     },
-    60: {
+    53: {
         en: {
             title: "Modesta",
             description:
@@ -1722,7 +1602,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Модеста и её соседки в сельской местности начинают обсуждать обращение с ними в семье. Постепенно разговоры перерастают в совместные действия. Фильм показывает, что делают женщины и с каким сопротивлением сталкиваются, когда решают действовать сообща.",
         },
     },
-    61: {
+    54: {
         en: {
             title: "Master Hands",
             description:
@@ -1752,7 +1632,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Камера показывает весь путь от расплавленного металла до готовой машины на конвейере. В кадре рабочие, прессы и движущиеся ленты. Промышленная съёмка сохраняет представление о скорости и тяжести труда на автомобильном заводе той эпохи.",
         },
     },
-    62: {
+    55: {
         en: {
             title: "The Memphis Belle: A Story of a Flying Fortress",
             description:
@@ -1782,7 +1662,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Съёмочная группа наблюдает за экипажем Memphis Belle во время заданий Второй мировой войны. Фильм показывает подготовку на земле, работу на борту и опасности в воздухе. Значительную часть цветных кадров сняли во время боевых вылетов.",
         },
     },
-    63: {
+    56: {
         en: {
             title: "All My Babies: A Midwife’s Own Story",
             description:
@@ -1812,7 +1692,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Мэри Фрэнсис Хилл Коули навещает беременных, собирает принадлежности и помогает заботиться о двух новорождённых. Учебный фильм для акушерок показывает, сколько работы приходится на время до родов и после них.",
         },
     },
-    64: {
+    57: {
         en: {
             title: "Duck and Cover",
             description:
@@ -1842,7 +1722,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Прячась в панцирь при опасности, Берт показывает школьникам, как им предлагали действовать при угрозе ядерного удара. Сцены дома, в школе и на улице превращают инструктаж в часть повседневной жизни. Так ядерная тревога входит в обычный школьный день.",
         },
     },
-    65: {
+    58: {
         en: {
             title: "Trance and Dance in Bali",
             description:
@@ -1872,7 +1752,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Камера Маргарет Мид и Грегори Бейтсона следит за участниками балийского ритуала. Во время танца крис одни исполнители входят в транс, другие поддерживают их. Закадровый рассказ поясняет, что происходит в разных частях площадки.",
         },
     },
-    66: {
+    59: {
         en: {
             title: "Elephants Dream",
             description:
@@ -1902,7 +1782,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Проог ведёт молодого Эмо через огромную машину, полную кабелей, переключателей и меняющихся помещений. Проог уверен, что знает правила безопасности. Отвечать на вопросы Эмо становится всё труднее, когда выясняется, что каждый видит своё.",
         },
     },
-    67: {
+    60: {
         en: {
             title: "Cosmos Laundromat: First Cycle",
             description:
@@ -1932,7 +1812,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Баран Франк устал от жизни на отдалённом острове. Разговорчивый незнакомец по имени Виктор предлагает ему устройство и возможность всё изменить. Первое же решение отправляет Франка туда, куда он и представить себе не мог.",
         },
     },
-    68: {
+    61: {
         en: {
             title: "Glass Half",
             description:
@@ -1962,7 +1842,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Встретившись в галерее, критики совершенно по-разному воспринимают одни и те же полотна. Они говорят на выдуманном языке, и спор передают интонации, мимика и жесты. Со временем им становится труднее понять друг друга, чем сами картины.",
         },
     },
-    69: {
+    62: {
         en: {
             title: "Coffee Run",
             description:
@@ -1992,7 +1872,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Женщина перебирает воспоминания от волнения первого знакомства до привычек совместной жизни. В разные моменты рядом с ней оказывается чашка кофе. Короткометражка соединяет эти эпизоды непрерывным движением, вмещая годы в несколько минут.",
         },
     },
-    70: {
+    63: {
         en: {
             title: "Charge",
             description:
@@ -2022,7 +1902,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "В городе с нехваткой энергии мужчина проникает на охраняемый объект. Он хочет забрать батарею, но привлекает внимание роботов. Короткометражка почти ничего не объясняет словами: о причинах риска говорит место, куда он спешит.",
         },
     },
-    71: {
+    64: {
         en: {
             title: "Wing It!",
             description:
@@ -2052,7 +1932,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Кот пытается поднять в воздух самодельную машину. Пока он разбирается с последними деталями, появляется пёс, готовый немедленно помочь. Испытание уводит изобретение совсем не туда, куда оба рассчитывали.",
         },
     },
-    72: {
+    65: {
         en: {
             title: "Singularity",
             description:
@@ -2082,7 +1962,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Герои и пейзажи движутся, сохраняя следы кисти. Даже самые широкие планы космоса выглядят нарисованными вручную. Этот приём связывает близкие встречи героев с огромными пространствами, через которые проходит их путешествие.",
         },
     },
-    73: {
+    66: {
         en: {
             title: "Meridian",
             description:
@@ -2112,757 +1992,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Следуя за уликами, детектив оказывается в тёмных местах, где привычные правила расследования перестают работать. Фильм обходится минимумом объяснений. Свет и звук показывают, как окружающий мир становится для героя всё менее надёжным.",
         },
     },
-    74: {
-        en: {
-            title: "Pepper & Carrot Motion Comic",
-            description:
-                "A young witch and her cat try potions, enter competitions and take on holiday trouble in the Morevna Project’s adaptation of David Revoy’s comic.",
-            synopsis:
-                "Pepper is a young witch who likes to learn by trying things, and her cat Carrot is usually nearby when an experiment gets out of hand. The episodes follow them through potion contests, everyday errands, and visits from friends. The animation builds on David Revoy's original comic artwork.",
-        },
-        az: {
-            title: "Pepper və Carrot: Animasiya komiksi",
-            description:
-                "Gənc cadugər və pişiyi sehrli təcrübələr və gündəlik işlərlə məşğul olurlar.",
-            synopsis:
-                "Pepper təcrübə apararaq öyrənməyi sevir. İşlər qarışanda pişiyi Carrot çox vaxt yanındadır. Epizodlar David Revoyun komiks rəsmlərini canlandırır, qəhrəmanları sehrli məhlul yarışlarında, gündəlik işlərdə və dostları ilə görüşlərdə izləyir.",
-        },
-        tr: {
-            title: "Pepper ve Carrot: Hareketli Çizgi Roman",
-            description:
-                "Genç bir cadı ve kedisi, büyü deneyleriyle gündelik işler arasında maceralar yaşar.",
-            synopsis:
-                "Pepper deneyerek öğrenmeyi sever ve işler karıştığında kedisi Carrot genellikle yanındadır. Bölümler ikiliyi iksir yarışmalarında, gündelik işlerde ve arkadaş buluşmalarında izler. Animasyon, David Revoy'un çizgi roman çizimlerinden yola çıkar.",
-        },
-        ru: {
-            title: "Перец и Морковка: Анимированный комикс",
-            description:
-                "Юная ведьма и её кот экспериментируют с магией и попадают в забавные истории.",
-            synopsis:
-                "Пеппер любит учиться на опыте, и её кот Кэррот оказывается рядом, когда опыты идут не по плану. В сериях они участвуют в конкурсах зелий, занимаются повседневными делами и встречаются с друзьями. За основу взяты рисунки из комикса Давида Ревуа.",
-        },
-    },
-    75: {
-        en: {
-            title: "Caminandes: Llama Drama",
-            description:
-                "A stubborn llama tries to cross a Patagonian road, but getting to the other side takes more than a running start.",
-            synopsis:
-                "A llama in Patagonia has a simple goal: get to the other side of the road. Passing traffic keeps interrupting every attempt, and the crossing starts to look much bigger from the llama's point of view. The short lets timing, movement, and one stubborn animal carry the joke.",
-        },
-        az: {
-            title: "Caminandes: Lama dramı",
-            description:
-                "Pataqoniyada inadkar bir lama maşın yolunu keçməyə çalışır.",
-            synopsis:
-                "Lamanın məqsədi sadədir: yolun o biri tərəfinə keçmək. Ancaq hər cəhdində maşınlar peyda olur və yol onun gözündə getdikcə böyüyür. Dialoqsuz komediya bütün zarafatını hərəkət və bir heyvanın inadından çıxarır.",
-        },
-        tr: {
-            title: "Caminandes: Lama Dramı",
-            description:
-                "Patagonya'da inatçı bir lama yolun karşısına geçmeye çalışır.",
-            synopsis:
-                "Lamanın tek istediği yolun öbür tarafına ulaşmaktır. Her denemesinde karşısına bir araç çıkar ve geçit gözüne gittikçe büyür. Diyalogsuz komedi, hareketin zamanlamasıyla bir hayvanın inadını birleştirir.",
-        },
-        ru: {
-            title: "Caminandes: Драма ламы",
-            description:
-                "Упрямая лама в Патагонии пытается перейти оживлённую дорогу.",
-            synopsis:
-                "Ламе нужно лишь оказаться на другой стороне, но проезжающие машины срывают каждую попытку. С точки зрения ламы обычная дорога выглядит всё внушительнее. Эту короткую комедию строят движение, точный ритм и упрямство одного животного.",
-        },
-    },
-    76: {
-        en: {
-            title: "Caminandes: Gran Dillama",
-            description:
-                "A llama spots the best grass across an electric fence. The fence has other ideas.",
-            synopsis:
-                "A llama spots a patch of good grass just out of reach on the far side of an electric fence. Its first attempt to take a bite teaches it what the wires do. The llama keeps trying new ways through, and a quiet snack turns into a battle with farm equipment.",
-        },
-        az: {
-            title: "Caminandes: Böyük dilemma",
-            description:
-                "Lamanın gözü elektrikli hasarın arxasındakı otluğa düşür.",
-            synopsis:
-                "Hasarın o biri tərəfində dadlı ot görən lama bir dişləmək üçün yaxınlaşır və məftillərin necə işlədiyini dərhal anlayır. O, keçmək üçün bir-birindən fərqli yollar sınayır. Sakit bir qəlyanaltı tədricən ferma avadanlığı ilə mübarizəyə çevrilir.",
-        },
-        tr: {
-            title: "Caminandes: Büyük İkilem",
-            description:
-                "Lama, elektrikli çitin arkasındaki otlara göz diker.",
-            synopsis:
-                "Çitin öbür tarafında güzel otlar gören lama bir lokma almak ister ve tellerin ne yaptığını hemen öğrenir. İçeri girmek için yeni yollar dener. Sakin bir atıştırma, giderek çiftlik ekipmanıyla verilen bir mücadeleye dönüşür.",
-        },
-        ru: {
-            title: "Caminandes: Большая дилемма",
-            description:
-                "Лама замечает сочную траву за электрическим забором.",
-            synopsis:
-                "Лама пробует дотянуться до травы и сразу узнаёт, как действуют провода. Она придумывает всё новые способы перебраться через ограду. Обычный перекус превращается в забавную схватку с фермерским оборудованием.",
-        },
-    },
-    77: {
-        en: {
-            title: "Caminandes: Llamigos",
-            description:
-                "The llama and a small penguin both want the last berry in a Patagonian winter.",
-            synopsis:
-                "In the middle of a cold Patagonian winter, a llama finds a berry and discovers a little penguin wants it too. The animals chase the same mouthful across the snow and ice. Each new attempt puts them in a situation where a little help might be worth more than the berry.",
-        },
-        az: {
-            title: "Caminandes: Lama dostları",
-            description:
-                "Qarlı Pataqoniyada lama və balaca pinqvin eyni giləmeyvəni istəyirlər.",
-            synopsis:
-                "Soyuq qış günü lama bir giləmeyvə tapır, amma onu balaca pinqvin də istəyir. Heyvanlar qarın və buzun üstündə eyni loxmanın ardınca qaçırlar. Çətinliklər artdıqca bir-birilərinə kömək etməyin giləmeyvədən daha faydalı ola biləcəyi üzə çıxır.",
-        },
-        tr: {
-            title: "Caminandes: Lama Dostları",
-            description:
-                "Karlı Patagonya'da bir lama ile küçük bir penguen aynı meyveyi ister.",
-            synopsis:
-                "Soğuk bir kış gününde lama bir meyve bulur, ancak küçük bir penguen de ona göz dikmiştir. İkili, kar ve buz üstünde aynı lokmanın peşine düşer. İşler zorlaştıkça birbirlerine yardım etmek, meyveyi kapmaktan daha değerli hâle gelir.",
-        },
-        ru: {
-            title: "Caminandes: Друзья ламы",
-            description:
-                "В снежной Патагонии лама и маленький пингвин охотятся за одной ягодой.",
-            synopsis:
-                "Холодным зимним днём лама находит ягоду и замечает, что она нужна и пингвину. Соперники гонятся за лакомством по снегу и льду. Чем больше на пути препятствий, тем очевиднее польза от взаимной помощи.",
-        },
-    },
-    80: {
-        en: {
-            title: "The Dull Sword (Namakura Gatana)",
-            description:
-                "A samurai buys a sword, then discovers the people he tries it on are better fighters than he is.",
-            synopsis:
-                "A samurai buys a sword and sets out to see whether it was worth the money. He picks fights with people he thinks will be easy to beat, only to find they can take care of themselves. The surviving silent cartoon gets its laughs from the growing gap between his confidence and his skill.",
-        },
-        az: {
-            title: "Küt qılınc (Namakura Gatana)",
-            description:
-                "Özünə arxayın samuray aldığı qılıncı sınaqdan keçirməyə başlayır.",
-            synopsis:
-                "Samuray yeni qılıncının verdiyi pula dəyib-dəymədiyini öyrənmək istəyir. Asanlıqla məğlub edəcəyini düşündüyü adamlarla dava salır, amma onlar özlərini qorumağı bacarırlar. Səssiz animasiyanın komediyası samurayın özünə inamı ilə bacarığı arasındakı fərqdən yaranır.",
-        },
-        tr: {
-            title: "Kör Kılıç (Namakura Gatana)",
-            description:
-                "Kendine güvenen samuray, aldığı kılıcı denemek ister.",
-            synopsis:
-                "Bir samuray yeni kılıcının verdiği paraya değip değmediğini merak eder. Kolayca yeneceğini düşündüğü kişilere sataşır, ancak onlar kendilerini savunmayı bilir. Sessiz animasyonun komedisi, samurayın özgüveniyle becerisi arasındaki farktan doğar.",
-        },
-        ru: {
-            title: "Тупой меч (Namakura Gatana)",
-            description:
-                "Самоуверенный самурай решает испытать только что купленный меч.",
-            synopsis:
-                "Самурай хочет узнать, стоил ли новый меч потраченных денег. Он задирает тех, кого считает лёгкими противниками, но они умеют за себя постоять. Комедия строится на разнице между его уверенностью и настоящим мастерством.",
-        },
-    },
-    81: {
-        en: {
-            title: "The Hare and the Tortoise",
-            description:
-                "Sanae Yamamoto puts his own spin on the race between a patient tortoise and a very sure hare.",
-            synopsis:
-                "A hare is so sure he can beat a tortoise that he treats their race as a chance to show off. The tortoise keeps moving while his rival wastes the advantage of being fast. Sanae Yamamoto's silent cartoon tells the fable through the movements of the runners and the animals around the course.",
-        },
-        az: {
-            title: "Dovşan və tısbağa",
-            description:
-                "Tısbağa hamını ötəcəyinə əmin olan dovşanla yarışır.",
-            synopsis:
-                "Dovşan tısbağanı udacağına o qədər əmindir ki, yarışı özünü göstərmək fürsəti sayır. Tısbağa isə dayanmadan irəliləyir. Sanae Yamamotonun səssiz animasiyası təmsili yarışçıların və yol kənarındakı heyvanların hərəkətləri ilə danışır.",
-        },
-        tr: {
-            title: "Tavşan ve Kaplumbağa",
-            description:
-                "Kaplumbağa, kazanacağından emin bir tavşanla yarışır.",
-            synopsis:
-                "Tavşan kaplumbağayı geçeceğinden o kadar emindir ki yarışı gösteriş fırsatı sayar. Kaplumbağa ise durmadan ilerler. Sanae Yamamoto'nun sessiz animasyonu, masalı yarışçıların ve parkur kenarındaki hayvanların hareketleriyle anlatır.",
-        },
-        ru: {
-            title: "Заяц и черепаха",
-            description:
-                "Черепаха соревнуется с зайцем, который заранее уверен в победе.",
-            synopsis:
-                "Заяц считает забег поводом покрасоваться: разве черепаха способна его обогнать? Пока он тратит время, соперница продолжает идти. Немой мультфильм Санаэ Ямамото передаёт басню через движения участников и зрителей вдоль трассы.",
-        },
-    },
-    82: {
-        en: {
-            title: "Ubasuteyama",
-            description:
-                "A son hides his mother from a lord who has ordered the elderly into exile. Her advice may save the country.",
-            synopsis:
-                "A ruler orders the elderly to be left in the mountains. A son hides his mother and turns to her for advice when the country faces problems the ruler's younger subjects cannot solve. This silent folk tale gives her a chance to show what the law has cost the whole community.",
-        },
-        az: {
-            title: "Ubasuteyama",
-            description:
-                "Qocaları dağa aparmaq əmri veriləndə bir oğul anasını gizlədir.",
-            synopsis:
-                "Hökmdar qocaların dağlarda tərk edilməsini əmr edir. Anasını gizlədən oğul ölkənin cavanlarının həll edə bilmədiyi çətinlik yarananda onun məsləhətinə üz tutur. Səssiz xalq nağılı yaşlı qadının verdiyi köməklə hökmün cəmiyyətə nəyə başa gəldiyini göstərir.",
-        },
-        tr: {
-            title: "Ubasuteyama",
-            description:
-                "Yaşlıların dağa bırakılması emredilince bir oğul annesini saklar.",
-            synopsis:
-                "Hükümdar yaşlıların dağlara terk edilmesini buyurur. Annesini gizleyen bir adam, ülkenin gençlerinin çözemediği bir sorun çıkınca ona danışır. Bu sessiz halk hikâyesi, yaşlı kadının bilgeliğiyle o buyruğun bütün topluma verdiği zararı gösterir.",
-        },
-        ru: {
-            title: "Убасутэяма",
-            description:
-                "Когда стариков велят оставить в горах, сын прячет свою мать.",
-            synopsis:
-                "Правитель приказывает увозить пожилых в горы. Один сын прячет мать и обращается к ней за советом, когда молодые подданные не могут решить проблему. Немая сказка показывает, чего общество лишилось из-за жестокого указа.",
-        },
-    },
-    83: {
-        en: {
-            title: "The Pot",
-            description:
-                "A fisherman brings up a pot with a demon inside in this silent retelling of an Arabian Nights story.",
-            synopsis:
-                "A fisherman pulls a sealed pot from the water and opens it, expecting something he can use or sell. Out comes a demon who turns on the man who released him. The fisherman has to talk his way out of trouble in this Japanese silent version of a tale from the Arabian Nights.",
-        },
-        az: {
-            title: "Küp",
-            description:
-                "Balıqçı sudan içində cin olan bağlı bir qab çıxarır.",
-            synopsis:
-                "Balıqçı sudan möhürlü qab tapıb içində satmağa dəyən nəsə olduğunu düşünür. Qabı açanda çıxan cin ona hücum edir. «Min bir gecə»nin bu səssiz yapon yozumunda balıqçı vəziyyətdən sözlə və ağılla çıxmağa çalışır.",
-        },
-        tr: {
-            title: "Küp",
-            description:
-                "Bir balıkçı sudan içinde cin bulunan kapalı bir kap çıkarır.",
-            synopsis:
-                "Balıkçı mühürlü kabı açıp içinden satabileceği bir şey çıkmasını umar. Bunun yerine bir cin çıkar ve kendisini kurtaran adama saldırır. Binbir Gece Masalları'nın bu sessiz Japon uyarlamasında balıkçı konuşarak ve aklını kullanarak kurtulmaya çalışır.",
-        },
-        ru: {
-            title: "Горшок",
-            description:
-                "Рыбак вытаскивает из воды запечатанный сосуд с джинном.",
-            synopsis:
-                "Рыбак открывает сосуд в надежде найти вещь, которую можно продать. Оттуда выходит джинн и оборачивается против спасителя. В этой немой японской версии сказки из «Тысячи и одной ночи» рыбаку остаётся перехитрить противника словами.",
-        },
-    },
-    84: {
-        en: {
-            title: "A Story of Tobacco",
-            description:
-                "A tiny animated man gives a live-action woman an improbable history lesson about tobacco.",
-            synopsis:
-                "A tiny animated figure appears before a live-action woman and starts telling her a story about tobacco. Her surprise gives way to a playful history lesson as the film moves between the everyday room and the little man's world. The short makes much of the difference in scale between its two kinds of performers.",
-        },
-        az: {
-            title: "Tütün əhvalatı",
-            description:
-                "Balaca animasiya qəhrəmanı bir qadına tütünün tarixini danışır.",
-            synopsis:
-                "Canlı çəkilişdə görünən bir qadının qarşısına xırda animasiya fiquru çıxır. O, təəccüblənmiş qadına tütün barədə əyləncəli tarix dərsi verir. Film adi otaqla balaca adamın dünyası arasında keçid edərək onların ölçü fərqindən maraqlı səhnələr yaradır.",
-        },
-        tr: {
-            title: "Bir Tütün Hikâyesi",
-            description:
-                "Küçük bir animasyon karakteri, bir kadına tütünün tarihini anlatır.",
-            synopsis:
-                "Canlı çekimdeki bir kadının karşısına küçük bir çizgi karakter çıkar. Şaşkın kadına tütün hakkında eğlenceli bir tarih dersi verir. Film, sıradan bir oda ile küçük adamın dünyası arasında geçiş yaparak iki oyuncunun boyut farkını kullanır.",
-        },
-        ru: {
-            title: "История табака",
-            description:
-                "Крошечный рисованный человечек рассказывает женщине историю табака.",
-            synopsis:
-                "Перед женщиной в обычной комнате появляется миниатюрный анимационный герой. Её удивление сменяется интересом к шуточному уроку о табаке. Фильм соединяет живую съёмку с анимацией и обыгрывает разницу в размерах персонажей.",
-        },
-    },
-    85: {
-        en: {
-            title: "The Thief of Baguda Castle",
-            description:
-                "A lazy young adventurer finds a magic orb in a dragon’s lair. Noburo Ofuji tells the story in patterned paper cutouts.",
-            synopsis:
-                "A young adventurer goes looking for an object of great value and finds a magic orb in a dragon's lair. Getting his hands on it brings trouble of its own. Noburō Ōfuji uses patterned cutouts to give the cave, the castle, and the characters a distinctive texture.",
-        },
-        az: {
-            title: "Baquda qalasının oğrusu",
-            description:
-                "Gənc macəraçı əjdahanın yuvasında sehrli kürə tapır.",
-            synopsis:
-                "Qiymətli əşya axtaran gənc əjdahanın yuvasına girib sehrli kürəyə rast gəlir. Kürəni ələ keçirmək isə yeni çətinliklər yaradır. Noburo Ofuci mağaranı, qalanı və qəhrəmanları naxışlı kağız fiqurlarla canlandırır.",
-        },
-        tr: {
-            title: "Baguda Kalesi’nin Hırsızı",
-            description:
-                "Genç bir maceracı, ejderhanın ininde sihirli bir küre bulur.",
-            synopsis:
-                "Değerli bir eşyanın peşine düşen genç, bir ejderhanın ininde sihirli küreyle karşılaşır. Küreyi ele geçirmek yeni sorunlar çıkarır. Noburō Ōfuji mağaraya, kaleye ve karakterlere desenli kâğıt kesitlerle kendine özgü bir görünüm verir.",
-        },
-        ru: {
-            title: "Вор из замка Багуда",
-            description:
-                "Молодой искатель приключений находит волшебный шар в логове дракона.",
-            synopsis:
-                "Герой отправляется за ценным предметом и добирается до драконьего логова, где спрятан волшебный шар. Овладеть им оказывается лишь началом неприятностей. Нобуро Офудзи использует узорные бумажные вырезки для персонажей, пещеры и замка.",
-        },
-    },
-    86: {
-        en: {
-            title: "The Story of the Monkey King",
-            description:
-                "The Monkey King meets the monk Xuanzang and joins his journey to India in this cut-paper adaptation.",
-            synopsis:
-                "The Monkey King crosses paths with the monk Xuanzang, whose travels will take him to India. The meeting gives the lively, troublesome Monkey King a new part to play as a companion on the road. Cut-paper figures bring this episode of the Chinese story to the screen.",
-        },
-        az: {
-            title: "Meymun kralının hekayəsi",
-            description:
-                "Meymunlar padşahı Hindistana gedən rahibə qoşulur.",
-            synopsis:
-                "Nadinc Meymunlar padşahı Hindistana səfər edən rahib Süantszanla rastlaşır. Görüş ona uzun yolda rahibin yol yoldaşı olmaq fürsəti verir. Çin hekayəsinin bu hissəsi naxışlı kağız fiqurlar vasitəsilə canlanır.",
-        },
-        tr: {
-            title: "Maymun Kral’ın Hikâyesi",
-            description:
-                "Maymun Kral, Hindistan'a giden bir keşişe katılır.",
-            synopsis:
-                "Yaramaz Maymun Kral, Hindistan'a doğru yola çıkan keşiş Xuanzang'la karşılaşır. Bu karşılaşma ona uzun yolculukta keşişe eşlik etme fırsatı verir. Çin hikâyesinin bu bölümü, kâğıttan kesilmiş karakterlerle perdeye aktarılır.",
-        },
-        ru: {
-            title: "История Короля обезьян",
-            description:
-                "Царь обезьян присоединяется к монаху, который едет в Индию.",
-            synopsis:
-                "Озорной Царь обезьян встречает монаха Сюаньцзана, направляющегося в Индию. Знакомство даёт ему возможность стать спутником монаха. Этот эпизод китайской истории разыгрывают фигурки, вырезанные из бумаги.",
-        },
-    },
-    87: {
-        en: {
-            title: "A Ship of Oranges",
-            description:
-                "A young merchant takes a cargo of oranges to sea and turns the wind god’s anger into a stroke of luck.",
-            synopsis:
-                "A young merchant loads his ship with oranges and hopes to make his fortune overseas. Trouble with the wind god threatens the voyage, but the cargo gives him a way to turn his luck around. The silent short moves from the business of buying and shipping fruit into the world of a folk tale.",
-        },
-        az: {
-            title: "Portağal dolu gəmi",
-            description:
-                "Gənc tacirin portağal yüklü gəmisi külək tanrısının qəzəbinə tuş gəlir.",
-            synopsis:
-                "Tacir gəmisinə portağal doldurub dənizin o tayında varlanmaq istəyir. Külək tanrısı yolçuluğu təhlükəyə salanda gənc məhz yükündən istifadə edib bəxtini dəyişməyə çalışır. Səssiz film adi bir ticarət səfərini xalq nağılına çevirir.",
-        },
-        tr: {
-            title: "Portakal Yüklü Gemi",
-            description:
-                "Genç bir tüccarın portakal yüklü gemisi, rüzgâr tanrısının öfkesine uğrar.",
-            synopsis:
-                "Tüccar gemisini portakallarla doldurup denizaşırı bir yolculukta servet kazanmayı umar. Rüzgâr tanrısı seferi tehlikeye atınca genç adam yükü sayesinde şansını değiştirmeye çalışır. Sessiz film, sıradan bir ticaret yolculuğunu halk masalına dönüştürür.",
-        },
-        ru: {
-            title: "Корабль с апельсинами",
-            description:
-                "Корабль молодого купца с грузом апельсинов вызывает гнев бога ветра.",
-            synopsis:
-                "Купец грузит корабль апельсинами и надеется разбогатеть за морем. Бог ветра ставит плавание под угрозу, но именно груз даёт юноше шанс изменить свою судьбу. Немая короткометражка превращает торговое путешествие в народную сказку.",
-        },
-    },
-    88: {
-        en: {
-            title: "Monkey and the Crabs",
-            description:
-                "A crab’s family takes on a mischievous monkey in animator Yasuji Murata’s first film.",
-            synopsis:
-                "A crab and a monkey make a trade that leaves the crab with a seed and the monkey with a quick meal. When the seed grows into a fruit tree, the monkey takes advantage of being able to climb it. The crab's family and allies come up with a way to answer him.",
-        },
-        az: {
-            title: "Meymun və yengəclər",
-            description:
-                "Bir meymunun hiyləsinə qarşı xərçəngin ailəsi və dostları birləşirlər.",
-            synopsis:
-                "Meymun xərçənglə dəyiş-düyüş edib özü yemək götürür, xərçəngə isə bir toxum verir. Toxum meyvə ağacına çevriləndə meymun dırmaşa bilməsindən istifadə edir. Xərçəngin yaxınları onun hiyləsinə birlikdə cavab vermək üçün plan qururlar.",
-        },
-        tr: {
-            title: "Maymun ve Yengeçler",
-            description:
-                "Yengecin ailesi ve dostları, maymunun oyununa karşı birleşir.",
-            synopsis:
-                "Maymunla yengeç takas yapar; maymun yiyeceği, yengeç ise bir tohumu alır. Tohum meyve ağacına dönüşünce maymun tırmanabilmesini kendi çıkarına kullanır. Yengecin ailesi ve dostları ona karşı birlikte bir plan yapar.",
-        },
-        ru: {
-            title: "Обезьяна и крабы",
-            description:
-                "Семья краба объединяется с друзьями, чтобы ответить на хитрость обезьяны.",
-            synopsis:
-                "Обезьяна меняет семечко на еду и думает, что выгадала. Когда у краба из семечка вырастает плодовое дерево, обезьяна пользуется тем, что умеет лазить. Родные и друзья краба придумывают, как вместе дать ей отпор.",
-        },
-    },
-    89: {
-        en: {
-            title: "The Nation of Fish",
-            description:
-                "Fish have a world of their own, and whales are the least of their worries.",
-            synopsis:
-                "Below the surface, fish have their own community and their own problems. A large creature can cause trouble simply by swimming through, and the smaller fish have to respond together. The silent animation follows the action underwater, using the shapes and movement of sea life as part of the story.",
-        },
-        az: {
-            title: "Balıqlar ölkəsi",
-            description:
-                "Su altında yaşayan balıqlar böyük təhlükəyə birlikdə cavab verirlər.",
-            synopsis:
-                "Suyun altında balıqların öz dünyası və öz qayğıları var. Nəhəng canlının keçməsi kiçik balıqların düzənini poza bilər və onlar birlikdə hərəkət etməli olurlar. Səssiz animasiya hekayəni dəniz canlılarının formaları və hərəkəti ilə canlandırır.",
-        },
-        tr: {
-            title: "Balıklar Ülkesi",
-            description:
-                "Su altında yaşayan balıklar büyük bir tehlikeye birlikte karşı koyar.",
-            synopsis:
-                "Balıkların suyun altında kendi dünyaları ve dertleri vardır. Büyük bir canlı yanlarından geçerken bile düzenleri bozulabilir ve küçük balıklar birlikte hareket etmek zorunda kalır. Sessiz animasyon, deniz canlılarının şekillerini ve hareketlerini hikâyenin parçası yapar.",
-        },
-        ru: {
-            title: "Страна рыб",
-            description:
-                "Подводное сообщество рыб вместе противостоит большой угрозе.",
-            synopsis:
-                "У рыб под водой свой мир и свои заботы. Даже проплывающее мимо крупное существо способно нарушить их порядок, и мелким рыбам приходится действовать сообща. Немая анимация передаёт историю формами и движениями морских обитателей.",
-        },
-    },
-    90: {
-        en: {
-            title: "The Blossom Man",
-            description:
-                "Yasuji Murata brings a Japanese folktale about a kind old man and miraculous blossoms to the screen.",
-            synopsis:
-                "A kind old man in a Japanese village discovers that he can make trees blossom in an unexpected way. A neighbor sees what has happened and tries to copy him for his own gain. The silent animation uses the reactions of the villagers to show the difference between the two men's choices.",
-        },
-        az: {
-            title: "Ağacları çiçəklədən qoca",
-            description:
-                "Xeyirxah qoca ağacları möcüzəvi şəkildə çiçəkləndirir.",
-            synopsis:
-                "Yapon kəndində yaşayan bir qoca ağacları gözlənilməz yolla çiçəkləndirə bildiyini öyrənir. Qonşusu bunu görüb öz mənfəəti üçün onu təqlid etməyə çalışır. Səssiz animasiya iki adamın seçimləri arasındakı fərqi kəndlilərin münasibəti ilə göstərir.",
-        },
-        tr: {
-            title: "Ağaçları Çiçeklendiren İhtiyar",
-            description:
-                "İyi kalpli bir ihtiyar ağaçları mucizevi biçimde çiçeklendirir.",
-            synopsis:
-                "Japon köyündeki yaşlı bir adam, beklenmedik bir şekilde ağaçları çiçeklendirebildiğini keşfeder. Komşusu bunu görünce kendi çıkarı için aynısını yapmaya çalışır. Sessiz animasyon, iki adamın seçimleri arasındaki farkı köylülerin tepkileriyle gösterir.",
-        },
-        ru: {
-            title: "Старик, заставляющий деревья цвести",
-            description:
-                "Добрый старик чудесным образом заставляет деревья цвести.",
-            synopsis:
-                "Старик из японской деревни обнаруживает, что умеет необычным способом заставлять деревья цвести. Сосед пытается повторить чудо ради выгоды. Реакции жителей в немом мультфильме показывают, к чему приводят разные поступки двух стариков.",
-        },
-    },
-    91: {
-        en: {
-            title: "The Animal Olympics",
-            description:
-                "An arena full of animals turns an Olympic competition into a string of sight gags.",
-            synopsis:
-                "Animals from across the country gather for their own sports competition. Their different sizes and natural abilities make even familiar events hard to predict. The short moves from one contest to the next, giving the contestants and the crowd chances to produce as much comedy as the events themselves.",
-        },
-        az: {
-            title: "Heyvanların Olimpiadası",
-            description:
-                "Heyvan idmançıların olimpiadası əyləncəli yarışlara çevrilir.",
-            synopsis:
-                "Heyvanlar öz idman yarışlarında iştirak etmək üçün bir araya gəlirlər. Ölçüləri və fərqli bacarıqları hətta tanış yarışlara gözlənilməz nəticələr gətirir. Film bir yarışdan o birinə keçir, gülməli vəziyyətlər isə həm iştirakçılardan, həm də tamaşaçılardan yaranır.",
-        },
-        tr: {
-            title: "Hayvan Olimpiyatları",
-            description:
-                "Hayvanların olimpiyatı eğlenceli yarışlara dönüşür.",
-            synopsis:
-                "Hayvanlar kendi spor müsabakaları için bir araya gelir. Boyutları ve doğal becerileri, en tanıdık yarışları bile öngörülemez hâle getirir. Film bir karşılaşmadan ötekine geçerken sporcular da tribünler de komediye katkıda bulunur.",
-        },
-        ru: {
-            title: "Олимпиада животных",
-            description:
-                "Олимпиада животных превращается в череду смешных состязаний.",
-            synopsis:
-                "Звери собираются на собственные спортивные игры. Разные размеры и природные способности делают даже знакомые дисциплины непредсказуемыми. Мультфильм переходит от одного состязания к другому, находя смешное и на площадке, и на трибунах.",
-        },
-    },
-    92: {
-        en: {
-            title: "Momotaro, Japan’s No. 1",
-            description:
-                "A peach-born hero enlists animal companions for a raid on the ogres’ island.",
-            synopsis:
-                "An old couple finds a boy inside a giant peach, and he grows up to become Momotaro. When he sets out for an island full of ogres, he makes friends with a dog, a monkey, and a pheasant. Each traveling companion brings a different skill to the encounter.",
-        },
-        az: {
-            title: "Momotaro: Yaponiyanın bir nömrəsi",
-            description:
-                "Şaftalıdan doğulan Momotaro dostları ilə divlərin adasına yollanır.",
-            synopsis:
-                "Yaşlı bir cütlük nəhəng şaftalının içində körpə tapır və onun adını Momotaro qoyur. Böyüyəndə Momotaro divlərin yaşadığı adaya üz tutur. Yolda qarşısına çıxan it, meymun və qırqovul öz bacarıqları ilə ona kömək edirlər.",
-        },
-        tr: {
-            title: "Momotaro: Japonya’nın Bir Numarası",
-            description:
-                "Şeftaliden doğan Momotaro, dostlarıyla devlerin adasına gider.",
-            synopsis:
-                "Yaşlı bir çift, dev bir şeftalinin içinde bulduğu bebeğe Momotaro adını verir. Büyüyen Momotaro, canavarlarla dolu bir adaya doğru yola çıkar. Bir köpek, maymun ve sülünle arkadaş olur; her biri yolculuğa farklı bir yetenek katar.",
-        },
-        ru: {
-            title: "Момотаро — номер один в Японии",
-            description:
-                "Момотаро, рождённый из персика, отправляется с друзьями на остров чудовищ.",
-            synopsis:
-                "Пожилая пара находит младенца внутри огромного персика и называет его Момотаро. Выросший мальчик отправляется на остров великанов. В дороге к нему присоединяются пёс, обезьяна и фазан, и каждый помогает ему своим умением.",
-        },
-    },
-    93: {
-        en: {
-            title: "The Golden Flower",
-            description:
-                "A festival performer faces a giant snake on a mountain pass in another of Ofuji’s Dangobei stories.",
-            synopsis:
-                "A festival performer named Dangobei takes a road that leads into a dangerous mountain pass. There he encounters a giant snake and has to improvise a way past it. Noburō Ōfuji lets the patterns and silhouettes of his paper characters tell much of the adventure.",
-        },
-        az: {
-            title: "Qızıl çiçək",
-            description:
-                "Danqobey dağ keçidində nəhəng ilanla qarşılaşır.",
-            synopsis:
-                "Bayram şənliyində çıxış edən Danqobey dağların arasından keçən təhlükəli yola girir. Nəhəng ilan qarşısını kəsəndə yol tapmaq üçün öz ağlına güvənməli olur. Noburo Ofuci macəranı naxışlı kağız fiqurlar və siluetlərlə göstərir.",
-        },
-        tr: {
-            title: "Altın Çiçek",
-            description:
-                "Dangobei bir dağ geçidinde dev bir yılanla karşılaşır.",
-            synopsis:
-                "Şenliklerde sahneye çıkan Dangobei, tehlikeli bir dağ geçidine uzanan yola sapar. Dev bir yılan önünü kesince geçebilmek için bir yol bulması gerekir. Noburō Ōfuji macerayı desenli kâğıt figürler ve silüetlerle anlatır.",
-        },
-        ru: {
-            title: "Золотой цветок",
-            description:
-                "Дангобэй встречает на горном перевале огромную змею.",
-            synopsis:
-                "Артист Дангобэй, выступающий на праздниках, выходит на опасную горную дорогу. Столкнувшись со змеёй, он на ходу придумывает, как пройти мимо. Нобуро Офудзи рассказывает приключение с помощью узорных бумажных фигур и силуэтов.",
-        },
-    },
-    94: {
-        en: {
-            title: "Taro’s Train",
-            description:
-                "A train conductor tries to keep his animal passengers in order.",
-            synopsis:
-                "A conductor named Taro takes charge of a small train carrying a crowd of animal passengers. Each stop gives someone a new chance to get out of line or get in the way. The short uses the rhythm of arrivals and departures to turn a routine trip into a series of little mishaps.",
-        },
-        az: {
-            title: "Taronun qatarı",
-            description:
-                "Taro heyvan sərnişinlərlə dolu qatarda qayda yaratmağa çalışır.",
-            synopsis:
-                "Taro adlı bələdçi müxtəlif heyvanların mindiyi balaca qatara nəzarət edir. Hər dayanacaqda kimsə növbəni pozur və ya başqasının yolunu kəsir. Gəliş-gedişin sürəti adi səfəri bir-birinin ardınca gələn gülməli hadisələrə çevirir.",
-        },
-        tr: {
-            title: "Taro’nun Treni",
-            description:
-                "Taro, hayvan yolcularla dolu trende düzeni sağlamaya çalışır.",
-            synopsis:
-                "Taro adlı kondüktör, türlü hayvanı taşıyan küçük bir trenden sorumludur. Her durakta bir yolcu sırayı bozar ya da bir başkasının yoluna çıkar. Varış ve kalkışların ritmi, sıradan bir seferi küçük aksiliklerle dolu bir yolculuğa çevirir.",
-        },
-        ru: {
-            title: "Поезд Таро",
-            description:
-                "Проводник Таро наводит порядок в поезде, полном зверей.",
-            synopsis:
-                "Таро отвечает за маленький поезд с самыми разными пассажирами-животными. На каждой остановке кто-нибудь нарушает очередь или загораживает проход. Ритм прибытий и отправлений превращает обычную поездку в цепочку смешных происшествий.",
-        },
-    },
-    95: {
-        en: {
-            title: "Two Worlds",
-            description:
-                "Yasuji Murata’s take on the ant and the grasshopper gives two very different approaches to winter.",
-            synopsis:
-                "An ant spends the warm season gathering supplies while a grasshopper enjoys the weather and leaves the work for later. Once winter arrives, the two find themselves living very different lives. Yasuji Murata's version of the fable follows how their choices look as the seasons change around them.",
-        },
-        az: {
-            title: "İki dünya",
-            description:
-                "Qarışqa qışa hazırlaşır, çəyirtkə isə isti günlərdən zövq alır.",
-            synopsis:
-                "İsti mövsümdə qarışqa ehtiyat yığır, çəyirtkə isə işi sonraya saxlayır. Qış gələndə ikisinin həyatı tamam fərqli görünür. Yasuci Muratanın səssiz təmsili fəsillər dəyişdikcə onların seçimlərinin nəticələrini izləyir.",
-        },
-        tr: {
-            title: "İki Dünya",
-            description:
-                "Karınca kışa hazırlanırken çekirge sıcak günlerin tadını çıkarır.",
-            synopsis:
-                "Sıcak mevsimde karınca erzak toplar, çekirge ise işi sonraya bırakır. Kış geldiğinde ikisinin hayatı bambaşka görünür. Yasuji Murata'nın sessiz fablı, mevsimler değiştikçe bu seçimlerin sonuçlarını izler.",
-        },
-        ru: {
-            title: "Два мира",
-            description:
-                "Муравей готовится к зиме, а кузнечик радуется тёплым дням.",
-            synopsis:
-                "Пока тепло, муравей собирает припасы, а кузнечик откладывает работу. С приходом зимы их жизнь складывается по-разному. Немая версия басни Ясудзи Мураты показывает последствия обоих решений по мере смены времён года.",
-        },
-    },
-    96: {
-        en: {
-            title: "The Lump (Kobutori)",
-            description:
-                "A band of partying goblins takes a liking to an old man and the lump on his cheek.",
-            synopsis:
-                "An old man with a lump on his cheek comes upon goblins holding a party in the mountains and joins their dance. They take a liking to him and remove the lump. When a neighbor hears about the encounter and tries to repeat it, the goblins have a very different evening.",
-        },
-        az: {
-            title: "Şiş (Kobutori)",
-            description:
-                "Dağ məxluqları bir qocanın rəqsini bəyənib yanağındakı şişi götürürlər.",
-            synopsis:
-                "Yanağında şiş olan qoca dağda şənlik edən məxluqlara qoşulub rəqs edir. Onlar qocadan xoşlanıb şişi götürürlər. Hadisəni eşidən qonşu eyni nəticəni almaq üçün şənliyə yollanır, amma bu görüş tamam başqa cür keçir.",
-        },
-        tr: {
-            title: "Yumru (Kobutori)",
-            description:
-                "Dağdaki yaratıklar bir ihtiyarın dansını beğenip yanağındaki şişliği alır.",
-            synopsis:
-                "Yanağında bir şişlik olan yaşlı adam, dağda eğlenen yaratıklara katılıp dans eder. Yaratıklar onu sever ve şişliği alır. Bunu duyan bir komşu aynı şeyi denemeye gider, ancak yeni karşılaşma çok farklı geçer.",
-        },
-        ru: {
-            title: "Шишка (Kobutori)",
-            description:
-                "Горные духи восхищаются танцем старика и убирают нарост с его щеки.",
-            synopsis:
-                "Старик с наростом на щеке присоединяется к пляске горных духов. Он им нравится, и они избавляют его от нароста. Узнав об этом, сосед решает повторить удачу, но встреча с теми же духами проходит совсем иначе.",
-        },
-    },
-    97: {
-        en: {
-            title: "At the Border Checkpoint",
-            description:
-                "A song-and-dance act at a mountain checkpoint turns into a swordfight.",
-            synopsis:
-                "A meeting at a guarded mountain checkpoint starts with song and dancing. The mood soon changes, and the performance gives way to a fight with swords. The short plays with that shift, using the patterned movement of the figures for both the entertainment and the action that follows.",
-        },
-        az: {
-            title: "Sərhəd məntəqəsində",
-            description:
-                "Dağ keçidində mahnı və rəqs gözlənilmədən qılınc döyüşünə çevrilir.",
-            synopsis:
-                "Mühafizə olunan dağ keçidində görüş musiqi və rəqslə başlayır. Əhval dəyişəndə tamaşanın yerini qılınc döyüşü tutur. Səssiz qısametrajlı film həm əyləncəni, həm də hərəkətli qarşıdurmanı fiqurların ritmi ilə göstərir.",
-        },
-        tr: {
-            title: "Sınır Kontrol Noktasında",
-            description:
-                "Dağ geçidinde şarkı ve dans, beklenmedik biçimde kılıç dövüşüne dönüşür.",
-            synopsis:
-                "Korunan bir dağ geçidindeki buluşma müzik ve dansla başlar. Hava değişince gösterinin yerini kılıçlı bir çatışma alır. Sessiz kısa film, figürlerin ritmini önce eğlenceyi, ardından dövüşü anlatmak için kullanır.",
-        },
-        ru: {
-            title: "На пограничном посту",
-            description:
-                "Песни и танцы на горной заставе внезапно сменяются поединком на мечах.",
-            synopsis:
-                "Встреча на охраняемом перевале начинается с песен и танцев. Настроение меняется, и представление уступает место бою. Немая короткометражка передаёт ритмом фигур и веселье, и последующую схватку.",
-        },
-    },
-    98: {
-        en: {
-            title: "Nonsense Story, Vol. 1: Monkey Island",
-            description:
-                "A baby survives a shipwreck and grows up among apes in an early film by Kenzo Masaoka.",
-            synopsis:
-                "A baby survives a shipwreck and ends up on an island where apes take him in. As he grows, the animals and the island become the only home he knows. The surviving animation follows a childhood shaped by the community he finds after the disaster at sea.",
-        },
-        az: {
-            title: "Cəfəng əhvalat, 1-ci hissə: Meymun adası",
-            description:
-                "Gəmi qəzasından sağ çıxan körpə meymunların yanında böyüyür.",
-            synopsis:
-                "Bir gəmi batanda körpə adaya çıxır və meymunlar onu öz yanlarına alırlar. Onlar və ada uşağın tanıdığı yeganə evə çevrilir. Sağ qalmış animasiya dənizdəki fəlakətdən sonra tapdığı yeni ailə ilə keçən uşaqlığını izləyir.",
-        },
-        tr: {
-            title: "Saçma Hikâye, 1. Bölüm: Maymun Adası",
-            description:
-                "Bir gemi kazasından sağ çıkan bebek, maymunların yanında büyür.",
-            synopsis:
-                "Gemi battığında bir bebek adaya ulaşır ve maymunlar onu yanlarına alır. Hayvanlar ve ada, çocuğun bildiği tek yuva hâline gelir. Günümüze ulaşan animasyon, denizdeki felaketten sonra bulduğu aileyle geçen çocukluğunu izler.",
-        },
-        ru: {
-            title: "Нелепая история, часть 1: Остров обезьян",
-            description:
-                "Переживший кораблекрушение ребёнок растёт среди обезьян.",
-            synopsis:
-                "После гибели корабля младенец попадает на остров, где его принимают обезьяны. Остров и его обитатели становятся единственным домом, который ребёнок знает. Сохранившаяся анимация показывает детство среди тех, кто приютил его после катастрофы.",
-        },
-    },
-    99: {
-        en: {
-            title: "My Ski Trip",
-            description:
-                "Rabbits take a raccoon dog skiing and turn his first day on the slopes into a race.",
-            synopsis:
-                "A group of rabbits invites a raccoon dog to try skiing. He has barely got his balance when their outing becomes a race down the mountain. Snow, speed, and one beginner's attempts to steer give the silent cartoon most of its jokes.",
-        },
-        az: {
-            title: "Xizək səfərim",
-            description:
-                "Dovşanlar yenotabənzər iti xizək yarışına çəkirlər.",
-            synopsis:
-                "Dovşanlar dostlarını qarlı yamacda xizək sürməyə çağırırlar. O, müvazinətini təzəcə tapmışkən gəzinti dağdan aşağı sürətli yarışa çevrilir. Səssiz komediyanın zarafatları təcrübəsiz xizəkçinin tələsməsindən və istiqaməti saxlamaq cəhdlərindən yaranır.",
-        },
-        tr: {
-            title: "Kayak Gezintim",
-            description:
-                "Tavşanlar, bir rakun köpeğini kayak yarışına sürükler.",
-            synopsis:
-                "Tavşanlar arkadaşlarını karlı yamaçta kayak yapmaya çağırır. O daha dengesini yeni bulmuşken gezi, dağdan aşağı bir yarışa dönüşür. Sessiz komedi, acemi kayakçının hızını ve yönünü kontrol etmeye çalışmasından doğar.",
-        },
-        ru: {
-            title: "Моя лыжная прогулка",
-            description:
-                "Кролики втягивают енотовидную собаку в лыжную гонку.",
-            synopsis:
-                "Кролики зовут приятеля попробовать лыжи на заснеженном склоне. Тот едва успевает научиться стоять, как прогулка превращается в гонку. Смешные моменты рождаются из попыток новичка справиться со скоростью и удержать направление.",
-        },
-    },
-    100: {
-        en: {
-            title: "The Donkey",
-            description:
-                "A father and son try to sell their donkey, taking one bad piece of advice after another.",
-            synopsis:
-                "A father and son head to market to sell their donkey. The people they pass have plenty to say about who should ride, who should walk, and how an animal ought to be treated. Trying to please everyone makes the journey steadily harder for all three.",
-        },
-        az: {
-            title: "Eşşək",
-            description:
-                "Ata ilə oğul eşşəyi satmağa gedəndə yolboyu bir-birinə zidd məsləhətlər alırlar.",
-            synopsis:
-                "Ata və oğlu eşşəyi bazara aparırlar. Yoldan keçənlərdən biri heyvana minməyi, o biri piyada getməyi məsləhət görür. Hamını razı salmağa çalışan ikili adi səfəri özləri və eşşək üçün getdikcə çətinləşdirir.",
-        },
-        tr: {
-            title: "Eşek",
-            description:
-                "Baba ile oğul eşeklerini satmaya giderken çelişkili öğütler duyar.",
-            synopsis:
-                "Baba ve oğul eşeği pazara götürür. Yol boyunca biri kimin binmesi gerektiğini söylerken bir başkası yürümelerini ister. Herkesi memnun etmeye çalışmak, üçü için de basit bir yolculuğu giderek daha zahmetli kılar.",
-        },
-        ru: {
-            title: "Осёл",
-            description:
-                "Отец и сын ведут осла на рынок и выслушивают противоречивые советы.",
-            synopsis:
-                "Отец с сыном хотят продать осла. Встречные спорят, кому ехать верхом, кому идти пешком и как обращаться с животным. Стараясь угодить каждому советчику, путники делают дорогу всё тяжелее и для себя, и для осла.",
-        },
-    },
-    101: {
+    67: {
         en: {
             title: "Aimless Bullet",
             description:
@@ -2892,7 +2022,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Служащий и его младший брат с трудом зарабатывают на жизнь после Корейской войны. Дома от их денег зависят несколько поколений. Разные решения братьев показывают, насколько сильно война всё ещё влияет на работу, семью и представления о будущем.",
         },
     },
-    102: {
+    68: {
         en: {
             title: "The Coachman",
             description:
@@ -2922,7 +2052,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Отец зарабатывает, управляя конной повозкой, и один растит четверых детей. Город меняется, заработок становится ненадёжным, а дети сталкиваются с собственными проблемами. Когда каждый начинает выбирать свой путь, отец старается сохранить семью.",
         },
     },
-    103: {
+    69: {
         en: {
             title: "A Hometown in Heart",
             description:
@@ -2952,7 +2082,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Мальчик растёт при храме и мечтает снова увидеть мать. Доброта приехавшей вдовы даёт ему надежду на жизнь вне храма. Монахам предстоит решить, что лучше для ребёнка, который уже привязался к двум возможным судьбам.",
         },
     },
-    104: {
+    70: {
         en: {
             title: "Kanehsatake: 270 Years of Resistance",
             description:
@@ -2982,7 +2112,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Аланис Обомсавин снимает участников конфликта вокруг земли каньенкехака возле Оки в 1990 году. Пока идут переговоры и столкновения, камера остаётся с защитниками территории. Их рассказы связывают те недели с давней историей споров за эту землю.",
         },
     },
-    105: {
+    71: {
         en: {
             title: "The Corporation",
             description:
@@ -3012,7 +2142,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Авторы берут юридическое понятие корпорации как лица и спрашивают, каким характером оно обладает. Руководители, работники и активисты предлагают разные ответы. Фильм связывает этот вопрос с трудом, окружающей средой и тем, кто несёт издержки бизнеса.",
         },
     },
-    106: {
+    72: {
         en: {
             title: "Sita Sings the Blues",
             description:
@@ -3042,7 +2172,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Нина Пейли рассказывает историю Ситы из «Рамаяны» рядом с современным разрывом отношений. Теневые куклы спорят о деталях, а Сита поёт голосом джазовой певицы Аннетт Хэншоу. Разные стили анимации помогают двум историям вступить в диалог.",
         },
     },
-    107: {
+    73: {
         en: {
             title: "O olmasın, bu olsun",
             description:
@@ -3072,7 +2202,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Купец Мешади Ибад рассчитывает жениться на Гюльназ. Она любит Сарвара, и молодые люди ищут способ обойти решение, принятое за неё. Подготовка к свадьбе превращается в череду песен, хитростей и недоразумений.",
         },
     },
-    108: {
+    74: {
         en: {
             title: "Arşın mal alan",
             description:
@@ -3102,7 +2232,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Аскер хочет увидеть будущую жену до свадьбы, но обычай не позволяет этого. Под видом разносчика тканей он заходит в чужие дома и знакомится с Гюльчохрой. Переодевание помогает им сблизиться и одновременно создаёт новые недоразумения.",
         },
     },
-    109: {
+    75: {
         en: {
             title: "Hababam Sınıfı",
             description:
@@ -3132,7 +2262,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Ученики частного интерната умеют превращать уроки в розыгрыши и ловко обходить учителей. Новый завуч Махмут Ходжа начинает присматриваться к их выходкам. Он требует дисциплины и пытается понять ребят, на которых остальные уже махнули рукой.",
         },
     },
-    110: {
+    76: {
         en: {
             title: "Tosun Paşa",
             description:
@@ -3162,7 +2292,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "В османском Египте две семьи спорят из-за ценной долины. Одна из них наряжает слугу Шабана влиятельным Тосун-пашой. Поддерживать обман становится сложнее, когда окружающие начинают сомневаться в его личности.",
         },
     },
-    113: {
+    77: {
         en: {
             title: "Kung Fury",
             description:
@@ -3192,7 +2322,7 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Полицейский с невероятными боевыми способностями переносится в прошлое, преследуя опасного врага. По пути ему встречаются бойцы и существа, словно пришедшие из совершенно разных фильмов. Короткометражка оформляет приключение в духе затёртой кассеты с боевиком восьмидесятых.",
         },
     },
-    114: {
+    78: {
         en: {
             title: "The Internet’s Own Boy: The Story of Aaron Swartz",
             description:

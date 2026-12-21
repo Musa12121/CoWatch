@@ -1,4 +1,4 @@
-import { Film, Vote } from "lucide-react";
+import { Film } from "lucide-react";
 import { useEffect } from "react";
 import { useLocation } from "react-router";
 import { LanguageContext } from "../context/LanguageContext";
@@ -49,10 +49,7 @@ export default function Home() {
           </div>
 
           <section className="rounded-xl border border-default-border bg-home-card-background p-4 sm:p-5 transition-colors duration-200">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-home-vote-highlight-background text-page-link">
-                <Vote size={20} aria-hidden="true" />
-              </span>
+            <div className="mb-4 ml-2 flex items-center">
               <h2 className="text-2xl lg:text-3xl font-bold">
                 {hero.previewTitle}
               </h2>
