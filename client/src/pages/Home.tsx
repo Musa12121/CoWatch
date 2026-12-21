@@ -28,7 +28,7 @@ export default function Home() {
     "h-4 border-y-4 border-home-card-background bg-home-card-background bg-[repeating-linear-gradient(90deg,transparent_0_12px,var(--filmstrip-hole-color)_12px_24px,transparent_24px_32px)] transition-colors duration-200";
 
   return (
-    <main className=" w-full px-[5%] py-8 sm:py-12 bg-[url('/cinema-bg.jpg')] bg-cover bg-center bg-fixed">
+    <main className="mx-auto w-[90%] py-8 sm:py-12">
       <div className="overflow-hidden w-full h-full rounded-xl border border-default-border">
         <div aria-hidden="true" className={movieLines} />
         <section className="grid items-center gap-8 bg-home-hero-background p-6 grid-cols-1 md:grid-cols-[55fr_45fr] md:p-10 lg:p-12 xl:p-14 2xl:p-16 transition-colors duration-200">
