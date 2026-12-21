@@ -1,4 +1,4 @@
-const movies = [
+﻿const movies = [
   {
     id: 1,
     name: "Fight Club",
@@ -9,6 +9,7 @@ const movies = [
       "https://www.netflix.com/az/title/26004747",
     ],
     year: 1999,
+    ageRating: "18+",
     country: "USA",
     description:
       "An insomniac and a soap salesman start an underground fight club that grows beyond their control.",
@@ -17,6 +18,7 @@ const movies = [
     duration: 139,
     genres: ["Drama", "Thriller"],
     imageUrl: "/posters/fight-club-1999.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -26,6 +28,7 @@ const movies = [
     watchProvider: ["Apple TV"],
     watchUrl: ["https://tv.apple.com/az/movie/titanic/umc.cmc.2xfg89gkgo2469x0985e0eqq7"],
     year: 1997,
+    ageRating: "13+",
     country: "USA",
     description:
       "Jack and Rose fall for each other aboard the Titanic on its first and only voyage.",
@@ -34,6 +37,7 @@ const movies = [
     duration: 194,
     genres: ["Drama", "Romance"],
     imageUrl: "/posters/titanic-1997.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -43,6 +47,7 @@ const movies = [
     watchProvider: ["Apple TV"],
     watchUrl: ["https://tv.apple.com/az/movie/john-wick/umc.cmc.7bztxfm8c2y0g5888tox6ed3u"],
     year: 2014,
+    ageRating: "15+",
     country: "USA",
     description:
       "A retired hitman returns to the underworld after an attack takes away the last gift from his wife.",
@@ -51,6 +56,7 @@ const movies = [
     duration: 101,
     genres: ["Action", "Crime", "Thriller"],
     imageUrl: "/posters/john-wick-2014.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -60,6 +66,7 @@ const movies = [
     watchProvider: ["Apple TV"],
     watchUrl: ["https://tv.apple.com/az/movie/the-great-gatsby/umc.cmc.6g93mscp6hq913vboblz5oxz6"],
     year: 2013,
+    ageRating: "14+",
     country: "USA",
     description:
       "Nick Carraway moves next door to a millionaire whose extravagant parties mask a private obsession.",
@@ -68,6 +75,7 @@ const movies = [
     duration: 143,
     genres: ["Drama", "Romance"],
     imageUrl: "/posters/the-great-gatsby-2013.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -77,6 +85,7 @@ const movies = [
     watchProvider: ["Netflix"],
     watchUrl: ["https://www.netflix.com/az/title/81458424"],
     year: 2025,
+    ageRating: "16+",
     country: "USA",
     description:
       "Benoit Blanc and a young priest investigate a death that seems impossible inside a small-town church.",
@@ -85,6 +94,7 @@ const movies = [
     duration: 146,
     genres: ["Mystery", "Drama"],
     imageUrl: "/posters/wake-up-dead-man-2025.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -94,6 +104,7 @@ const movies = [
     watchProvider: ["Netflix"],
     watchUrl: ["https://www.netflix.com/az/title/81157729"],
     year: 2024,
+    ageRating: "16+",
     country: "USA",
     description:
       "When police seize his cousin’s bail money, a former Marine challenges the people who run the town.",
@@ -102,6 +113,7 @@ const movies = [
     duration: 131,
     genres: ["Action", "Drama", "Thriller"],
     imageUrl: "/posters/rebel-ridge-2024.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -111,6 +123,7 @@ const movies = [
     watchProvider: ["Netflix"],
     watchUrl: ["https://www.netflix.com/az/title/80234448"],
     year: 2023,
+    ageRating: "18+",
     country: "USA",
     description:
       "A contract killer misses his target and tracks down the people who try to clean up his mistake.",
@@ -119,6 +132,7 @@ const movies = [
     duration: 118,
     genres: ["Crime", "Thriller"],
     imageUrl: "/posters/the-killer-2023.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -128,6 +142,7 @@ const movies = [
     watchProvider: ["Netflix"],
     watchUrl: ["https://www.netflix.com/az/title/81458416"],
     year: 2022,
+    ageRating: "16+",
     country: "USA",
     description:
       "Benoit Blanc travels to a billionaire’s island, where a murder mystery game turns into a real investigation.",
@@ -136,6 +151,7 @@ const movies = [
     duration: 139,
     genres: ["Comedy", "Mystery"],
     imageUrl: "/posters/glass-onion-2022.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -145,6 +161,7 @@ const movies = [
     watchProvider: ["Plex"],
     watchUrl: ["https://watch.plex.tv/movie/the-man-from-earth"],
     year: 2007,
+    ageRating: "13+",
     country: "USA",
     description:
       "A professor spends his final evening with friends telling them a story they struggle to believe.",
@@ -162,6 +179,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The_Kid_(1921)_by_Charlie_Chaplin.webm"],
     year: 1921,
+    ageRating: "U",
     country: "USA",
     description:
       "A tramp raises an abandoned boy until the authorities threaten to separate them.",
@@ -179,6 +197,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:Sherlock%20Jr.%20-%20Buster%20Keaton%20(1924)%20HD%20(720p).ogv"],
     year: 1924,
+    ageRating: "8+",
     country: "USA",
     description:
       "A cinema projectionist dreams his way into a detective story after being framed for theft.",
@@ -196,6 +215,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The%20General%20(1926).webm"],
     year: 1926,
+    ageRating: "U",
     country: "USA",
     description:
       "A railroad engineer chases the soldiers who stole his locomotive.",
@@ -213,6 +233,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The_Gold_Rush.webm"],
     year: 1925,
+    ageRating: "U",
     country: "USA",
     description:
       "A lone prospector searches for gold and a place to belong in the Klondike.",
@@ -230,6 +251,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The%20Circus%20(1928)%20by%20Charlie%20Chaplin%20(restored%20version).webm"],
     year: 1928,
+    ageRating: "U",
     country: "USA",
     description:
       "The Tramp blunders into a circus ring and becomes the star of the show.",
@@ -247,6 +269,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/metropolis-fritz-lang-1926"],
     year: 1927,
+    ageRating: "6+",
     country: "Germany",
     description:
       "The son of a city planner discovers a hidden workforce beneath a futuristic city.",
@@ -264,6 +287,7 @@ const movies = [
     watchProvider: ["Blender Video"],
     watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/sintel-movie.mp4"],
     year: 2010,
+    ageRating: "12+",
     country: "Netherlands",
     description:
       "A young traveler goes looking for the dragon she rescued and raised.",
@@ -281,6 +305,7 @@ const movies = [
     watchProvider: ["Blender Video"],
     watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/spring-movie.mp4"],
     year: 2019,
+    ageRating: "7+",
     country: "Netherlands",
     description:
       "A shepherd girl and her dog encounter ancient spirits as winter gives way to spring.",
@@ -298,6 +323,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/sprite-fright.mp4"],
     year: 2021,
+    ageRating: "PG",
     country: "Netherlands",
     description:
       "A group of teens ventures into a forest and discovers that its tiny mushroom creatures are dangerous.",
@@ -315,6 +341,7 @@ const movies = [
     watchProvider: ["Blender Video"],
     watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/big-buck-bunny.mp4"],
     year: 2008,
+    ageRating: "5+",
     country: "Netherlands",
     description:
       "A gentle rabbit gets inventive when three woodland bullies spoil his day.",
@@ -332,6 +359,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_lune_(black_and_white,_1902).webm"],
     year: 1902,
+    ageRating: "U",
     country: "France",
     description:
       "A group of astronomers launches a capsule to the Moon and meets its inhabitants.",
@@ -349,6 +377,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The%20Great%20Train%20Robbery%20(1903)%2C%20Original%20version.webm"],
     year: 1903,
+    ageRating: null,
     country: "USA",
     description:
       "Bandits rob a passenger train and take off with the loot as a posse gives chase.",
@@ -366,6 +395,7 @@ const movies = [
     watchProvider: ["Blender Video"],
     watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/tears-of-steel.mp4"],
     year: 2012,
+    ageRating: "12+",
     country: "Netherlands",
     description:
       "Scientists and fighters revisit an old memory in an attempt to save Amsterdam from robots.",
@@ -383,6 +413,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The_Cabinet_of_Dr._Caligari_(1920).webm"],
     year: 1920,
+    ageRating: "PG",
     country: "Germany",
     description:
       "A showman and his sleepwalker arrive in a town where the streets are as crooked as the story.",
@@ -400,6 +431,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:Nosferatu_(1922).webm"],
     year: 1922,
+    ageRating: "12+",
     country: "Germany",
     description:
       "Before Dracula had a cape and a ballroom, this vampire made an empty doorway frightening.",
@@ -417,6 +449,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/the-passion-of-joan-of-arc-1928-french"],
     year: 1928,
+    ageRating: "PG",
     country: "France",
     description:
       "Dreyer puts the viewer across the table from Joan’s interrogators. Falconetti’s face does the work of a whole script.",
@@ -434,6 +467,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/korkarlen_1921"],
     year: 1921,
+    ageRating: "15+",
     country: "Sweden",
     description:
       "A New Year’s ghost story in which the last person to die before midnight must drive Death’s carriage.",
@@ -451,6 +485,7 @@ const movies = [
     watchProvider: ["Plex"],
     watchUrl: ["https://watch.plex.tv/movie/haxan"],
     year: 1922,
+    ageRating: "15+",
     country: "Denmark, Sweden",
     description:
       "Benjamin Christensen turns a study of witch trials into a procession of devils, superstition and startling handmade effects.",
@@ -468,6 +503,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/prince-achmed-english-subtitles"],
     year: 1926,
+    ageRating: "6+",
     country: "Germany",
     description:
       "Lotte Reiniger’s hand-cut silhouettes send a prince and a flying horse through the world of the Arabian Nights.",
@@ -485,6 +521,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:Himmelskibet%20(1918).webm"],
     year: 1918,
+    ageRating: null,
     country: "Denmark",
     description:
       "A crew expects to conquer Mars and instead finds a civilization committed to peace.",
@@ -493,6 +530,7 @@ const movies = [
     duration: 81,
     genres: ["Adventure", "Sci-fi", "Silent"],
     imageUrl: "/posters/a-trip-to-mars.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -502,6 +540,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:The_Abyss_(1910).webm"],
     year: 1910,
+    ageRating: null,
     country: "Denmark",
     description:
       "Asta Nielsen’s screen debut follows a piano teacher who leaves her fiancé for a circus performer.",
@@ -519,6 +558,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:%E5%8A%B3%E5%B7%A5%E4%B9%8B%E7%88%B1%E6%83%85_(1922).webm"],
     year: 1922,
+    ageRating: null,
     country: "China",
     description:
       "A fruit seller uses his old carpentry skills to bring patients to a doctor and win the doctor’s consent to marry.",
@@ -527,6 +567,7 @@ const movies = [
     duration: 22,
     genres: ["Comedy", "Romance", "Silent"],
     imageUrl: "/posters/laborers-love.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
   {
@@ -536,6 +577,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:Kaliya%20Mardan%2C%20The%20Childhood%20of%20Krishna%2C%201919.webm"],
     year: 1919,
+    ageRating: null,
     country: "India",
     description:
       "Young Krishna confronts a serpent in the surviving portion of Dadasaheb Phalke’s silent film.",
@@ -553,6 +595,7 @@ const movies = [
     watchProvider: ["Bloodstream"],
     watchUrl: ["https://bloodstreamtv.com/show-details/un-chien-andalou-1929-1"],
     year: 1929,
+    ageRating: "15+",
     country: "France",
     description:
       "Luis Buñuel and Salvador Dalí trade a conventional plot for dream logic and images that stay with you.",
@@ -561,6 +604,7 @@ const movies = [
     duration: 16,
     genres: ["Fantasy", "Horror", "Silent"],
     imageUrl: "/posters/un-chien-andalou.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
   {
@@ -572,6 +616,7 @@ const movies = [
       "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4%D0%B0_%D0%BE_%D0%94%D0%B5%D0%B2%D0%B8%D1%87%D1%8C%D0%B5%D0%B9_%D0%B1%D0%B0%D1%88%D0%BD%D0%B5_(1923).webm",
     ],
     year: 1924,
+    ageRating: null,
     country: "Azerbaijan",
     description:
       "An early Azerbaijani feature dramatizes the tragic legend behind Baku’s Maiden Tower.",
@@ -580,6 +625,7 @@ const movies = [
     duration: 55,
     genres: ["Drama", "History", "Silent"],
     imageUrl: "/posters/the-legend-of-the-maiden-tower.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -589,6 +635,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/all-quiet-on-the-western-front-1930_202407"],
     year: 1930,
+    ageRating: "12+",
     country: "USA",
     description:
       "Schoolboys are talked into joining the German army. Lewis Milestone’s film follows them into the trenches.",
@@ -606,6 +653,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/the-blue-angel_1930"],
     year: 1930,
+    ageRating: "12+",
     country: "Germany",
     description:
       "A professor goes to a cabaret to catch his students and comes away infatuated with its star, played by Marlene Dietrich.",
@@ -623,6 +671,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/marx_brothers_202101"],
     year: 1930,
+    ageRating: "G",
     country: "USA",
     description:
       "A stolen painting gives the Marx Brothers an excuse to dismantle a respectable house party.",
@@ -640,6 +689,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/morocco-1930-hd"],
     year: 1930,
+    ageRating: "TV-PG",
     country: "USA",
     description:
       "Marlene Dietrich plays a nightclub singer drawn to a legionnaire. The cabaret scene is worth the visit alone.",
@@ -657,6 +707,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/king-of-jazz-1930-pdd26"],
     year: 1930,
+    ageRating: "PG",
     country: "USA",
     description:
       "A two-color Technicolor revue makes room for giant props, dancers, cartoon animation and an early Bing Crosby appearance.",
@@ -674,6 +725,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/anna-christie-1930-greta-garbo-english"],
     year: 1930,
+    ageRating: "TV-PG",
     country: "USA",
     description:
       "Greta Garbo’s first sound film brings Eugene O’Neill’s story of a daughter returning to her father’s barge to the screen.",
@@ -691,6 +743,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/hells-angels_1930"],
     year: 1930,
+    ageRating: "PG",
     country: "USA",
     description:
       "Three friends are split apart by World War I. The aerial stunts are the draw in Howard Hughes’s oversized production.",
@@ -708,6 +761,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/the-big-trail_1930"],
     year: 1930,
+    ageRating: "TV-PG",
     country: "USA",
     description:
       "A wagon train crosses rivers and mountains in a widescreen western that gave John Wayne his first leading role.",
@@ -725,6 +779,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/the-big-house_1930"],
     year: 1930,
+    ageRating: "TV-PG",
     country: "USA",
     description:
       "A newcomer shares a cell with two hardened prisoners as their overcrowded prison heads toward a riot.",
@@ -742,6 +797,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/murder-1930"],
     year: 1930,
+    ageRating: "PG",
     country: "United Kingdom",
     description:
       "A juror in a murder trial doubts the guilty verdict and starts investigating for himself in an early Hitchcock sound film.",
@@ -759,6 +815,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/free-and-easy-1930-pdd26"],
     year: 1930,
+    ageRating: "TV-G",
     country: "USA",
     description:
       "Buster Keaton’s first talkie sends a small-town beauty queen and her hapless manager onto a Hollywood studio lot.",
@@ -776,6 +833,7 @@ const movies = [
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046435/00046435.mp4"],
     year: 1920,
+    ageRating: null,
     country: "USA",
     description:
       "A teacher travels north to raise money for a Black school. Oscar Micheaux’s surviving feature confronts the violence behind her story.",
@@ -793,6 +851,7 @@ const movies = [
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047382/00047382.mp4"],
     year: 1953,
+    ageRating: "TV-PG",
     country: "USA",
     description:
       "Two fishermen pick up a stranger and spend the rest of Ida Lupino’s tight desert noir looking for a chance to escape.",
@@ -810,6 +869,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/UnderWesternStars"],
     year: 1938,
+    ageRating: "TV-G",
     country: "USA",
     description:
       "Roy Rogers’s first starring role finds a singing cowboy taking his town’s water dispute all the way to Washington.",
@@ -827,6 +887,7 @@ const movies = [
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00063365/00063365.mp4"],
     year: 1929,
+    ageRating: null,
     country: "USA",
     description:
       "Blues singer Bessie Smith gives her only film performance in a two-reel drama built around the W. C. Handy song.",
@@ -835,6 +896,7 @@ const movies = [
     duration: 16,
     genres: ["Drama", "Music"],
     imageUrl: "/posters/st-louis-blues-1929.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
   {
@@ -844,6 +906,7 @@ const movies = [
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00068306/00068306.mp4"],
     year: 1936,
+    ageRating: "TV-G",
     country: "USA",
     description:
       "Popeye washes ashore on Sindbad’s island and has to fight his way through some of the Fleischer studio’s richest sets.",
@@ -861,6 +924,7 @@ const movies = [
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00009167/00009167.mp4"],
     year: 1945,
+    ageRating: null,
     country: "USA",
     description:
       "Frank Sinatra interrupts a recording session to talk to a group of boys about religious prejudice.",
@@ -878,6 +942,7 @@ const movies = [
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00021068/00021068.mp4"],
     year: 1939,
+    ageRating: null,
     country: "USA",
     description:
       "A family’s visit to the 1939 World’s Fair is a time capsule of how Americans were sold the future.",
@@ -886,6 +951,7 @@ const movies = [
     duration: 55,
     genres: ["Drama", "History"],
     imageUrl: "/posters/the-middleton-family.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -895,6 +961,7 @@ const movies = [
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045468/00045468.mp4"],
     year: 1956,
+    ageRating: null,
     country: "Puerto Rico",
     description:
       "A group of women in rural Puerto Rico organizes against the way their husbands treat them.",
@@ -903,6 +970,7 @@ const movies = [
     duration: 36,
     genres: ["Drama"],
     imageUrl: "/posters/modesta.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
   {
@@ -912,6 +980,7 @@ const movies = [
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02297907/02297907.mp4"],
     year: 1936,
+    ageRating: null,
     country: "USA",
     description:
       "A camera follows metal through a Chevrolet factory, from casting to a finished car on the assembly line.",
@@ -920,6 +989,7 @@ const movies = [
     duration: 32,
     genres: ["Documentary", "History"],
     imageUrl: "/posters/master-hands.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
   {
@@ -929,6 +999,7 @@ const movies = [
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00009301/00009301.mp4"],
     year: 1944,
+    ageRating: null,
     country: "USA",
     description:
       "William Wyler’s wartime documentary follows a B-17 crew through one more mission, filmed in color.",
@@ -946,6 +1017,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/0891_All_My_Babies_A_Midwifes_Own_Story_15_00_56_00"],
     year: 1953,
+    ageRating: null,
     country: "USA",
     description:
       "Georgia midwife Mary Francis Hill Coley cares for two families in a documentary originally made to train other midwives.",
@@ -954,6 +1026,7 @@ const movies = [
     duration: 54,
     genres: ["Documentary"],
     imageUrl: "/posters/all-my-babies.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -963,6 +1036,7 @@ const movies = [
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01836081/01836081.mp4"],
     year: 1951,
+    ageRating: null,
     country: "USA",
     description:
       "Bert the Turtle makes an unlikely mascot for an American civil-defense lesson from the early Cold War.",
@@ -980,6 +1054,7 @@ const movies = [
     watchProvider: ["Library of Congress"],
     watchUrl: ["https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02425201/02425201.mp4"],
     year: 1952,
+    ageRating: null,
     country: "USA",
     description:
       "An ethnographic film documents a Balinese performance of the kris dance and the trance that accompanies it.",
@@ -997,6 +1072,7 @@ const movies = [
     watchProvider: ["Blender"],
     watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/elephants-dream.mp4"],
     year: 2006,
+    ageRating: "8+",
     country: "Netherlands",
     description:
       "Two people explore a machine that seems to rearrange itself around them. Blender’s first open movie leaves its mysteries intact.",
@@ -1014,6 +1090,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/cosmos-laundromat-first-cycle.mp4"],
     year: 2015,
+    ageRating: "13+",
     country: "Netherlands",
     description:
       "A sheep on a desolate island meets a salesman with a device that can deliver an entirely different life.",
@@ -1031,6 +1108,7 @@ const movies = [
     watchProvider: ["Blender Studio"],
     watchUrl: ["https://studio.blender.org/projects/glass-half/"],
     year: 2015,
+    ageRating: "5+",
     country: "Netherlands",
     description:
       "Two art critics wander a gallery, argue about what they see and find each other harder to read than the paintings.",
@@ -1048,6 +1126,7 @@ const movies = [
     watchProvider: ["Blender Studio"],
     watchUrl: ["https://studio.blender.org/projects/coffee-run/"],
     year: 2020,
+    ageRating: "11+",
     country: "Netherlands",
     description:
       "A woman revisits the shared routines and abrupt changes of a relationship, with coffee running through the memories.",
@@ -1065,6 +1144,7 @@ const movies = [
     watchProvider: ["Blender Studio"],
     watchUrl: ["https://studio.blender.org/projects/charge/"],
     year: 2022,
+    ageRating: null,
     country: "Netherlands",
     description:
       "A man slips into a facility to steal a battery. The robots guarding it make this a very short heist with very high stakes.",
@@ -1082,6 +1162,7 @@ const movies = [
     watchProvider: ["Blender Studio"],
     watchUrl: ["https://studio.blender.org/projects/wing-it/"],
     year: 2023,
+    ageRating: "5+",
     country: "Netherlands",
     description:
       "A cat’s homebrew flight experiment goes sideways when a dog decides to help.",
@@ -1099,6 +1180,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/singularity.mp4"],
     year: 2026,
+    ageRating: "U",
     country: "Netherlands",
     description:
       "Blender Studio gives a space adventure the texture of a painting, with brushstrokes visible even as the camera moves.",
@@ -1116,6 +1198,7 @@ const movies = [
     watchProvider: ["Wikimedia Commons"],
     watchUrl: ["https://commons.wikimedia.org/wiki/File:Meridian%20UHD4k5994%20HDR%20P3PQ.webm"],
     year: 2016,
+    ageRating: "10+",
     country: "USA",
     description:
       "A veteran detective looks into the disappearance of his own officers and finds an answer with the logic of a nightmare.",
@@ -1124,6 +1207,7 @@ const movies = [
     duration: 12,
     genres: ["Mystery", "Thriller"],
     imageUrl: "/posters/meridian-2016.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
   {
@@ -1133,6 +1217,7 @@ const movies = [
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=LfxIfK8ThFc"],
     year: 1961,
+    ageRating: "15+",
     country: "South Korea",
     description:
       "In postwar Seoul, a clerk and his younger brother struggle to keep their family afloat.",
@@ -1141,6 +1226,7 @@ const movies = [
     duration: 107,
     genres: ["Drama"],
     imageUrl: "/posters/aimless-bullet-1961.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -1150,6 +1236,7 @@ const movies = [
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=UqqB0HUFmUU"],
     year: 1961,
+    ageRating: "15+",
     country: "South Korea",
     description:
       "A widowed coachman raises four children in a city that is moving on from horses.",
@@ -1158,6 +1245,7 @@ const movies = [
     duration: 97,
     genres: ["Drama"],
     imageUrl: "/posters/the-coachman-1961.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -1167,6 +1255,7 @@ const movies = [
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=F6wHkx_KeHY"],
     year: 1949,
+    ageRating: "All ages",
     country: "South Korea",
     description:
       "A boy living at a mountain temple hopes a visiting widow will give him a home.",
@@ -1175,6 +1264,7 @@ const movies = [
     duration: 78,
     genres: ["Drama"],
     imageUrl: "/posters/a-hometown-in-heart-1949.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -1184,6 +1274,7 @@ const movies = [
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=7yP3srFvhKs"],
     year: 1993,
+    ageRating: "14+",
     country: "Canada",
     description:
       "Alanis Obomsawin films from behind the barricades during the 1990 standoff over Kanien’kéhaka land in Quebec.",
@@ -1192,6 +1283,7 @@ const movies = [
     duration: 119,
     genres: ["Documentary", "History"],
     imageUrl: "/posters/kanehsatake-1993.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -1201,6 +1293,7 @@ const movies = [
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=dpjypnxnS4U"],
     year: 2003,
+    ageRating: "14+",
     country: "Canada",
     description:
       "An investigative documentary asks what happens when corporations gain the legal rights of people.",
@@ -1209,6 +1302,7 @@ const movies = [
     duration: 120,
     genres: ["Documentary"],
     imageUrl: "/posters/the-corporation-2003.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -1218,6 +1312,7 @@ const movies = [
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=RzTg7YXuy34"],
     year: 2008,
+    ageRating: "14+",
     country: "USA",
     description:
       "Nina Paley interweaves the story of Sita from the Ramayana, 1920s jazz, and her own breakup.",
@@ -1235,6 +1330,7 @@ const movies = [
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=mZTbGUGk7Rc"],
     year: 1956,
+    ageRating: null,
     country: "Azerbaijan",
     description:
       "In old Baku, two young lovers try to outwit the wealthy suitor who plans to marry Gülnaz.",
@@ -1243,6 +1339,7 @@ const movies = [
     duration: 89,
     genres: ["Comedy", "Music", "Romance"],
     imageUrl: "/posters/o-olmasin-bu-olsun-1956.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -1252,6 +1349,7 @@ const movies = [
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=KkVJYUDFsuU"],
     year: 1945,
+    ageRating: null,
     country: "Azerbaijan",
     description:
       "A young merchant disguises himself as a fabric peddler so he can meet a woman before agreeing to marry her.",
@@ -1260,6 +1358,7 @@ const movies = [
     duration: 85,
     genres: ["Comedy", "Music", "Romance"],
     imageUrl: "/posters/arsin-mal-alan-1945.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -1269,6 +1368,7 @@ const movies = [
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=hf2-8MRPGu8"],
     year: 1975,
+    ageRating: "13+",
     country: "Turkey",
     description:
       "A class of boarding-school pranksters meets its match in a new deputy headmaster.",
@@ -1277,6 +1377,7 @@ const movies = [
     duration: 85,
     genres: ["Comedy"],
     imageUrl: "/posters/hababam-sinifi-1975.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -1286,6 +1387,7 @@ const movies = [
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=ZvXzoYwm-GU"],
     year: 1976,
+    ageRating: "7+",
     country: "Turkey",
     description:
       "Two families feud over a valley, and one sends a servant to impersonate an Ottoman pasha.",
@@ -1294,6 +1396,7 @@ const movies = [
     duration: 86,
     genres: ["Comedy"],
     imageUrl: "/posters/tosun-pasa-1976.jpg",
+    aiGeneratedPoster: true,
     type: "movie",
   },
   {
@@ -1303,6 +1406,7 @@ const movies = [
     watchProvider: ["YouTube"],
     watchUrl: ["https://www.youtube.com/watch?v=bS5P_LAqiVg"],
     year: 2015,
+    ageRating: "15+",
     country: "Sweden",
     description:
       "A Miami cop punches his way through a time-travel adventure styled after 1980s action movies.",
@@ -1311,6 +1415,7 @@ const movies = [
     duration: 31,
     genres: ["Action", "Comedy", "Sci-fi"],
     imageUrl: "/posters/kung-fury-2015.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
   {
@@ -1320,6 +1425,7 @@ const movies = [
     watchProvider: ["Internet Archive"],
     watchUrl: ["https://archive.org/details/TheInternetsOwnBoyTheStoryOfAaronSwartz"],
     year: 2014,
+    ageRating: "14+",
     country: "USA",
     description:
       "A documentary about Aaron Swartz, the programmer and activist who fought for open access to information.",
@@ -1335,8 +1441,9 @@ const movies = [
     name: "096",
     isHosted: false,
     watchProvider: [],
-    watchUrl: [],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/096-SCP.webm"],
     year: 2020,
+    ageRating: "Mature audiences only",
     country: "USA",
     description:
       "A containment breach leaves investigators trying to understand how a dangerous creature escaped.",
@@ -1344,7 +1451,8 @@ const movies = [
       "After a creature known as SCP-096 escapes from a secret facility, an inspector questions the scientist involved in its containment. Their interview pieces together the events that led to the breach and examines the decisions that made it worse.",
     duration: 24,
     genres: ["Horror", "Sci-fi"],
-    imageUrl: "/cinema-seats.jpg",
+    imageUrl: "/posters/096-2020.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
   {
@@ -1352,8 +1460,9 @@ const movies = [
     name: "Hero",
     isHosted: false,
     watchProvider: [],
-    watchUrl: [],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/hero.webm"],
     year: 2018,
+    ageRating: "8+",
     country: "Netherlands",
     description:
       "A lone fighter takes on a hulking opponent in a hand-drawn steampunk world.",
@@ -1361,7 +1470,8 @@ const movies = [
       "A young fighter faces a much larger opponent in a rocky wasteland. The short moves from a quiet standoff into a fast fight, using hand-drawn characters and moving backgrounds built with Blender's Grease Pencil.",
     duration: 4,
     genres: ["Animation", "Action", "Fantasy"],
-    imageUrl: "/cinema-seats.jpg",
+    imageUrl: "/posters/hero-2018.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
   {
@@ -1369,8 +1479,9 @@ const movies = [
     name: "Pandora",
     isHosted: false,
     watchProvider: [],
-    watchUrl: [],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/pandora.webm"],
     year: 2014,
+    ageRating: null,
     country: "Australia",
     description:
       "A five-minute, hand-drawn animated short by Australian filmmaker Hugh Freeman.",
@@ -1378,7 +1489,8 @@ const movies = [
       "Hugh Freeman created Pandora as his final university project. The film uses 2D animation to tell its story through expressive character movement and a distinct visual style.",
     duration: 5,
     genres: ["Animation"],
-    imageUrl: "/cinema-seats.jpg",
+    imageUrl: "/posters/pandora-2014.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
   {
@@ -1386,8 +1498,9 @@ const movies = [
     name: "Tag Team",
     isHosted: false,
     watchProvider: [],
-    watchUrl: [],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/tag-team.webm"],
     year: 2024,
+    ageRating: null,
     country: "USA",
     description:
       "A group of young graffiti artists sets out to rescue a friend caught painting after dark.",
@@ -1395,7 +1508,8 @@ const movies = [
       "For DJ, Coby, and their crew, rooftops and alleyways are places to paint together. When the police catch one of them, the others have to turn a night of painting into a rescue. Joseph Jones mixes 2D and 3D animation to give the chase a comic-book feel.",
     duration: 7,
     genres: ["Animation", "Action", "Comedy"],
-    imageUrl: "/cinema-seats.jpg",
+    imageUrl: "/posters/tag-team-2024.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
   {
@@ -1403,8 +1517,9 @@ const movies = [
     name: "The Daily Dweebs",
     isHosted: false,
     watchProvider: [],
-    watchUrl: [],
+    watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/the-daily-dweebs.mp4"],
     year: 2017,
+    ageRating: "0+",
     country: "Netherlands",
     description:
       "A minute of comic mischief with Dixey, a dog living in 1950s suburbia.",
@@ -1412,7 +1527,8 @@ const movies = [
       "Blender Studio's animated pilot follows Dixey through a small suburban misadventure. His reactions do most of the storytelling, taking him through a rapid series of moods in about a minute.",
     duration: 1,
     genres: ["Animation", "Comedy"],
-    imageUrl: "/cinema-seats.jpg",
+    imageUrl: "/posters/the-daily-dweebs-2017.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
 ];

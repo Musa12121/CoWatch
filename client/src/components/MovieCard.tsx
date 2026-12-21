@@ -18,6 +18,7 @@ interface MovieCardProps {
   duration: number;
   genres: string[];
   imageUrl: string;
+  aiGeneratedPoster?: boolean;
   watchProvider: string[];
   watchUrl: string[];
   isHosted?: boolean;
@@ -32,6 +33,7 @@ function MovieCard({
   duration,
   genres,
   imageUrl,
+  aiGeneratedPoster,
   watchProvider,
   watchUrl,
   isHosted = false,
@@ -48,11 +50,18 @@ function MovieCard({
 
   return (
     <article className="flex gap-4 rounded-xl border border-default-border bg-catalog-card-background p-3 sm:flex-col transition-colors duration-200">
-      <img
-        src={imageUrl}
-        alt="movie-poster"
-        className="aspect-2/3 w-1/3 shrink-0 self-start rounded-lg object-cover sm:w-full"
-      />
+      <div className="w-1/3 shrink-0 self-start sm:w-full">
+        <img
+          src={imageUrl}
+          alt="movie-poster"
+          className="aspect-2/3 w-full rounded-lg object-cover"
+        />
+        {aiGeneratedPoster && (
+          <p className="mt-1 text-xs leading-4 text-page-text">
+            AI-generated artwork
+          </p>
+        )}
+      </div>
 
       <div className="grid grid-rows-[auto_auto_auto_1fr_auto_auto] flex-1 flex-col gap-2">
         <p className="text-xs text-catalog-movie-details">{year}</p>

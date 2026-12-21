@@ -1,9 +1,10 @@
 import { useEffect, useState, type SubmitEvent } from "react";
 import { useParams, Link } from "react-router";
-import { Link2, Copy, Armchair, CircleCheck,LoaderCircle } from "lucide-react";
+import { Link2, Copy, Armchair, CircleCheck, LoaderCircle } from "lucide-react";
 import movies from "../data/movies";
 import DeleteRoomButton from "../components/DeleteRoomButton";
 import LeaveRoomButton from "../components/LeaveRoomButton";
+import confetti from "canvas-confetti";
 
 type Member = {
   id: string;
@@ -101,6 +102,14 @@ export default function Lobby() {
       clearTimeout(timerId);
     };
   }, [roomId]);
+
+  const phase = room?.phase;
+
+  useEffect(() => {
+    if (phase === "result") {
+      confetti({ particleCount: 50 });
+    }
+  }, [phase]);
 
   function transferAdmin(memberId: string) {
     const token = sessionStorage.getItem(`memberToken-room-${roomId}`);
@@ -238,17 +247,17 @@ export default function Lobby() {
   }
 
   if (!room) {
-  return (
-    <div role="status" className="flex justify-center py-16">
-      <LoaderCircle
-        size={40}
-        className="animate-spin text-page-link"
-        aria-hidden="true"
-      />
-      <span className="sr-only">Loading room...</span>
-    </div>
-  );
-}
+    return (
+      <div role="status" className="flex justify-center py-16">
+        <LoaderCircle
+          size={40}
+          className="animate-spin text-page-link"
+          aria-hidden="true"
+        />
+        <span className="sr-only">Loading room...</span>
+      </div>
+    );
+  }
 
   const winningMovie = movies.find((movie) => movie.id === room.winnerMovieId);
   const movieUrl = winningMovie?.watchUrl[0];
@@ -343,7 +352,6 @@ export default function Lobby() {
 
         {room.phase === "suggesting" && (
           <section className="rounded-xl border border-default-border bg-home-card-background p-6 sm:p-8 lg:px-10 lg:py-14">
-            
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
               Suggest a movie
             </h2>
@@ -454,7 +462,9 @@ export default function Lobby() {
                       <button
                         type="button"
                         onClick={() => submitVote(suggestion.memberId)}
-                        disabled={pendingVoteId !== null || votedMemberId !== null}
+                        disabled={
+                          pendingVoteId !== null || votedMemberId !== null
+                        }
                         className={`mt-3 rounded-md px-4 py-2 text-sm font-semibold ${
                           isVotedPick
                             ? "bg-emerald-700 text-white dark:bg-emerald-300 dark:text-emerald-950"

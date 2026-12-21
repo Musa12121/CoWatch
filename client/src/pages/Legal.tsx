@@ -9,10 +9,10 @@ import {
 } from "../data/translations";
 
 const updatedDates = {
-  en: "November 24, 2026",
-  az: "24 noyabr 2026",
-  tr: "24 Kasım 2026",
-  ru: "24 ноября 2026",
+  en: "December 21, 2026",
+  az: "21 dekabr 2026",
+  tr: "21 Aralık 2026",
+  ru: "21 декабря 2026",
 };
 
 export default function Legal() {
@@ -29,7 +29,7 @@ export default function Legal() {
         </h1>
         <p className="text-sm text-description-text transition-colors duration-200">
           {legalLabels.updated}{" "}
-          <time dateTime="2026-11-24">{updatedDates[language]}</time>
+          <time dateTime="2026-12-21">{updatedDates[language]}</time>
         </p>
         <nav className="flex flex-wrap gap-4 text-sm">
           <a href="#terms" className="underline">
@@ -100,9 +100,9 @@ export default function Legal() {
         </div>
 
         <div className="flex flex-col gap-1">
-          <h3 className="font-semibold">{legalLabels.roomCookie}</h3>
+          <h3 className="font-semibold">{legalLabels.roomSession}</h3>
           <p className="leading-relaxed text-description-text">
-            {legalBodyLabels.roomCookie}
+            {legalBodyLabels.roomSession}
           </p>
         </div>
 

@@ -161,6 +161,7 @@ export default function Catalog() {
                 duration={movie.duration}
                 genres={movie.genres}
                 imageUrl={movie.imageUrl}
+                aiGeneratedPoster={movie.aiGeneratedPoster}
                 watchProvider={movie.watchProvider}
                 watchUrl={movie.watchUrl}
                 isHosted={movie.isHosted}

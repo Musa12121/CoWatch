@@ -39,11 +39,18 @@ export default function MovieDetails() {
       </Link>
 
       <article className="grid grid-cols-[2fr_3fr] gap-3 rounded-xl border border-default-border bg-catalog-card-background p-3 sm:gap-6 sm:p-6 md:grid-cols-[220px_1fr] lg:w-230">
-        <img
-          src={movie.imageUrl}
-          alt={`${movieTitle} poster`}
-          className="aspect-2/3 w-full rounded-lg object-cover"
-        />
+        <figure>
+          <img
+            src={movie.imageUrl}
+            alt={`${movieTitle} poster`}
+            className="aspect-2/3 w-full rounded-lg object-cover"
+          />
+          {movie.aiGeneratedPoster && (
+            <figcaption className="mt-1 text-xs leading-4 text-page-text">
+              AI-generated artwork
+            </figcaption>
+          )}
+        </figure>
 
         <div className="flex flex-col gap-3 sm:gap-4">
           <h1 className="font-editorial text-3xl leading-tight md:text-5xl">
@@ -53,6 +60,11 @@ export default function MovieDetails() {
           <p className="text-sm text-catalog-movie-details">
             <strong>{movieLabels.year}:</strong> {movie.year}
           </p>
+          {movie.ageRating && (
+            <p className="text-sm text-catalog-movie-details">
+              <strong>Age rating:</strong> {movie.ageRating}
+            </p>
+          )}
           <p className="text-sm text-catalog-movie-details">
             {movie.country
               .split(", ")
@@ -105,14 +117,14 @@ export default function MovieDetails() {
         <details className="mt-4 text-sm text-description-text">
           <summary className="cursor-pointer">Credits</summary>
           <div className="mt-2">
-  <a href={credit.source} className="underline">
-    {credit.creditedTo}
-  </a>
-  {" · "}
-  <a href={credit.licenseUrl} className="underline">
-    {credit.license}
-  </a>
-</div>
+            <a href={credit.source} className="underline">
+              {credit.creditedTo}
+            </a>
+            {" · "}
+            <a href={credit.licenseUrl} className="underline">
+              {credit.license}
+            </a>
+          </div>
         </details>
       )}
     </main>

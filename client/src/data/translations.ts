@@ -1,4 +1,4 @@
-import { type Language } from "../context/LanguageContext";
+﻿import { type Language } from "../context/LanguageContext";
 export const translations = {
     en: {
         home: "Home",
@@ -595,46 +595,58 @@ export const licensingTranslations = {
 export const posterCreditsTranslations = {
   en: {
     label: "Artwork attribution",
-    intro: "CoWatch’s illustrated posters were generated for this catalog. The list below gives the sources and licenses for the photos and artwork shown here.",
+    intro: "Some posters are AI-generated illustrations made for CoWatch. The credits below list the sources and licenses for third-party artwork.",
     publicDomain: "Public domain (U.S.)",
     changes: {
       cropped: "Cropped, color adjusted, and title added",
       photoCropped: "Photo cropped with title added",
       framed: "Framed to fit",
       displayCrop: "Cropped for display",
+      croppedAndFramed: "Cropped and framed for this cover",
+      filmStillFramed: "Film still cropped and framed for this cover",
+      resized: "Resized",
     },
   },
   az: {
     label: "İllüstrasiya mənbələri",
-    intro: "CoWatch-un illüstrasiyalı posterləri bu kataloq üçün hazırlanıb. Aşağıdakı siyahıda burada göstərilən fotoşəkil və təsvirlərin mənbələri və lisenziyaları qeyd olunub.",
+    intro: "Bəzi posterlər CoWatch üçün süni intellektlə hazırlanmış illüstrasiyalardır. Aşağıdakı siyahıda üçüncü tərəflərə aid təsvirlərin mənbələri və lisenziyaları göstərilir.",
     publicDomain: "İctimai mülkiyyət (ABŞ)",
     changes: {
       cropped: "Kəsilib, rənglər tənzimlənib və başlıq əlavə olunub",
       photoCropped: "Foto kəsilib və başlıq əlavə olunub",
       framed: "Çərçivəyə uyğunlaşdırılıb",
       displayCrop: "Göstərilmək üçün kəsilib",
+      croppedAndFramed: "Bu poster üçün kəsilib və çərçivəyə salınıb",
+      filmStillFramed: "Film kadrı bu poster üçün kəsilib və çərçivəyə salınıb",
+      resized: "Ölçüsü dəyişdirilib",
     },
   },
   tr: {
     label: "Görsel kaynakları",
-    intro: "CoWatch’un illüstrasyonlu afişleri bu katalog için oluşturuldu. Aşağıdaki listede burada gösterilen fotoğraf ve görsellerin kaynakları ve lisansları yer alır.",
+    intro: "Bazı afişler CoWatch için yapay zekâyla oluşturulan illüstrasyonlardır. Aşağıdaki listede üçüncü taraflara ait görsellerin kaynakları ve lisansları yer alır.",
     publicDomain: "Kamu malı (ABD)",
     changes: {
       cropped: "Kırpıldı, renkleri ayarlandı ve başlık eklendi",
       photoCropped: "Fotoğraf kırpıldı ve başlık eklendi",
       framed: "Çerçeveye uyarlandı",
       displayCrop: "Gösterim için kırpıldı",
+      croppedAndFramed: "Bu afiş için kırpıldı ve çerçevelendi",
+      filmStillFramed: "Film karesi bu afiş için kırpıldı ve çerçevelendi",
+      resized: "Yeniden boyutlandırıldı",
     },
   },
   ru: {
     label: "Авторы иллюстраций",
-    intro: "Иллюстрированные постеры CoWatch созданы для этого каталога. В списке ниже указаны источники и лицензии представленных фотографий и иллюстраций.",
+    intro: "Часть постеров — иллюстрации, созданные для CoWatch с помощью ИИ. Ниже указаны источники и лицензии сторонних изображений.",
     publicDomain: "Общественное достояние (США)",
     changes: {
       cropped: "Изображение обрезано, цвет скорректирован, добавлено название",
       photoCropped: "Фото обрезано, добавлено название",
       framed: "Подогнано под рамку",
       displayCrop: "Обрезано при отображении",
+      croppedAndFramed: "Обрезано и оформлено для этого постера",
+      filmStillFramed: "Кадр из фильма обрезан и оформлен для этого постера",
+      resized: "Размер изменён",
     },
   },
 };
@@ -649,7 +661,7 @@ export const legalHeadings = {
     filmRights: "Film and artwork rights",
     filmLicensing: "Film licensing",
     roomInfo: "Room information",
-    roomCookie: "Room cookie",
+    roomSession: "Room session",
     hosting: "Hosting and video requests",
     retention: "How long room data stays",
   },
@@ -662,7 +674,7 @@ export const legalHeadings = {
     filmRights: "Film və təsvir hüquqları",
     filmLicensing: "Film lisenziyaları",
     roomInfo: "Otaq məlumatları",
-    roomCookie: "Otaq kukisi",
+    roomSession: "Otaq sessiyası",
     hosting: "Hostinq və video sorğuları",
     retention: "Otaq məlumatlarının saxlanma müddəti",
   },
@@ -675,7 +687,7 @@ export const legalHeadings = {
     filmRights: "Film ve görsel hakları",
     filmLicensing: "Film lisansları",
     roomInfo: "Oda bilgileri",
-    roomCookie: "Oda çerezi",
+    roomSession: "Oda oturumu",
     hosting: "Barındırma ve video istekleri",
     retention: "Oda verilerinin saklama süresi",
   },
@@ -688,7 +700,7 @@ export const legalHeadings = {
     filmRights: "Права на фильмы и изображения",
     filmLicensing: "Лицензии фильмов",
     roomInfo: "Данные комнаты",
-    roomCookie: "Файл cookie комнаты",
+    roomSession: "Сессия комнаты",
     hosting: "Хостинг и запросы видео",
     retention: "Срок хранения данных комнаты",
   },
@@ -704,14 +716,14 @@ export const legalBody = {
       "Film and image rights belong to their respective rights holders. Follow the license for the edition you use. Copyright status can vary by country and by edition. Film availability may change.",
     roomInfo:
       "To run the room, CoWatch stores the room name, group size, member nicknames and roles, film picks, votes, and the shared playback position. Anyone with the invite can see the room name, creator’s nickname, and how full the room is. Members see each other’s nicknames. Picks and their authors become visible when voting opens, and vote totals appear in the results.",
-    roomCookie:
-      "When you create or join a room, CoWatch sets a cookie with a random identifier to remember your seat. The app stores that identifier with your room membership. The cookie can last up to one year. Clearing it removes that browser’s access to the seat.",
+    roomSession:
+      "When you create or join a room, CoWatch saves a room token in your browser tab’s session storage. The token remembers your place when you refresh the page. Closing the tab usually clears the token.",
     hosting:
       "Vercel serves the website and a hosted database stores room information. When your browser loads a film, it requests the video directly from its media host. These providers may process connection details such as your IP address and browser information to deliver and operate their services.",
     retention:
       "Rooms stay in the app database until an admin deletes them. Admins can remove guests from a room. Deleting the room removes its members, picks, votes, and playback state from the app database. Hosting logs and backups may follow separate retention schedules.",
     contact:
-      "Use these contacts for questions, requests about your room data, or film and artwork rights concerns. For a rights report, include the title and the catalog page.",
+      "I did not publish my first name, surname, or father's name for security and privacy reasons. Use these contacts for questions, requests about your room data, or film and artwork rights concerns. For a rights report, include the title and the catalog page.",
   },
   az: {
     usingRooms:
@@ -722,14 +734,14 @@ export const legalBody = {
       "Film və təsvir hüquqları müvafiq hüquq sahiblərinə məxsusdur. İstifadə etdiyiniz versiyanın lisenziyasına əməl edin. Müəllif hüquqlarının statusu ölkəyə və versiyaya görə dəyişə bilər. Filmlərin əlçatanlığı dəyişə bilər.",
     roomInfo:
       "Otağın işləməsi üçün CoWatch otağın adını, qrup ölçüsünü, iştirakçıların ləqəblərini və rollarını, film təkliflərini, səsləri və birgə baxış mövqeyini saxlayır. Dəvəti olan hər kəs otağın adını, yaradıcısının ləqəbini və otaqda neçə yerin dolu olduğunu görə bilər. İştirakçılar bir-birinin ləqəbini görür. Səsvermə başlayanda təkliflər və onları verənlər görünür, səs sayı isə nəticələrdə göstərilir.",
-    roomCookie:
-      "Otaq yaradanda və ya ona qoşulanda CoWatch yerinizi yadda saxlamaq üçün təsadüfi identifikator olan kuki yaradır. Tətbiq bu identifikatoru otaq üzvlüyünüzlə birlikdə saxlayır. Kuki bir ilədək qala bilər. Onu silsəniz, həmin brauzerdən yerinizə giriş itiriləcək.",
+    roomSession:
+      "Otaq yaradanda və ya otağa qoşulanda CoWatch otaq tokenini brauzer vərəqinizin sessiya yaddaşında saxlayır. Səhifəni yeniləyəndə bu token otaqdakı yerinizi yadda saxlayır. Vərəqi bağlayanda token adətən silinir.",
     hosting:
       "Sayt Vercel-də yerləşdirilir, otaq məlumatları isə hostinqdəki verilənlər bazasında saxlanılır. Brauzeriniz filmi açanda videonu birbaşa media hostinqindən soruşur. Bu xidmət təminatçıları xidmətlərini göstərmək və işlətmək üçün IP ünvanınız və brauzer məlumatlarınız kimi bağlantı məlumatlarını emal edə bilər.",
     retention:
       "Admin silənə qədər otaqlar tətbiqin verilənlər bazasında qalır. Adminlər qonaqları otaqdan çıxara bilər. Otaq silinəndə iştirakçılar, təkliflər, səslər və baxış vəziyyəti tətbiqin bazasından silinir. Hostinq jurnalları və ehtiyat nüsxələr üçün başqa saxlanma müddətləri tətbiq oluna bilər.",
     contact:
-      "Suallar, otaq məlumatları ilə bağlı müraciətlər və ya film və təsvir hüquqları barədə bildirişlər üçün bu əlaqə vasitələrindən istifadə edin. Hüquq bildirişində əsərin adını və kataloq səhifəsini göstərin.",
+      "Təhlükəsizlik və məxfilik səbəblərinə görə adımı, soyadımı və atamın adını dərc etməmişəm. Suallar, otaq məlumatları ilə bağlı müraciətlər və ya film və təsvir hüquqları barədə bildirişlər üçün bu əlaqə vasitələrindən istifadə edin. Hüquq bildirişində əsərin adını və kataloq səhifəsini göstərin.",
   },
   tr: {
     usingRooms:
@@ -740,14 +752,14 @@ export const legalBody = {
       "Film ve görsel hakları ilgili hak sahiplerine aittir. Kullandığınız sürümün lisansına uyun. Telif durumu ülkeye ve sürüme göre değişebilir. Filmlerin erişilebilirliği değişebilir.",
     roomInfo:
       "Odanın çalışması için CoWatch oda adını, grup büyüklüğünü, katılımcıların takma adlarını ve rollerini, film önerilerini, oyları ve ortak oynatma konumunu saklar. Daveti olan herkes oda adını, kurucunun takma adını ve doluluk durumunu görebilir. Katılımcılar birbirlerinin takma adlarını görür. Oylama açıldığında öneriler ve önerenler görünür, oy sayıları sonuçlarda yer alır.",
-    roomCookie:
-      "Bir oda oluşturduğunuzda veya odaya katıldığınızda CoWatch yerinizi hatırlamak için rastgele bir kimlik içeren çerez ayarlar. Uygulama bu kimliği oda üyeliğinizle birlikte saklar. Çerez bir yıla kadar kalabilir. Çerezi silerseniz o tarayıcıdaki yerinize erişiminizi kaybedersiniz.",
+    roomSession:
+      "Bir oda oluşturduğunuzda veya bir odaya katıldığınızda CoWatch oda erişim anahtarını tarayıcı sekmenizin oturum belleğinde saklar. Sayfayı yenilediğinizde bu anahtar odadaki yerinizi hatırlar. Sekmeyi kapattığınızda anahtar genellikle silinir.",
     hosting:
       "Web sitesi Vercel’de barındırılır ve oda bilgileri barındırılan bir veritabanında saklanır. Tarayıcınız film yüklediğinde videoyu doğrudan medya sunucusundan ister. Bu sağlayıcılar hizmetlerini sunmak ve çalıştırmak için IP adresiniz ve tarayıcı bilgileriniz gibi bağlantı bilgilerini işleyebilir.",
     retention:
       "Odalar bir yönetici silene kadar uygulama veritabanında kalır. Yöneticiler konukları odadan çıkarabilir. Odanın silinmesi katılımcılarını, önerilerini, oylarını ve oynatma durumunu uygulama veritabanından kaldırır. Barındırma günlükleri ve yedekler için farklı saklama süreleri geçerli olabilir.",
     contact:
-      "Sorular, oda verilerinize ilişkin talepler veya film ve görsel haklarıyla ilgili bildirimler için bu iletişim bilgilerini kullanın. Hak bildirimine yapımın adını ve katalog sayfasını ekleyin.",
+      "Güvenlik ve gizlilik nedeniyle adımı, soyadımı ve baba adımı yayımlamadım. Sorular, oda verilerinize ilişkin talepler veya film ve görsel haklarıyla ilgili bildirimler için bu iletişim bilgilerini kullanın. Hak bildirimine yapımın adını ve katalog sayfasını ekleyin.",
   },
   ru: {
     usingRooms:
@@ -758,14 +770,14 @@ export const legalBody = {
       "Права на фильмы и изображения принадлежат соответствующим правообладателям. Соблюдайте условия лицензии используемой версии. Правовой статус может зависеть от страны и версии. Доступность фильмов может меняться.",
     roomInfo:
       "Для работы комнаты CoWatch хранит название, размер группы, никнеймы и роли участников, предложения фильмов, голоса и текущую позицию воспроизведения. Любой, у кого есть приглашение, видит название комнаты, никнейм создателя и число занятых мест. Участники видят никнеймы друг друга. Предложения и их авторы становятся видны после начала голосования, а итоги голосования отображаются в результатах.",
-    roomCookie:
-      "При создании комнаты или входе в неё CoWatch устанавливает файл cookie со случайным идентификатором, чтобы запомнить ваше место. Приложение хранит идентификатор вместе с данными вашего участия. Cookie может действовать до одного года. При его удалении этот браузер потеряет доступ к вашему месту.",
+    roomSession:
+      "Когда вы создаёте комнату или присоединяетесь к ней, CoWatch сохраняет токен доступа в хранилище сессии вкладки браузера. Токен сохраняет ваше место в комнате при обновлении страницы. При закрытии вкладки токен обычно удаляется.",
     hosting:
       "Vercel размещает сайт, а данные комнат хранятся в облачной базе данных. При загрузке фильма браузер запрашивает видео напрямую у его хостинга. Эти поставщики могут обрабатывать сведения о подключении, такие как IP-адрес и сведения о браузере, чтобы предоставлять услуги и поддерживать их работу.",
     retention:
       "Комнаты хранятся в базе приложения, пока админ их не удалит. Админы могут удалять гостей из комнаты. При удалении комнаты из базы удаляются данные участников, предложения, голоса и состояние воспроизведения. Для журналов хостинга и резервных копий могут действовать другие сроки хранения.",
     contact:
-      "По этим контактам можно задать вопрос, направить запрос о данных комнаты или сообщить о нарушении прав на фильм или изображение. В сообщении укажите название и страницу каталога.",
+      "Я не публикую своё имя, фамилию и отчество из соображений безопасности и конфиденциальности. По этим контактам можно задать вопрос, направить запрос о данных комнаты или сообщить о нарушении прав на фильм или изображение. В сообщении укажите название и страницу каталога.",
   },
 };
 
