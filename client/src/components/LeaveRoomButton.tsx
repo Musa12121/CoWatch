@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useNavigate } from "react-router";
+import { LanguageContext } from "../context/LanguageContext";
+import { lobbyTranslations, roomActionTranslations } from "../data/translations";
 
 type LeaveRoomButtonProps = {
   roomId: string;
@@ -13,12 +15,14 @@ export default function LeaveRoomButton({
   const navigate = useNavigate();
   const [leaving, setLeaving] = useState(false);
   const [error, setError] = useState("");
+  const { language } = useContext(LanguageContext)!;
+  const text = roomActionTranslations[language];
 
   function leaveRoom() {
     const token = sessionStorage.getItem(`memberToken-room-${roomId}`);
 
     if (!token) {
-      setError("Your room session is missing.");
+      setError(lobbyTranslations[language].missingRoomSession);
       return;
     }
 
@@ -49,12 +53,12 @@ export default function LeaveRoomButton({
         disabled={isAdmin || leaving}
         className="w-full rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 transition enabled:hover:bg-red-100 enabled:active:scale-95 disabled:opacity-50 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300 dark:enabled:hover:bg-red-950/70"
       >
-        {leaving ? "Leaving..." : "Leave Room"}
+        {leaving ? text.leavingRoom : text.leaveRoom}
       </button>
 
       {isAdmin && (
         <p className="mt-2 text-sm text-description-text">
-          Transfer admin status before leaving.
+          {text.transferAdminBeforeLeaving}
         </p>
       )}
 

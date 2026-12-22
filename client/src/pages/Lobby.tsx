@@ -1,10 +1,12 @@
-import { useEffect, useState, type SubmitEvent } from "react";
+import { useEffect, useState, useContext, type SubmitEvent } from "react";
 import { useParams, Link } from "react-router";
 import { Link2, Copy, Armchair, CircleCheck, LoaderCircle } from "lucide-react";
 import movies from "../data/movies";
 import DeleteRoomButton from "../components/DeleteRoomButton";
 import LeaveRoomButton from "../components/LeaveRoomButton";
 import confetti from "canvas-confetti";
+import { LanguageContext } from "../context/LanguageContext";
+import { lobbyTranslations } from "../data/translations";
 
 type Member = {
   id: string;
@@ -33,12 +35,7 @@ type Suggestion = {
   isOwnPick: boolean;
 };
 
-const roomSteps = [
-  { phase: "waiting", label: "Lobby" },
-  { phase: "suggesting", label: "Suggestions" },
-  { phase: "voting", label: "Voting" },
-  { phase: "result", label: "Result" },
-];
+const roomSteps = ["waiting", "suggesting", "voting", "result"] as const;
 
 const suggestionMovies = movies.filter((movie) => movie.isHosted);
 
@@ -59,6 +56,8 @@ export default function Lobby() {
   const [kickError, setKickError] = useState("");
   const [kickingMemberId, setKickingMemberId] = useState<string | null>(null);
   const loadingKick = kickingMemberId !== null;
+  const { language } = useContext(LanguageContext)!;
+  const text = lobbyTranslations[language];
 
   useEffect(() => {
     let active = true;
@@ -135,7 +134,7 @@ export default function Lobby() {
         if (data.message) throw new Error(data.message);
       })
       .catch((error) => {
-        setTransferError(error.message ?? "Could not transfer admin access.");
+        setTransferError(error.message ?? text.transferAdminFailed);
       })
       .finally(() => setLoadingAdminTransfer(false));
   }
@@ -144,7 +143,7 @@ export default function Lobby() {
     const token = sessionStorage.getItem(`memberToken-room-${roomId}`);
 
     if (!token) {
-      setKickError("Your room session is missing.");
+      setKickError(text.missingRoomSession);
       return;
     }
 
@@ -181,7 +180,7 @@ export default function Lobby() {
     const token = sessionStorage.getItem(`memberToken-room-${roomId}`);
 
     if (!token) {
-      setPickError("Join the room before submitting a pick.");
+      setPickError(text.joinBeforeSubmittingPick);
       return;
     }
 
@@ -211,7 +210,7 @@ export default function Lobby() {
     const token = sessionStorage.getItem(`memberToken-room-${roomId}`);
 
     if (!token) {
-      setVoteError("Join the room before voting.");
+      setVoteError(text.joinBeforeVoting);
       return;
     }
 
@@ -254,7 +253,7 @@ export default function Lobby() {
           className="animate-spin text-page-link"
           aria-hidden="true"
         />
-        <span className="sr-only">Loading room...</span>
+        <span className="sr-only">{text.loadingRoom}</span>
       </div>
     );
   }
@@ -263,7 +262,7 @@ export default function Lobby() {
   const movieUrl = winningMovie?.watchUrl[0];
 
   const currentMember = room.members.find((member) => member.isYou);
-  if (!currentMember) return <p>You need to join this room.</p>;
+  if (!currentMember) return <p>{text.joinThisRoom}</p>;
 
   const admin = room?.members.find((member) => member.isAdmin);
 
@@ -276,15 +275,15 @@ export default function Lobby() {
         {room.name}
       </h1>
       <ol
-        aria-label="Room progress"
+        aria-label={text.roomProgress}
         className="mt-6 flex flex-wrap gap-x-10 gap-y-3 border-b border-default-border pb-5 text-sm"
       >
         {roomSteps.map((step, index) => {
-          const isActive = room.phase === step.phase;
+          const isActive = room.phase === step;
 
           return (
             <li
-              key={step.phase}
+              key={step}
               aria-current={isActive ? "step" : undefined}
               className={`flex items-center gap-2 ${
                 isActive ? "text-page-link" : "text-description-text"
@@ -300,7 +299,7 @@ export default function Lobby() {
                 {index + 1}
               </span>
 
-              {step.label}
+              {text.steps[step]}
             </li>
           );
         })}
@@ -314,19 +313,18 @@ export default function Lobby() {
             </div>
 
             <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[42px]">
-              Invite your crew
+              {text.inviteTitle}
             </h2>
 
             <p className="mt-2 text-description-text">
-              Share this link with your friends. Suggestions open as soon as
-              everyone joins.
+              {text.inviteDescription}
             </p>
 
             <label
               htmlFor="invite-link"
               className="mt-7 mb-2 block text-sm font-semibold"
             >
-              Invitation link
+              {text.invitationLink}
             </label>
 
             <div className="flex flex-col gap-2 sm:flex-row">
@@ -344,7 +342,7 @@ export default function Lobby() {
                 className="inline-flex h-11.5 shrink-0 items-center justify-center gap-2 rounded-md border border-navbar-control-border bg-navbar-control-background px-3.5 text-sm font-semibold hover:bg-catalog-selected-tab-background"
               >
                 <Copy size={17} aria-hidden="true" />
-                {copied ? "Copied" : "Copy Link"}
+                {copied ? text.copied : text.copyLink}
               </button>
             </div>
           </section>
@@ -353,7 +351,7 @@ export default function Lobby() {
         {room.phase === "suggesting" && (
           <section className="rounded-xl border border-default-border bg-home-card-background p-6 sm:p-8 lg:px-10 lg:py-14">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Suggest a movie
+              {text.suggestMovie}
             </h2>
             {currentMember?.hasSuggested && (
               <div
@@ -366,9 +364,9 @@ export default function Lobby() {
                   aria-hidden="true"
                 />
                 <div>
-                  <strong>Suggestion submitted</strong>
+                  <strong>{text.suggestionSubmitted}</strong>
                   <p className="mt-1 text-sm text-[#315c43] dark:text-[#b3c2b8]">
-                    Waiting for others to suggest a movie...
+                    {text.waitingForSuggestions}
                   </p>
                 </div>
               </div>
@@ -377,11 +375,11 @@ export default function Lobby() {
             {!currentMember?.hasSuggested && (
               <>
                 <p className="mt-2 text-description-text">
-                  Choose one movie. Your pick stays secret until voting starts.
+                  {text.suggestionInstructions}
                 </p>
                 <form className="mt-8 grid gap-5" onSubmit={submitPick}>
                   <label className="grid gap-2 text-sm font-semibold">
-                    Movie
+                    {text.movie}
                     <select
                       name="movieId"
                       className="room-input"
@@ -389,7 +387,7 @@ export default function Lobby() {
                       required
                     >
                       <option value="" disabled>
-                        Choose a movie
+                        {text.chooseMovie}
                       </option>
                       {suggestionMovies.map((movie) => (
                         <option key={movie.id} value={movie.id}>
@@ -410,7 +408,7 @@ export default function Lobby() {
                     className="justify-self-start rounded-md bg-main-button-background px-4 py-3 text-sm font-semibold text-main-button-text in-button-text transition-all enabled:hover:bg-main-button-background/85 enabled:hover:scale-[1.02] disabled:opacity-70 enabled:active:scale-95"
                     disabled={loading}
                   >
-                    {loading ? "Submitting pick..." : "Submit pick"}
+                    {loading ? text.submittingPick : text.submitPick}
                   </button>
                 </form>
               </>
@@ -421,7 +419,7 @@ export default function Lobby() {
         {room.phase === "voting" && (
           <section className="rounded-xl border border-default-border bg-home-card-background p-6 sm:p-8 lg:p-10">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Vote for a movie
+              {text.voteForMovie}
             </h2>
             {voteError && (
               <p role="alert" className="mt-2 text-red-500">
@@ -451,11 +449,11 @@ export default function Lobby() {
                       {suggestedMovie.name}
                     </h3>
                     <p className="mt-1 text-sm text-description-text">
-                      Suggested by {suggestion.nickname}
+                      {text.suggestedBy} {suggestion.nickname}{" "}
                     </p>
                     {suggestion.isOwnPick && (
                       <p className="mt-2 text-sm font-semibold text-page-link">
-                        Your pick
+                        {text.yourPick}
                       </p>
                     )}
                     {!suggestion.isOwnPick && (
@@ -472,10 +470,10 @@ export default function Lobby() {
                         }`}
                       >
                         {isVotedPick
-                          ? "Voted"
+                          ? text.voted
                           : pendingVoteId === suggestion.memberId
-                            ? "Voting..."
-                            : "Vote"}{" "}
+                            ? text.submittingVote
+                            : text.vote}{" "}
                       </button>
                     )}
                   </li>
@@ -488,7 +486,7 @@ export default function Lobby() {
         {room.phase === "result" && (
           <section className="rounded-xl border border-default-border bg-home-card-background p-6 sm:p-8">
             <p className="text-sm font-semibold text-page-link">
-              Tonight’s winner
+              {text.winner}
             </p>
             <h2 className="mt-2 text-3xl font-bold">{winningMovie?.name}</h2>
             {movieUrl && (
@@ -496,7 +494,7 @@ export default function Lobby() {
                 to={`/room/${room.roomId}/watch`}
                 className="mt-4 inline-block rounded-md bg-main-button-background px-4 py-2 font-semibold text-main-button-text"
               >
-                Start watching
+                {text.startWatching}
               </Link>
             )}
           </section>
@@ -505,10 +503,10 @@ export default function Lobby() {
         <aside className="rounded-xl border border-default-border bg-home-card-background p-6">
           <h2 className="flex items-center gap-2 text-xl font-semibold">
             <Armchair size={20} className="text-page-link" aria-hidden="true" />
-            Your crew
+            {text.crew}
           </h2>
           <p className="mt-3 text-sm text-description-text">
-            {room.members.length}/{room.capacity} members joined
+            {room.members.length}/{room.capacity} {text.membersJoined}
           </p>
 
           <div
@@ -538,12 +536,12 @@ export default function Lobby() {
                     {member.nickname}{" "}
                     {member.isYou && (
                       <small className="ml-1 text-description-text">
-                        (you)
+                        ({text.you})
                       </small>
                     )}
                   </strong>
 
-                  {member.isAdmin && <span> · Admin</span>}
+                  {member.isAdmin && <span> · {text.admin}</span>}
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -552,7 +550,7 @@ export default function Lobby() {
                       size={16}
                       className="ml-1 text-emerald-700 dark:text-emerald-300"
                       role="img"
-                      aria-label="Suggestion submitted"
+                      aria-label={text.suggestionSubmitted}
                     />
                   )}
 
@@ -564,7 +562,7 @@ export default function Lobby() {
                         onClick={() => transferAdmin(member.id)}
                         className="rounded-md border border-navbar-control-border px-3 py-2 font-semibold text-page-link hover:bg-navbar-control-background disabled:opacity-50"
                       >
-                        Make admin
+                        {text.makeAdmin}
                       </button>
                       <button
                         type="button"
@@ -572,7 +570,9 @@ export default function Lobby() {
                         onClick={() => kickMember(member.id)}
                         className="rounded-md border border-navbar-control-border px-3 py-2 text-red-600 transition-colors enabled:hover:bg-red-500/10 disabled:opacity-50"
                       >
-                        {kickingMemberId === member.id ? "Kicking..." : "Kick"}
+                        {kickingMemberId === member.id
+                          ? text.kicking
+                          : text.kick}
                       </button>
                     </>
                   )}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import {
   LoaderCircle,
@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import movies from "../data/movies";
 import { filmCredits } from "../data/movieCredits";
+import { LanguageContext } from "../context/LanguageContext";
+import { lobbyTranslations, watchRoomTranslations } from "../data/translations";
 
 type WatchRoom = {
   name: string;
@@ -65,6 +67,8 @@ export default function WatchRoomPage() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const requestedTime = useRef<number | null>(null);
   const waitingForJumpResult = useRef(false);
+  const { language } = useContext(LanguageContext)!;
+  const text = watchRoomTranslations[language];
 
   if (roomId !== previousRoomId) {
     setPreviousRoomId(roomId);
@@ -155,10 +159,10 @@ export default function WatchRoomPage() {
     if (video.paused) {
       video.play().catch((error) => {
         if (error.name !== "AbortError")
-          setError("Could not resume the movie.");
+          setError(text.resumeFailed);
       });
     }
-  }, [room, currentMember, hasStarted]);
+  }, [room, currentMember, hasStarted, text.resumeFailed]);
 
   if (loading) {
     return (
@@ -173,10 +177,10 @@ export default function WatchRoomPage() {
   }
 
   if (!loading && !room)
-    return <p role="alert">{error || "Room unavailable."}</p>;
+    return <p role="alert">{error || text.roomUnavailable}</p>;
 
   if (!currentMember) {
-    return <p>Join this room before watching.</p>;
+    return <p>{text.joinBeforeWatching}</p>;
   }
 
   const winnerMovie = movies.find((movie) => movie.id === room?.winnerMovieId);
@@ -184,7 +188,7 @@ export default function WatchRoomPage() {
   const movieUrl = winnerMovie?.watchUrl[0];
 
   if (!movieUrl) {
-    return <p>The room has no movie to watch yet.</p>;
+    return <p>{text.noMovieYet}</p>;
   }
 
   function savePlayback(isPlaying: boolean, playbackPosition: number) {
@@ -192,7 +196,7 @@ export default function WatchRoomPage() {
 
     const token = sessionStorage.getItem("memberToken-room-" + roomId);
     if (!token) {
-      setError("Your room session is missing.");
+      setError(lobbyTranslations[language].missingRoomSession);
       return;
     }
 
@@ -225,7 +229,7 @@ export default function WatchRoomPage() {
     video
       .play()
       .then(() => savePlayback(true, video.currentTime))
-      .catch(() => setError("Could not play the movie."));
+      .catch(() => setError(text.playFailed));
   }
 
   const jumpRequest = room?.jumpRequest;
@@ -299,7 +303,7 @@ export default function WatchRoomPage() {
         await player!.requestFullscreen();
       }
     } catch {
-      setError("Could not change fullscreen mode.");
+      setError(text.fullscreenFailed);
     }
   }
 
@@ -326,13 +330,13 @@ export default function WatchRoomPage() {
         to={`/room/${roomId}`}
         className="inline-block rounded-md border border-navbar-control-border bg-navbar-control-background px-5 py-3 text-sm font-semibold"
       >
-        Back to room
+        {text.backToRoom}
       </Link>
 
       <h1 className="mt-5 font-editorial text-4xl leading-tight sm:text-6xl">
         {winnerMovie.name}
       </h1>
-      <p className="mt-1 text-description-text">Room: {room?.name}</p>
+      <p className="mt-1 text-description-text">{text.room}: {room?.name}</p>
 
       <div
         className="relative mt-6 aspect-video overflow-hidden rounded-lg border border-default-border bg-black [&:fullscreen]:border-0 [&:fullscreen]:rounded-none"
@@ -370,7 +374,7 @@ export default function WatchRoomPage() {
         {(currentMember.isAdmin || !hasStarted) && (
           <button
             type="button"
-            aria-label={isVideoPlaying ? "Pause movie" : "Play movie"}
+            aria-label={isVideoPlaying ? text.pauseMovie : text.playMovie}
             onClick={togglePlayback}
             disabled={Boolean(jumpRequest)}
             className="absolute inset-0 grid w-full cursor-pointer place-items-center disabled:cursor-default"
@@ -393,7 +397,7 @@ export default function WatchRoomPage() {
               {hasStarted && (
                 <button
                   type="button"
-                  aria-label={isVideoPlaying ? "Pause movie" : "Play movie"}
+                  aria-label={isVideoPlaying ? text.pauseMovie : text.playMovie}
                   onClick={togglePlayback}
                   disabled={Boolean(jumpRequest)}
                   className="grid size-9 place-items-center rounded hover:bg-white/15 disabled:opacity-50"
@@ -408,7 +412,7 @@ export default function WatchRoomPage() {
 
               <input
                 type="range"
-                aria-label="Request a jump"
+                aria-label={text.requestJump}
                 min={0}
                 max={duration}
                 step={0.1}
@@ -429,7 +433,7 @@ export default function WatchRoomPage() {
                 <VolumeIcon size={18} aria-hidden="true" />
                 <input
                   type="range"
-                  aria-label="Volume"
+                  aria-label={text.volume}
                   min={0}
                   max={1}
                   step={0.05}
@@ -444,7 +448,7 @@ export default function WatchRoomPage() {
 
               <button
                 type="button"
-                aria-label="Toggle fullscreen"
+                aria-label={text.toggleFullscreen}
                 onClick={toggleFullscreen}
                 className="grid size-9 place-items-center rounded hover:bg-white/15"
               >
@@ -459,7 +463,7 @@ export default function WatchRoomPage() {
         <div role="status">
           {jumpRequest && (
             <p className="mt-4 rounded-lg border border-default-border bg-home-card-background px-4 py-3 text-sm text-description-text">
-              Jump request sent. Waiting for votes.
+              {text.jumpRequestSent}
             </p>
           )}
         </div>
@@ -468,17 +472,17 @@ export default function WatchRoomPage() {
       {jumpRequest && !currentMember.isAdmin && (
         <section className="mt-4 rounded-xl border border-default-border bg-home-card-background p-4 sm:p-6">
           <h2 className="text-lg font-semibold sm:text-xl">
-            Jump to {formatJumpTime(jumpRequest.requestedJumpTime)}?
+            {text.jumpTo.replace("{time}", formatJumpTime(jumpRequest.requestedJumpTime))}
           </h2>
 
           {jumpRequest.approvedByYou ? (
             <p role="status" className="mt-2 text-sm text-description-text">
-              Accepted. Waiting for the others.
+              {text.jumpAccepted}
             </p>
           ) : (
             <>
               <p className="mt-1 text-sm text-description-text">
-                The jump needs everyone’s approval.
+                {text.jumpNeedsApproval}
               </p>
 
               <div className="mt-4 flex gap-3">
@@ -488,7 +492,7 @@ export default function WatchRoomPage() {
                   onClick={() => voteOnJump(true)}
                   className="flex-1 rounded-md bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition enabled:hover:bg-emerald-800 enabled:active:scale-95 disabled:opacity-50 sm:flex-none"
                 >
-                  Accept
+                  {text.accept}
                 </button>
 
                 <button
@@ -497,12 +501,12 @@ export default function WatchRoomPage() {
                   onClick={() => voteOnJump(false)}
                   className="flex-1 rounded-md bg-red-700 px-4 py-2.5 text-sm font-semibold text-white transition enabled:hover:bg-red-800 enabled:active:scale-95 disabled:opacity-50 sm:flex-none"
                 >
-                  Reject
+                  {text.reject}
                 </button>
               </div>
               {jumpVoteLoading && (
                 <p role="status" className="mt-2 text-sm text-description-text">
-                  Sending vote...
+                  {text.sendingVote}
                 </p>
               )}
             </>

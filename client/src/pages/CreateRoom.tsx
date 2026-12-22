@@ -1,11 +1,20 @@
-import { Plus } from "lucide-react";
-import { useState, type SubmitEvent } from "react";
+﻿import { Plus } from "lucide-react";
+import { useState, useContext, type SubmitEvent } from "react";
 import { Link, useNavigate } from "react-router";
+import { LanguageContext } from "../context/LanguageContext";
+import {
+  createRoomTranslations,
+  homeHero,
+  legalHeadings,
+} from "../data/translations";
 
 export default function CreateRoom() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { language } = useContext(LanguageContext)!;
+  const text = createRoomTranslations[language];
+  const legal = legalHeadings[language];
 
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -61,18 +70,16 @@ export default function CreateRoom() {
 
       <div className="p-6 sm:p-8 lg:p-12">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Create a room
+          {text.title}
         </h1>
-        <p className="mt-2 text-description-text">
-          Set up movie night and invite your friends.
-        </p>
+        <p className="mt-2 text-description-text">{text.description}</p>
 
         <form className="mt-6 grid gap-5" onSubmit={(e) => handleSubmit(e)}>
           <label className="grid gap-2 text-sm font-semibold">
-            Room name
+            {text.roomName}
             <input
               className="room-input"
-              placeholder="Friday Night Movies"
+              placeholder={text.roomPlaceholder}
               maxLength={64}
               required
               name="name"
@@ -80,27 +87,24 @@ export default function CreateRoom() {
           </label>
 
           <label className="grid gap-2 text-sm font-semibold">
-            Number of members (including yourself)
+            {text.groupSize}
             <select className="room-input" defaultValue="4" name="capacity">
-              {Array.from({ length: 4 }, (_, index) => {
-                const count = index + 2;
-                return (
-                  <option key={count} value={count}>
-                    {count} members
-                  </option>
-                );
-              })}
+              {text.groupOptions.map((label, index) => (
+                <option key={index + 2} value={index + 2}>
+                  {label}
+                </option>
+              ))}
             </select>
             <small className="text-xs font-normal text-description-text">
-              Everyone must join the room before you can start picking movies.
+              {text.groupHint}
             </small>
           </label>
 
           <label className="grid gap-2 text-sm font-semibold">
-            Your nickname
+            {text.nickname}
             <input
               className="room-input"
-              placeholder="What should we call you?"
+              placeholder={text.nicknamePlaceholder}
               autoComplete="nickname"
               maxLength={32}
               required
@@ -109,13 +113,13 @@ export default function CreateRoom() {
           </label>
 
           <p className="text-xs text-description-text">
-            By creating a room, you agree to the{" "}
+            {text.agreement.beforeTerms}
             <Link to="/legal#terms" className="underline">
-              Terms of Service
+              {legal.terms}
             </Link>
-            . Read the{" "}
+            {text.agreement.afterTerms}
             <Link to="/legal#privacy" className="underline">
-              Privacy Notice
+              {legal.privacy}
             </Link>
             .
           </p>
@@ -131,7 +135,7 @@ export default function CreateRoom() {
             disabled={loading}
           >
             <Plus size={19} aria-hidden="true" />
-            {loading ? "Creating room..." : "Create Room"}
+            {loading ? text.creating : homeHero[language].createRoom}
           </button>
         </form>
       </div>

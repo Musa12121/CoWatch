@@ -1,18 +1,22 @@
-import { useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { Trash2 } from "lucide-react";
+import { LanguageContext } from "../context/LanguageContext";
+import { roomActionTranslations } from "../data/translations";
 
 export default function DeleteRoomButton({ roomId }: { roomId: string }) {
   const navigator = useNavigate();
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const { language } = useContext(LanguageContext)!;
+  const text = roomActionTranslations[language];
 
   function deleteRoom() {
     const token = sessionStorage.getItem(`memberToken-room-${roomId}`);
 
     if (!token) {
-      setError("To delete this room, you must be in it and be an admin.");
+      setError(text.mustBeAdminToDelete);
       return;
     }
 
@@ -52,12 +56,12 @@ export default function DeleteRoomButton({ roomId }: { roomId: string }) {
           aria-hidden="true"
           className="transition-transform duration-300 group-hover:-translate-y-0.5 pointer-fine:group-hover:-rotate-12"
         />
-        Delete Room
+        {text.deleteRoom}
       </button>
 
       <dialog
         ref={dialogRef}
-        aria-label="Confirm room deletion"
+        aria-label={text.confirmRoomDeletion}
         onCancel={(event) => {
           if (deleting) event.preventDefault();
         }}
@@ -65,9 +69,9 @@ export default function DeleteRoomButton({ roomId }: { roomId: string }) {
       >
         <div className="grid h-full place-items-center">
           <div className="w-9/10 rounded-xl border border-default-border bg-catalog-card-background p-6 text-page-text sm:w-100">
-            <h2 className="text-xl font-semibold">Are you sure?</h2>
+            <h2 className="text-xl font-semibold">{text.areYouSure}</h2>
             <p className="mt-2 text-sm text-description-text">
-              This will delete the room for everyone.
+              {text.deleteRoomDescription}
             </p>
 
             {error && (
@@ -83,7 +87,7 @@ export default function DeleteRoomButton({ roomId }: { roomId: string }) {
                 onClick={() => dialogRef.current!.close()}
                 className="rounded-md border border-default-border px-4 py-2 text-sm font-semibold transition-colors enabled:hover:bg-page-text/10 disabled:opacity-70"
               >
-                Cancel
+                {text.cancel}
               </button>
               <button
                 type="button"
@@ -91,7 +95,7 @@ export default function DeleteRoomButton({ roomId }: { roomId: string }) {
                 onClick={deleteRoom}
                 className="rounded-md bg-red-700 px-4 py-2 text-sm font-semibold text-white transition-all enabled:hover:bg-red-800 disabled:opacity-70"
               >
-                {deleting ? "Deleting..." : "Delete Room"}
+                {deleting ? text.deletingRoom : text.deleteRoom}
               </button>
             </div>
           </div>
