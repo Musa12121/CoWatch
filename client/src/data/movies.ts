@@ -1531,6 +1531,46 @@
     aiGeneratedPoster: true,
     type: "short",
   },
+  {
+    id: 84,
+    name: "Decay",
+    isHosted: true,
+    watchProvider: [],
+    watchUrl: [
+      "https://pub-443243b691564a0f895212e4081d0420.r2.dev/Decay_2012_Low.mp4",
+    ],
+    year: 2012,
+    ageRating: null,
+    country: "United Kingdom",
+    description:
+      "A zombie outbreak traps a group of students deep inside a particle accelerator.",
+    synopsis:
+      "A group of students working at the Large Hadron Collider makes a deadly discovery underground. As a zombie outbreak spreads through the facility, the students must find a way out through its network of tunnels.",
+    duration: 76,
+    genres: ["Horror", "Sci-fi"],
+    imageUrl: "/posters/decay-2012.jpg",
+    type: "movie",
+  },
+  {
+    id: 85,
+    name: "Snowblind",
+    isHosted: true,
+    watchProvider: [],
+    watchUrl: [
+      "https://pub-443243b691564a0f895212e4081d0420.r2.dev/snowblind.mp4",
+    ],
+    year: 2010,
+    ageRating: "16+",
+    country: "Germany",
+    description:
+      "A condemned gunslinger gets a chance at freedom if he kills a stranger in a frozen wasteland.",
+    synopsis:
+      "A new ice age has turned the world into a wasteland. Governor LaFort offers to pardon Clayton Young if he tracks down and kills Matthew Saberneck. Clayton befriends the man he was sent to kill and finds himself on the wrong side of the governor.",
+    duration: 93,
+    genres: ["Action", "Western", "Sci-fi"],
+    imageUrl: "/posters/snowblind-2010.jpg",
+    type: "movie",
+  }
 ];
 
 export default movies;

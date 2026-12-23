@@ -55,4 +55,18 @@ export const filmCredits = [
         license: "CC BY 4.0",
         licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
     },
+    {
+        id: 84,
+        creditedTo: "H2ZZ Productions",
+        source: "https://www.decayfilm.com/2012/decay-released-online.html",
+        license: "CC BY-NC 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-nc/3.0/",
+    },
+    {
+        id: 85,
+        creditedTo: "MangoFilm GmbH",
+        source: "https://archive.org/details/Snowblind-film__2010",
+        license: "CC BY-ND 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-nd/2.0/",
+    },
 ];

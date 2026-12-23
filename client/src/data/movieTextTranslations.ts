@@ -2352,4 +2352,64 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Фильм прослеживает путь Шварца от первых программ до борьбы за открытый доступ к знаниям. Близкие вспоминают его инициативы и давление, связанное с федеральным делом. История поднимает вопрос о том, кто может читать и распространять общественно важные исследования.",
         },
     },
+    84: {
+        en: {
+            title: "Decay",
+            description:
+                "A zombie outbreak traps a group of students deep inside a particle accelerator.",
+            synopsis:
+                "A group of students working at the Large Hadron Collider makes a deadly discovery underground. As a zombie outbreak spreads through the facility, the students must find a way out through its network of tunnels.",
+        },
+        az: {
+            title: "Çürümə",
+            description:
+                "Zombi epidemiyası bir qrup tələbəni hissəcik sürətləndiricisinin dərinliklərində çıxılmaz vəziyyətdə qoyur.",
+            synopsis:
+                "Böyük Adron Kollayderində çalışan bir qrup tələbə yerin altında ölümcül kəşf edir. Zombi epidemiyası qurğuya yayıldıqca onlar tunellərdən çıxış yolu tapmağa çalışırlar.",
+        },
+        tr: {
+            title: "Çürüme",
+            description:
+                "Bir zombi salgını, bir grup öğrenciyi parçacık hızlandırıcısının derinliklerinde mahsur bırakır.",
+            synopsis:
+                "Büyük Hadron Çarpıştırıcısı'nda çalışan bir grup öğrenci yerin altında ölümcül bir keşif yapar. Zombi salgını tesise yayıldıkça öğrenciler tünellerden bir çıkış yolu bulmaya çalışır.",
+        },
+        ru: {
+            title: "Распад",
+            description:
+                "Вспышка зомби-эпидемии запирает группу студентов глубоко под землёй, в тоннелях ускорителя частиц.",
+            synopsis:
+                "Группа студентов, работающих на Большом адронном коллайдере, делает смертоносное открытие под землёй. Пока зомби-эпидемия распространяется по комплексу, студентам приходится искать выход из лабиринта тоннелей.",
+        },
+    },
+    85: {
+        en: {
+            title: "Snowblind",
+            description:
+                "A condemned gunslinger gets a chance at freedom if he kills a stranger in a frozen wasteland.",
+            synopsis:
+                "A new ice age has turned the world into a wasteland. Governor LaFort offers to pardon Clayton Young if he tracks down and kills Matthew Saberneck. Clayton befriends the man he was sent to kill and finds himself on the wrong side of the governor.",
+        },
+        az: {
+            title: "Qar korluğu",
+            description:
+                "Edama məhkum edilmiş silahlı döyüşçü buzla örtülmüş çöllərdə yad bir adamı öldürsə, azadlığa çıxa bilər.",
+            synopsis:
+                "Yeni buz dövrü dünyanı yaşamaq üçün çətin bir yerə çevirib. Qubernator LaFort Kleyton Yanqa Metyu Sabernek adlı adamı tapıb öldürsə, onu əfv edəcəyini vəd edir. Kleyton isə öldürməli olduğu adamla dostlaşır və qubernatoru özünə düşmən edir.",
+        },
+        tr: {
+            title: "Kar Körlüğü",
+            description:
+                "İdama mahkûm bir silahşor, buzlarla kaplı topraklarda bir yabancıyı öldürürse özgürlüğüne kavuşacaktır.",
+            synopsis:
+                "Yeni bir buzul çağı dünyayı ıssız bir yere çevirmiştir. Vali LaFort, Clayton Young'a Matthew Saberneck'i bulup öldürmesi karşılığında af teklif eder. Clayton ise öldürmesi için gönderildiği adamla dost olur ve valiyi karşısına alır.",
+        },
+        ru: {
+            title: "Снежная слепота",
+            description:
+                "Приговорённый к смерти стрелок может получить свободу, если убьёт незнакомца в ледяной пустоши.",
+            synopsis:
+                "Новый ледниковый период превратил мир в пустошь. Губернатор Лафорт обещает помиловать Клейтона Янга, если тот найдёт и убьёт Мэттью Сабернека. Клейтон становится другом человека, которого должен был убить, и наживает себе врага в лице губернатора.",
+        },
+    },
 };
