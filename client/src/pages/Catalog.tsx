@@ -61,6 +61,8 @@ export default function Catalog() {
 
     if (titleType === "") {
       typeMatch = true;
+    } else if (titleType === "hosted") {
+      typeMatch = movie.isHosted === true;
     } else {
       typeMatch = movie.type === titleType;
     }
@@ -157,7 +159,10 @@ export default function Catalog() {
                 name={movieTexts[movie.id]?.[language].title ?? movie.name}
                 year={movie.year}
                 country={movie.country}
-                description={movieTexts[movie.id]?.[language].description ?? movie.description}
+                description={
+                  movieTexts[movie.id]?.[language].description ??
+                  movie.description
+                }
                 duration={movie.duration}
                 genres={movie.genres}
                 imageUrl={movie.imageUrl}

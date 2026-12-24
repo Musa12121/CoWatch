@@ -792,36 +792,6 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "По преданию, последний умерший до полуночи на Новый год целый год возит Смерть. После драки рассказчик сталкивается с этой легендой лицом к лицу. Ночь заставляет его вспомнить людей, которым он причинил боль пьянством и жестокостью.",
         },
     },
-    27: {
-        en: {
-            title: "Häxan",
-            description:
-                "Benjamin Christensen turns a study of witch trials into a procession of devils, superstition and startling handmade effects.",
-            synopsis:
-                "Benjamin Christensen traces old ideas about witches and demons through illustrations, historical accounts, and staged scenes. The film moves from imagined rituals to the questioning of people accused of witchcraft. Its unsettling costumes and effects sit alongside an argument about what fear can lead communities to believe.",
-        },
-        az: {
-            title: "Cadugərlik (Häxan)",
-            description:
-                "Cadugərlik haqqında köhnə inanclar sənədlər və canlandırmalarla araşdırılır.",
-            synopsis:
-                "Benyamin Kristensen cadugərlər və şeytanlar haqqında təsəvvürləri rəsmlər, tarixi mətnlər və quruluşlu səhnələrlə araşdırır. Film uydurulan ayinlərdən cadugərlikdə ittiham olunanların dindirilməsinə keçir. Qorxulu geyimlər insanların qorxudan nələrə inandığını göstərir.",
-        },
-        tr: {
-            title: "Cadılık (Häxan)",
-            description:
-                "Cadılıkla ilgili eski inanışlar belgeler ve canlandırmalarla incelenir.",
-            synopsis:
-                "Benjamin Christensen cadılar ve şeytanlar hakkındaki inanışların izini çizimler, tarihî anlatılar ve canlandırmalarla sürer. Film, hayal edilen ayinlerden cadılıkla suçlanan insanların sorgularına uzanır. Ürkütücü kostümler, korkunun insanlara neler düşündürebildiğini gösterir.",
-        },
-        ru: {
-            title: "Ведьмы",
-            description:
-                "Старинные поверья о ведьмах оживают в иллюстрациях и постановочных сценах.",
-            synopsis:
-                "Беньямин Кристенсен исследует представления о ведьмах и демонах с помощью рисунков, исторических рассказов и инсценировок. Фильм переходит от воображаемых обрядов к допросам обвинённых в колдовстве. Страшные костюмы и эффекты соседствуют с размышлением о природе страха.",
-        },
-    },
     28: {
         en: {
             title: "The Adventures of Prince Achmed",
@@ -2410,6 +2380,66 @@ export const movieTexts: Record<number, MovieTextsByLanguage | undefined> = {
                 "Приговорённый к смерти стрелок может получить свободу, если убьёт незнакомца в ледяной пустоши.",
             synopsis:
                 "Новый ледниковый период превратил мир в пустошь. Губернатор Лафорт обещает помиловать Клейтона Янга, если тот найдёт и убьёт Мэттью Сабернека. Клейтон становится другом человека, которого должен был убить, и наживает себе врага в лице губернатора.",
+        },
+    },
+    86: {
+        en: {
+            title: "Jupiter Missions: The Movie",
+            description:
+                "The crew of a cargo ship faces pirates and alien threats in this stop-motion space adventure.",
+            synopsis:
+                "In 2212, Captain Avalon and the crew of the Jupiter haul cargo across space. Keeping an aging ship running is hard enough, and their deliveries put them in the path of pirates, radiation, and hostile aliens.",
+        },
+        az: {
+            title: "Yupiter missiyaları",
+            description:
+                "Bu stop-moşn animasiyasında yük gəmisinin heyəti kosmik quldurlarla və yadplanetlilərlə üzləşir.",
+            synopsis:
+                "2212-ci ildə kapitan Avalon və Yupiter gəmisinin heyəti kosmosda yük daşıyır. Köhnə gəmini işlək vəziyyətdə saxlamaq onsuz da çətindir. Üstəlik, səfərlər zamanı onları kosmik quldurlar, radiasiya və düşmən yadplanetlilər gözləyir.",
+        },
+        tr: {
+            title: "Jüpiter Görevleri",
+            description:
+                "Bu stop motion uzay macerasında bir kargo gemisinin mürettebatı korsanlarla ve uzaylılarla karşı karşıya kalır.",
+            synopsis:
+                "2212 yılında Kaptan Avalon ve Jüpiter gemisinin mürettebatı uzayda yük taşır. Eski gemiyi çalışır halde tutmak zaten zordur. Mürettebat yolculuklarında korsanlarla, radyasyonla ve düşman uzaylılarla da uğraşmak zorunda kalır.",
+        },
+        ru: {
+            title: "Миссии «Юпитера»",
+            description:
+                "В этом кукольном мультфильме экипаж грузового корабля сталкивается с космическими пиратами и инопланетянами.",
+            synopsis:
+                "В 2212 году капитан Авалон и экипаж «Юпитера» перевозят грузы через космос. Старый корабль и без того трудно держать на ходу, а во время рейсов команде приходится иметь дело с пиратами, радиацией и враждебными инопланетянами.",
+        },
+    },
+    87: {
+        en: {
+            title: "Ada & Zangemann",
+            description:
+                "A young inventor and her friends challenge the man who controls the technology their town depends on.",
+            synopsis:
+                "Ada loves taking things apart and building new ones. When inventor Zangemann uses his power to restrict how people use his inventions, Ada and her friends learn to build and change their own technology and stand up for the freedom to share it.",
+        },
+        az: {
+            title: "Ada və Zanqemann",
+            description:
+                "Gənc ixtiraçı və dostları şəhərin istifadə etdiyi texnologiyaya nəzarət edən adama qarşı çıxırlar.",
+            synopsis:
+                "Ada əşyaları söküb onlardan yeni şeylər düzəltməyi sevir. İxtiraçı Zanqemann insanların onun ixtiralarından necə istifadə etməsinə məhdudiyyət qoyanda Ada və dostları öz texnologiyalarını yaratmağı və dəyişdirməyi öyrənirlər. Onlar yaratdıqlarını paylaşmaq azadlığını da müdafiə edirlər.",
+        },
+        tr: {
+            title: "Ada ve Zangemann",
+            description:
+                "Genç bir mucit ve arkadaşları, kasabanın kullandığı teknolojiyi kontrol eden adama karşı çıkar.",
+            synopsis:
+                "Ada eşyaları söküp onlardan yeni şeyler yapmaya bayılır. Mucit Zangemann insanların icatlarını nasıl kullanabileceğine kısıtlamalar getirince Ada ve arkadaşları kendi teknolojilerini yapmayı ve değiştirmeyi öğrenir. Yaptıklarını paylaşma özgürlüğünü de savunurlar.",
+        },
+        ru: {
+            title: "Ада и Цангеманн",
+            description:
+                "Юная изобретательница и её друзья бросают вызов человеку, который контролирует технологии их города.",
+            synopsis:
+                "Ада любит разбирать вещи и мастерить из них что-то новое. Когда изобретатель Цангеманн решает ограничить использование своих изобретений, Ада и её друзья учатся создавать и переделывать технику сами и отстаивают право делиться тем, что сделали.",
         },
     },
 };

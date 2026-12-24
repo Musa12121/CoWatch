@@ -479,24 +479,6 @@
     type: "movie",
   },
   {
-    id: 27,
-    name: "Häxan",
-    isHosted: false,
-    watchProvider: ["Plex"],
-    watchUrl: ["https://watch.plex.tv/movie/haxan"],
-    year: 1922,
-    ageRating: "15+",
-    country: "Denmark, Sweden",
-    description:
-      "Benjamin Christensen turns a study of witch trials into a procession of devils, superstition and startling handmade effects.",
-    synopsis:
-      "Benjamin Christensen traces old ideas about witches and demons through illustrations, historical accounts, and staged scenes. The film moves from imagined rituals to the questioning of people accused of witchcraft. Its unsettling costumes and effects sit alongside an argument about what fear can lead communities to believe.",
-    duration: 105,
-    genres: ["Documentary", "Horror", "Silent"],
-    imageUrl: "/posters/haxan.jpg",
-    type: "movie",
-  },
-  {
     id: 28,
     name: "The Adventures of Prince Achmed",
     isHosted: false,
@@ -1439,7 +1421,7 @@
   {
     id: 79,
     name: "096",
-    isHosted: false,
+    isHosted: true,
     watchProvider: [],
     watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/096-SCP.webm"],
     year: 2020,
@@ -1458,7 +1440,7 @@
   {
     id: 80,
     name: "Hero",
-    isHosted: false,
+    isHosted: true,
     watchProvider: [],
     watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/hero.webm"],
     year: 2018,
@@ -1477,7 +1459,7 @@
   {
     id: 81,
     name: "Pandora",
-    isHosted: false,
+    isHosted: true,
     watchProvider: [],
     watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/pandora.webm"],
     year: 2014,
@@ -1496,7 +1478,7 @@
   {
     id: 82,
     name: "Tag Team",
-    isHosted: false,
+    isHosted: true,
     watchProvider: [],
     watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/tag-team.webm"],
     year: 2024,
@@ -1515,7 +1497,7 @@
   {
     id: 83,
     name: "The Daily Dweebs",
-    isHosted: false,
+    isHosted: true,
     watchProvider: [],
     watchUrl: ["https://pub-443243b691564a0f895212e4081d0420.r2.dev/the-daily-dweebs.mp4"],
     year: 2017,
@@ -1570,7 +1552,47 @@
     genres: ["Action", "Western", "Sci-fi"],
     imageUrl: "/posters/snowblind-2010.jpg",
     type: "movie",
-  }
+  },
+  {
+    id: 86,
+    name: "Jupiter Missions: The Movie",
+    isHosted: true,
+    watchProvider: [],
+    watchUrl: [
+      "https://pub-443243b691564a0f895212e4081d0420.r2.dev/jupiter-missions.webm",
+    ],
+    year: 2019,
+    ageRating: null,
+    country: "Unknown",
+    description:
+      "The crew of a cargo ship faces pirates and alien threats in this stop-motion space adventure.",
+    synopsis:
+      "In 2212, Captain Avalon and the crew of the Jupiter haul cargo across space. Keeping an aging ship running is hard enough, and their deliveries put them in the path of pirates, radiation, and hostile aliens.",
+    duration: 29,
+    genres: ["Animation", "Adventure", "Sci-fi"],
+    imageUrl: "/logo.png",
+    type: "short",
+  },
+  {
+    id: 87,
+    name: "Ada & Zangemann",
+    isHosted: true,
+    watchProvider: [],
+    watchUrl: [
+      "https://pub-443243b691564a0f895212e4081d0420.r2.dev/ada-zangemann.webm",
+    ],
+    year: 2024,
+    ageRating: null,
+    country: "Germany",
+    description:
+      "A young inventor and her friends challenge the man who controls the technology their town depends on.",
+    synopsis:
+      "Ada loves taking things apart and building new ones. When inventor Zangemann uses his power to restrict how people use his inventions, Ada and her friends learn to build and change their own technology and stand up for the freedom to share it.",
+    duration: 32,
+    genres: ["Animation"],
+    imageUrl: "/logo.png",
+    type: "short",
+  },
 ];
 
 export default movies;

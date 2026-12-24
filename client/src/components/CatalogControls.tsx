@@ -47,6 +47,7 @@ export default function CatalogControls({
     { value: "", label: text.all },
     { value: "movie", label: text.movie },
     { value: "short", label: text.short },
+    { value: "hosted", label: text.hosted },
   ];
 
   return (
