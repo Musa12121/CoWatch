@@ -1570,7 +1570,8 @@
       "In 2212, Captain Avalon and the crew of the Jupiter haul cargo across space. Keeping an aging ship running is hard enough, and their deliveries put them in the path of pirates, radiation, and hostile aliens.",
     duration: 29,
     genres: ["Animation", "Adventure", "Sci-fi"],
-    imageUrl: "/logo.png",
+    imageUrl: "/posters/jupiter-missions-2019.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
   {
@@ -1590,7 +1591,8 @@
       "Ada loves taking things apart and building new ones. When inventor Zangemann uses his power to restrict how people use his inventions, Ada and her friends learn to build and change their own technology and stand up for the freedom to share it.",
     duration: 32,
     genres: ["Animation"],
-    imageUrl: "/logo.png",
+    imageUrl: "/posters/ada-zangemann-2024.jpg",
+    aiGeneratedPoster: true,
     type: "short",
   },
 ];
