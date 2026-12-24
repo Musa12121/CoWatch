@@ -25,7 +25,7 @@ export default function Home() {
   }, [location]);
 
   const movieLines =
-    "h-4 border-y-4 border-home-card-background bg-home-card-background bg-[repeating-linear-gradient(90deg,transparent_0_12px,var(--filmstrip-hole-color)_12px_24px,transparent_24px_32px)] transition-colors duration-200";
+    "movie-lines h-4 border-y-4 border-home-card-background bg-home-card-background bg-[repeating-linear-gradient(90deg,transparent_0_12px,var(--filmstrip-hole-color)_12px_24px,transparent_24px_32px)] transition-colors duration-200";
 
   return (
     <main className="mx-auto w-[90%] py-8 sm:py-12">
@@ -55,7 +55,7 @@ export default function Home() {
               </h2>
             </div>
 
-            <ul className="flex flex-col gap-2">
+            <ul className="preview-picks flex flex-col gap-2">
               {moviePicks.map((pick) => (
                 <li
                   key={pick.title}

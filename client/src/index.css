@@ -89,7 +89,33 @@
 }
 
 @utility room-input {
-  @apply w-full rounded-md border border-catalog-filter-border
-    bg-catalog-filter-background px-3 py-3 text-base font-normal
-    placeholder:text-description-text;
+  @apply w-full rounded-md border border-catalog-filter-border bg-catalog-filter-background px-3 py-3 text-base font-normal placeholder:text-description-text;
+}
+
+
+.preview-picks>li {
+  animation: reveal-pick 520ms ease-out both;
+}
+
+.preview-picks>li:nth-child(2) {
+  animation-delay: 130ms;
+}
+
+.preview-picks>li:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+@keyframes reveal-pick {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.movie-lines {
+  background-size: 32px 100%;
+  animation: advance-film 480ms ease-in-out both;
+}
+
+@keyframes advance-film {
+  from { background-position-x: 0; }
+  to { background-position-x: 64px; }
 }

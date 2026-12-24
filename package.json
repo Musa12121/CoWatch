@@ -1,5 +1,11 @@
 {
   "name": "cowatch",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm --prefix client run dev\" \"npm --prefix server run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
 }
