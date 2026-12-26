@@ -22,6 +22,7 @@ export default function App() {
   const { language } = useContext(LanguageContext)!;
   const isCatalog = useMatch("/catalog") !== null;
   const isCreateRoom = useMatch("/create-room") !== null;
+  const isJoinRoom = useMatch("/room/:roomId/join") !== null;
   const movieId = useMatch("/catalog/:id")?.params.id;
 
   let title = tabTitles[language];
@@ -30,6 +31,8 @@ export default function App() {
     title = `${translations[language].catalog} | CoWatch`;
   } else if (isCreateRoom) {
     title = `${homeHero[language].createRoom} | CoWatch`;
+  } else if (isJoinRoom) {
+    title = `${translations[language].joinTitle} | CoWatch`;
   } else if (movieId) {
     const movie = movies.find((item) => item.id === Number(movieId));
 
