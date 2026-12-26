@@ -62,7 +62,7 @@ export default function CreateRoom() {
     <main className="w-9/10 lg:w-230 mx-auto my-6 md:my-11 overflow-hidden rounded-xl border border-default-border bg-home-card-background grid md:grid-cols-[2fr_3fr]">
       <div className="relative aspect-video md:aspect-auto">
         <img
-          src="/cinema-seats.jpg"
+          src="/cinema-seats-close-up.png"
           alt=""
           className="absolute inset-0 size-full object-cover"
         />
