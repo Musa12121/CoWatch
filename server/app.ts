@@ -1,8 +1,9 @@
 import cors from "cors";
-import express from "express";
+import express, { type NextFunction } from "express";
 import { randomUUID, createHash } from "node:crypto";
-import { prisma } from './db.js'
+import { prisma } from './db.js'; 
 import movies from "../client/src/data/movies.js";
+import type { ErrorRequestHandler } from "express";
 
 
 const app = express();
@@ -723,6 +724,22 @@ app.delete("/api/rooms/:roomId/members/:memberId", async (req, res) => {
 
     return res.json({ removed: true });
 });
+
+const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
+    if (res.headersSent) return next(err);
+
+    if (err.type === "entity.parse.failed") {
+        return res.status(400).json({ message: "Invalid JSON." });
+    }
+
+    if ((err.status ?? err.statusCode ?? 500) === 500) {
+        return res.status(500).json({ message: "Something went wrong." });
+    }
+
+    next(err);
+};
+
+app.use(errorHandler);
 
 async function deleteInactiveRooms() {
     const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000);

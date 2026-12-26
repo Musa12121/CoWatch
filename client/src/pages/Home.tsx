@@ -94,10 +94,6 @@ export default function Home() {
       </div>
       <section id="how-it-works" className="mt-8 lg:mt-12">
         <div className="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className="h-6 w-1 rounded-sm bg-main-button-background"
-          />
           <h2 className="text-3xl tracking-tight lg:text-4xl">
             {howWorks.title}
           </h2>
@@ -113,7 +109,7 @@ export default function Home() {
               <div className="flex-1 p-5">
                 <h3 className="flex items-center gap-2 text-lg font-semibold">
                   <span className="shrink-0 text-base text-home-description">
-                    {String(index + 1).padStart(2, "0")} ·
+                    {String(index + 1).padStart(2, "0")} |
                   </span>
                   {title}
                 </h3>
